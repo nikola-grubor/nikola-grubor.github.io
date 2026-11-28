@@ -1,64 +1,97 @@
 ---
 title: "Nikola N. Grubor, M.D."
-subtitle: "Radiology Resident, Ph.D. Student, Biostatistics TA"
+subtitle: "Radiology Resident · Ph.D. Candidate in Biostatistics"
+toc: false
 about:
   template: solana
   image: avatar.jpg
   image-shape: rounded
   links:
-    # - icon: twitter
-    #   text: twitter
-    #   href: https://twitter.com
     - icon: github
-      text: Github
+      text: GitHub
       href: https://github.com/nikola-grubor
     - icon: linkedin
       text: LinkedIn
       href: https://www.linkedin.com/in/herr-grubor/
+    - icon: person-badge
+      text: ORCID
+      href: https://orcid.org/0009-0007-7876-1554
     - icon: envelope
       text: Email
-      href: "mailto: nikola.n.grubor@med.bg.ac.rs"
-    # - icon: file-earmark-person-fill
-    #   text: CV
-    #   href: uploads/resume.pdf
+      href: "mailto:nikola.n.grubor@med.bg.ac.rs"
 ---
 
-I am a radiology resident, biostatistics teaching assistant, and PhD student of medical statistics and bioinformatics at the Belgrade Medical School Institute for Medical Statistics and Bioinformatics. I aim to make the science of medicine more approachable to the public and help researchers answer interesting questions. Bayesian scientific modeling offers a unique approach to quantifying uncertainty and incorporating prior knowledge via domain expertise elicitation, which can aid small and underfunded research teams in making a more significant impact. I have experience working in large research teams and managing communication with large groups of students. My involvement in patient care has led me to develop skills in making complex topics more approachable.
+I am a radiology resident at the University Clinical Centre of Serbia and a Ph.D. candidate in medical statistics at the University of Belgrade Faculty of Medicine. My clinical work spans emergency and general diagnostic imaging and non-vascular interventional procedures, and I have a strong interest in interventional radiology.
+
+On the research side I focus on Bayesian data analysis, causal inference and study design. Bayesian modeling quantifies uncertainty honestly and builds in prior knowledge from domain experts, which can help small and underfunded research teams make a bigger impact. I also enjoy making medical science easier to understand, for students, colleagues and the public.
+
+## Clinical Experience
+
+-   **Radiology Resident**\
+    University Clinical Centre of Serbia, Centre for Radiology \| Apr 2024 --- Present\
+    Emergency and general diagnostic imaging (US, CT, MRI, fluoroscopy); non-vascular interventional procedures (biopsy, drainage, biliary drainage and stenting, PCN)
+
+-   **Clinical Exchange, Interventional Radiology**\
+    University Medical Centre Ljubljana, Slovenia \| Jun 2025 --- Jul 2025\
+    Mentor: Prof. Peter Popović
+
+## Academic Experience
+
+-   **Biostatistics Teaching Assistant**\
+    Institute for Medical Statistics and Informatics, University of Belgrade Faculty of Medicine \| Apr 2024 --- Aug 2025\
+    Teaching, research consulting, statistical methodology and analysis; ERASMUS+ ProBLeMS project
 
 ## Education
 
--   **Radiology Resident**\
-    University of Belgrade Medical School \| Apr 2024 --- Present\
+-   **Ph.D. Candidate, Medical Statistics and Informatics**\
+    University of Belgrade Faculty of Medicine \| 2022 --- Present
 
--   **Ph.D. Student (Medical Statistics and Bioinformatics)**\
-    Institute for Statistics and Bioinformatics \| Nov 2022 --- Present\
-    University of Belgrade Medical School
+-   **Doctor of Medicine (M.D.)**\
+    University of Belgrade Faculty of Medicine \| 2015 --- 2022
+
+-   **Statistical Rethinking: A Bayesian Course**\
+    Max Planck Society, Leipzig School of Human Origins (IMPRS), Prof. Richard McElreath \| Jan 2024 --- Mar 2024
+
+-   **Causal Diagrams: Draw Your Assumptions Before Your Conclusions**\
+    HarvardX
 
 -   **Advanced Teaching Skills**\
-    Harvard Medical School Postgraduate Medical Education \| Jun 2023\
-    Brigham and Women's Hospital
+    Harvard Medical School Postgraduate Medical Education, Brigham and Women's Hospital \| Jun 2023
 
--   **Regenerative Medicine and Surgery, Fundamentals & Advanced Courses**\
-    Mayo Clinic School of Medicine \| Feb 2022 & Jun 2022
+## Selected Publications
 
--   **Doctor of Medicine -- M.D.**\
-    University of Belgrade Medical School \| 2015 --- 2022
+-   Kamarajah SK, ..., Grubor N, et al. Safety and equity in scaling minimally invasive surgery worldwide in 109 countries using cholecystectomy as a tracer procedure: a prospective cohort study. *The Lancet Global Health*. 2026;14(2):e199--e212.
+-   Stankić D, Rajović N, Grubor N, et al. Bridging imaging and pathohistology in pancreatic hamartoma: a systematic review of the literature with an integrated case report. *Journal of Clinical Medicine*. 2025;15(1):136.
+-   Arsenović I, Milić N, Grubor N, et al. Thrombo-vera: a new thrombosis risk model for polycythemia vera using modern variable selection methods. *Expert Review of Hematology*. 2025;18(8):661--671.
+-   Stanisavljević J, Grubor NN, et al. Nutritional adequacy and day-to-day energy variability: impacts on outcomes in severe trauma patients. *Nutrients*. 2025;17(19):3180.
+-   Cvijanović D, Grubor N, et al. Assessing COVID-19 mortality in Serbia's capital: model-based analysis of excess deaths. *JMIR Public Health and Surveillance*. 2025;11:e56877.
+-   Pavlović V, Haque MS, Grubor N, et al. Machine learning models for predicting mortality in pneumonia patients. *Studies in Health Technology and Informatics*. 2025;328:198--202.
+-   Grubor NM, Grubor NN, Micev M. Diagnostic challenges in difficult-to-localize insulinomas: a case report and review of literature. *Diagnostics*. 2024;14(15):1600.
+-   Ninić A, Stankić D, Grubor N, Mitrović-Jovanović M, Grubor NM. Metastatic melanoma of the gallbladder. *Srpski arhiv za celokupno lekarstvo*. 2024;152(7--8):401--404.
+-   Jeremić D, Grubor N, et al. Comparative analysis of complication rates in tibial shaft fractures: intramedullary nail vs. Ilizarov external fixation method. *Journal of Clinical Medicine*. 2024;13(7):2034.
+-   Stankić D, Ninić A, Ostojić S, Radojković Z, Kovač J, Janičić Z, Grubor N. Management of biliary cystadenomas: do different surgical approaches affect their recurrence? *HPB*. 2023;25:S538.
 
-## Experience
+## Congresses & Presentations
 
--   **Teaching Assistant, Medical Statistics & Informatics**\
-    Department for Medical Statistics and Informatics, Belgrade University Medical School \| Apr 2024 --- Present
+-   European Congress of Radiology (ECR) 2026, Vienna: Young Radiologist Panel, moderated by Dr. Richard M. Gore and Dr. Francesco Alessandrino
+-   Cardiovascular and Interventional Radiological Society of Europe (CIRSE) 2025
+-   SECHO, the Association for the Application of Ultrasound in Medicine and Biology of the Republic of Serbia
 
--   **Research**\
-    Department for Medical Statistics and Informatics, Belgrade University Medical School \| Sept 2022 --- Present
+## Awards
 
--   **Past Collaboration**
+-   Young Radiologists of Serbia Quiz Award
+-   SECHO Quiz Winner
 
-    1.  Clinic for Digestive Surgery (First Surgical Clinic), University Clinical Center of Serbia\
-    2.  Institute for Biological Research "Siniša Stanković"
+## Professional Memberships
 
--   **Clinical Internship**\
-    University Clinical Center of Serbia \| Sept 2022 --- Mar 2023
+CIRSE · ESR · ESER · EFSUMB · SECHO · Young Radiologists Society of Serbia · Radiopaedia case contributor
 
--   **Social Media Marketing Intern**\
-    DEFINE Digital \| Sept 2021 --- Oct 2021
+## Skills & Languages
+
+-   **Imaging:** emergency and general CT, ultrasound (FAST, Doppler), fluoroscopy, radiography; hands-on training on the Siemens Nexaris Angio-CT
+-   **Data science:** R, Python, Git, Stan; Bayesian modeling, causal inference, experimental design, data visualization
+-   **Languages:** Serbian (native), English (C2), German (B1)
+
+## Interests
+
+Astronomy, photography, Brazilian jiu-jitsu and digital illustration.

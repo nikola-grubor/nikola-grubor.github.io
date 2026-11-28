@@ -1,35 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://nikola-grubor.github.io/myblog/posts/sr/uredni-podaci/index.html</loc>
-    <lastmod>2024-05-08T07:56:25.627Z</lastmod>
-  </url>
-  <url>
-    <loc>https://nikola-grubor.github.io/myblog/posts/sr/sir/index.html</loc>
-    <lastmod>2024-05-08T07:57:28.576Z</lastmod>
-  </url>
-  <url>
-    <loc>https://nikola-grubor.github.io/myblog/posts/sr/kauzalno-zakljucivanje/index.html</loc>
-    <lastmod>2024-05-08T07:57:59.466Z</lastmod>
-  </url>
-  <url>
-    <loc>https://nikola-grubor.github.io/index.html</loc>
-    <lastmod>2024-08-17T16:42:54.017Z</lastmod>
-  </url>
-  <url>
     <loc>https://nikola-grubor.github.io/myblog/index.html</loc>
-    <lastmod>2024-04-24T20:38:21.977Z</lastmod>
+    <lastmod>2026-11-28T02:16:42.687Z</lastmod>
   </url>
   <url>
     <loc>https://nikola-grubor.github.io/myblog/posts/sr/gravitacija/index.html</loc>
-    <lastmod>2024-05-08T07:58:15.973Z</lastmod>
+    <lastmod>2026-11-28T02:16:42.711Z</lastmod>
   </url>
   <url>
     <loc>https://nikola-grubor.github.io/myblog/posts/sr/med-dg/index.html</loc>
-    <lastmod>2024-05-08T07:57:41.339Z</lastmod>
+    <lastmod>2026-11-28T02:16:42.713Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nikola-grubor.github.io/index.html</loc>
+    <lastmod>2026-11-28T02:24:40.001Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nikola-grubor.github.io/myblog/posts/sr/uredni-podaci/index.html</loc>
+    <lastmod>2026-11-28T02:16:42.758Z</lastmod>
   </url>
   <url>
     <loc>https://nikola-grubor.github.io/myblog/posts/sr/studije/index.html</loc>
-    <lastmod>2024-08-17T17:05:15.624Z</lastmod>
+    <lastmod>2026-11-28T02:16:42.755Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nikola-grubor.github.io/myblog/posts/sr/sir/index.html</loc>
+    <lastmod>2026-11-28T02:16:42.714Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nikola-grubor.github.io/myblog/posts/sr/kauzalno-zakljucivanje/index.html</loc>
+    <lastmod>2026-11-28T02:16:42.712Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nikola-grubor.github.io/myblog/posts/sr/dags/index.html</loc>
+    <lastmod>2026-11-28T02:16:42.688Z</lastmod>
   </url>
 </urlset>

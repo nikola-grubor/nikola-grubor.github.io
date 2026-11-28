@@ -1,26 +1,17 @@
 project:
   type: website
   output-dir: docs
-  # resources: 
-  #   - "resume.pdf"
 
 email-obfuscation: javascript
 
 lang: en-US
 
 website:
+  title: "Nikola N. Grubor"
+  site-url: https://nikola-grubor.github.io
   favicon: icon.png
   twitter-card: true
-  site-url: https://nikola-grubor.github.io
-  title: "Nikola N. Grubor"
   navbar:
-    tools:
-      - icon: twitter
-        href: https://twitter.com/n_grubor
-      - icon: github
-        href: https://github.com/nikola-grubor
-      - icon: linkedin
-        href: https://www.linkedin.com/in/herr-grubor/
     background: primary
     search: true
     left:
@@ -28,16 +19,20 @@ website:
         text: Home
       - href: myblog/index.qmd
         text: Blog
-      # - href: consult/index.qmd
-      #   text: Consulting
+    tools:
+      - icon: twitter-x
+        href: https://x.com/n_grubor
+      - icon: github
+        href: https://github.com/nikola-grubor
+      - icon: linkedin
+        href: https://www.linkedin.com/in/herr-grubor/
 
 format:
   html:
-    theme: 
+    theme:
       light: flatly
       dark: darkly
     css: styles.css
     toc: true
 
 editor: visual
-

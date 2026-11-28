@@ -2,14 +2,14 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="hr" xml:lang="hr"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.4.553">
+<meta name="generator" content="quarto-1.5.56">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Nikola N. Grubor">
 <meta name="description" content="Kratak pregled kompartmanskih modela i diferencijalnih jednačina uz pomoć kojih možemo da napravimo mehanističke (uzročno posledične) opise prirode.">
 
-<title>Nikola N. Grubor - Epidemiološki modeli uz pomoć diferencijalnih jednačina</title>
+<title>Epidemiološki modeli uz pomoć diferencijalnih jednačina – Nikola N. Grubor</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -96,7 +96,7 @@ div.csl-indent {
 <script src="../../../../site_libs/quarto-diagram/mermaid-init.js"></script>
 <link href="../../../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
@@ -127,7 +127,7 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../../../../styles.css">
-<meta name="twitter:title" content="Nikola N. Grubor - Epidemiološki modeli uz pomoć diferencijalnih jednačina">
+<meta name="twitter:title" content="Epidemiološki modeli uz pomoć diferencijalnih jednačina – Nikola N. Grubor">
 <meta name="twitter:description" content="Kratak pregled kompartmanskih modela i diferencijalnih jednačina uz pomoć kojih možemo da napravimo mehanističke (uzročno posledične) opise prirode.">
 <meta name="twitter:image" content="https://nikola-grubor.github.io/myblog/posts/sr/sir/lorenz.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -145,7 +145,7 @@ window.Quarto = {
     </a>
   </div>
             <div id="quarto-search" class="" title="Pretraži"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Prekidač navigacije" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Prekidač navigacije" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -160,8 +160,8 @@ window.Quarto = {
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
-          <div class="quarto-navbar-tools tools-wide">
-    <a href="https://twitter.com/n_grubor" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-twitter"></i></a>
+            <div class="quarto-navbar-tools tools-wide">
+    <a href="https://x.com/n_grubor" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-twitter-x"></i></a>
     <a href="https://github.com/nikola-grubor" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
     <a href="https://www.linkedin.com/in/herr-grubor/" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-linkedin"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Prekidač za tamnu temu"><i class="bi"></i></a>
@@ -257,7 +257,7 @@ p {
 <p>Modeli zaraznih bolesti potpadaju pod veliku grupu kompartment modela <span class="citation" data-cites="chatzilena2019">(<a href="#ref-chatzilena2019" role="doc-biblioref">Chatzilena i ostali, 2019</a>)</span>. Tipičan kompartment model pretpostavlja jednu jednoličnu grupu entiteta (ljudi, hemikalija) koja prelazi iz jednog kompartmenta (stanja) u sledeće. U našem slučaju, to mogu biti ljudi podložni infekciji koji postaju inficirani prenosioci, koji se zatim oporavljaju (<a href="#fig-comp_simpl" class="quarto-xref">Figura&nbsp;1</a>). Napravićemo nekoliko jakih pretpostavki kako bismo mogli da se bavimo jednostavnijim oblikom ovog problema. (<span class="math inline">\(i\)</span>) Pretpostavićemo da je populacija homogena i da su kontatki između svih osoba jednako mogući, (<span class="math inline">\(ii\)</span>) da ne postoji inkubacioni period, (<span class="math inline">\(iii\)</span>) da se jednom oporavljena osoba ne može zaraziti opet istim agensom.</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
-<div id="fig-comp_simpl" class="quarto-figure quarto-figure-center quarto-float anchored">
+<div id="fig-comp_simpl" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-comp_simpl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div>
@@ -319,7 +319,7 @@ R' = \gamma I
 <p>Uz pomoć paketa za resavanje sistema diferencijalnih jednačina, i proizvoljno zadatih početnih vrednosti za <span class="math inline">\(S(0) = 1\)</span>, <span class="math inline">\(I(0) = 0.01\)</span> (1% populacije naglo dobije infekciju), i <span class="math inline">\(R(0) = 0\)</span>, kao i <span class="math inline">\(\beta = 2.0 \frac{1}{\text{osoba} \times \text{dan}}\)</span> i <span class="math inline">\(\gamma = 1.0 \frac{1}{\text{dan}}\)</span> možemo dobiti dinamično rešenje u vremenu <span class="citation" data-cites="deSolve">(<a href="#ref-deSolve" role="doc-biblioref">Soetaert i ostali, 2010</a>)</span>. U praksi, <span class="math inline">\(\beta\)</span> i <span class="math inline">\(\gamma\)</span> se moraju proceniti analizom podataka sa terena, opservacijom broja novoinficiranih tokom vremena.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-sir" class="quarto-figure quarto-figure-center quarto-float anchored">
+<div id="fig-sir" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-sir-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="index_files/figure-html/fig-sir-1.png" class="img-fluid figure-img" width="672">
@@ -342,7 +342,7 @@ Figura&nbsp;2: Implikacije SIR modela. Promena proporcija stanja ljudi tokom epi
 <p>Pokušaćemo da procenimo reproduktivni broj tokom prvog talasa pandemije u Srbiji. Ograničićemo se na početak pandemije čisto iz praktičnih razloga. Podatke koje ćemo koristiti su prikazani na <a href="#fig-series" class="quarto-xref">Figura&nbsp;3</a>. Naš početni model će biti veoma prost i odgovaraće SIR modelu iz <a href="#eq-sir" class="quarto-xref">Jednačina&nbsp;1</a>. Kako bismo statistički ocenili različite nepoznate parametre, upotrebićemo programski jezik koji omogućava probabilističku analizu podataka Stan <span class="citation" data-cites="rstan">(<a href="#ref-rstan" role="doc-biblioref">2024</a>)</span>.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-series" class="quarto-figure quarto-figure-center quarto-float anchored">
+<div id="fig-series" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-series-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="index_files/figure-html/fig-series-1.png" class="img-fluid figure-img" width="672">
@@ -362,7 +362,7 @@ Figura&nbsp;3: Podaci sa incidencama inficiranih tokom prvog talasa 2020 u Srbij
 <div aria-describedby="fig-badfit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-badfit" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div id="fig-badfit-1" class="quarto-figure quarto-figure-center quarto-float anchored">
+<div id="fig-badfit-1" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-badfit-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="index_files/figure-html/fig-badfit-1.png" class="img-fluid figure-img" data-ref-parent="fig-badfit" width="672">
@@ -374,7 +374,7 @@ Figura&nbsp;3: Podaci sa incidencama inficiranih tokom prvog talasa 2020 u Srbij
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-badfit" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div id="fig-badfit-2" class="quarto-figure quarto-figure-center quarto-float anchored">
+<div id="fig-badfit-2" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-badfit-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="index_files/figure-html/fig-badfit-2.png" class="img-fluid figure-img" data-ref-parent="fig-badfit" width="672">
@@ -406,7 +406,7 @@ Figura&nbsp;4: Nažalost običan SIR model ne uspeva da reprodukuje podatke koje
 <p>Takođe, ono što će naš model pribiližiti realnosti je da uključimo i period inkubacije upotrebom SEIR (Susceptible-Exposed-Infected-Recovered) modela. SEIR model je prvi kompleksniji epidemiološki model od SIR-a (<a href="#fig-seir" class="quarto-xref">Figura&nbsp;5</a>).</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
-<div id="fig-seir" class="quarto-figure quarto-figure-center quarto-float anchored">
+<div id="fig-seir" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-seir-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div>
@@ -428,7 +428,7 @@ Figura&nbsp;5: SEIR model. Ovaj model proširuje SIR model tako što dodaje komp
 <div aria-describedby="fig-betterfit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-betterfit" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div id="fig-betterfit-1" class="quarto-figure quarto-figure-center quarto-float anchored">
+<div id="fig-betterfit-1" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-betterfit-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="index_files/figure-html/fig-betterfit-1.png" class="img-fluid figure-img" data-ref-parent="fig-betterfit" width="672">
@@ -440,7 +440,7 @@ Figura&nbsp;5: SEIR model. Ovaj model proširuje SIR model tako što dodaje komp
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-betterfit" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div id="fig-betterfit-2" class="quarto-figure quarto-figure-center quarto-float anchored">
+<div id="fig-betterfit-2" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-betterfit-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="index_files/figure-html/fig-betterfit-2.png" class="img-fluid figure-img" data-ref-parent="fig-betterfit" width="672">
@@ -459,7 +459,7 @@ Figura&nbsp;6: Posteriorne distribucije predikcija proširenog modela. Osenčene
 </figure>
 </div>
 <div class="cell">
-<div id="tbl-summary" class="cell quarto-float anchored">
+<div id="tbl-summary" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Tabela&nbsp;1: Parametri iz poslednjeg modela.
@@ -636,16 +636,16 @@ Stan Development Team. (2024). <em><span></span>RStan<span></span>: the <span></
 <li id="fn1"><p>Posebno ranjiv deo populacije koji se leči od autoimunih bolesti ili ima neki drugi poremećaj imuniteta koji im ne dozvoljava da u potpunosti odgovore na infekciju.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn2"><p>Uslovljenje modelom kojim smo napisali.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
-</section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Navođenje</h2><div><div class="quarto-appendix-secondary-label">BibTeX navođenje:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{n. grubor2024,
+</section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Navođenje</h2><div><div class="quarto-appendix-secondary-label">BibTeX navođenje:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{n._grubor2024,
   author = {N. Grubor, Nikola},
   title = {Epidemiološki modeli uz pomoć diferencijalnih jednačina},
   date = {2024-04-08},
-  url = {https://nikola-grubor.github.io/myblog/posts/sr/sir},
+  url = {https://nikola-grubor.github.io/myblog/posts/sr/sir/},
   langid = {sr-Latn}
 }
-</code><button title="Kopiraj" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">Za pripisivanje autoru, molimo navedite ovaj rad sa:</div><div id="ref-n. grubor2024" class="csl-entry quarto-appendix-citeas" role="listitem">
+</code><button title="Kopiraj" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">Za pripisivanje autoru, molimo navedite ovaj rad sa:</div><div id="ref-n._grubor2024" class="csl-entry quarto-appendix-citeas" role="listitem">
 N. Grubor, N. (2024, April 8). <em>Epidemiološki modeli uz pomoć
-diferencijalnih jednačina</em>. <a href="https://nikola-grubor.github.io/myblog/posts/sr/sir">https://nikola-grubor.github.io/myblog/posts/sr/sir</a>
+diferencijalnih jednačina</em>. <a href="https://nikola-grubor.github.io/myblog/posts/sr/sir/">https://nikola-grubor.github.io/myblog/posts/sr/sir/</a>
 </div></div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
 window.document.addEventListener("DOMContentLoaded", function (event) {
@@ -826,18 +826,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     }
     return false;
   }
-  const clipboard = new window.ClipboardJS('.code-copy-button', {
-    text: function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
-        }
-      }
-      return codeEl.innerText;
-    }
-  });
-  clipboard.on('success', function(e) {
+  const onCopySuccess = function(e) {
     // button target
     const button = e.trigger;
     // don't keep focus
@@ -869,7 +858,29 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     }, 1000);
     // clear code selection
     e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
   });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
     var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
     var mailtoRegex = new RegExp(/^mailto:/);
       var filterRegex = new RegExp("https:\/\/nikola-grubor\.github\.io");
@@ -877,7 +888,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
         return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
     }
     // Inspect non-navigation links and adorn them if external
- 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool)');
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
     for (var i=0; i<links.length; i++) {
       const link = links[i];
       if (!isInternal(link.href)) {
