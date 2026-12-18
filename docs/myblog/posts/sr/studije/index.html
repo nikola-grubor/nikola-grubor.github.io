@@ -1,20 +1,26 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="hr" xml:lang="hr"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="sr-Latn" xml:lang="sr-Latn"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.5.56">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Nikola N. Grubor">
-<meta name="description" content="Klasično se opservacione studije u medicini dele po kategorijama na osnovu dizajna. Didaktički nije uvek jasno zašto su baš takvi pristupi dizajnu poželjni iz kauzalne perspektive. Iza svakog dizajna stoji kauzalna struktura koja ih objedinjuje. Teorija identifikacije kauzalnih efekata putem gafova nam omugućava da ih sagledamo iz ovog drugog ugla.">
+<meta name="description" content="Klasično se opservacione studije u medicini dele po kategorijama na osnovu dizajna. Didaktički nije uvek jasno zašto su baš takvi pristupi dizajnu poželjni iz kauzalne perspektive. Iza svakog dizajna stoji kauzalna struktura koja ih objedinjuje. Teorija identifikacije kauzalnih efekata putem grafova nam omogućava da ih sagledamo iz ovog drugog ugla.">
 
 <title>Kauzalne strukture opservacionih medicinskih studija – Nikola N. Grubor</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -53,17 +59,21 @@ div.csl-indent {
 <script src="../../../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../../../">
 <link href="../../../../icon.png" rel="icon" type="image/png">
-<script src="../../../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-dark.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark.min.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-07ee1b92700f6dbf004809382c8beaef.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-d99c7ec11e0227452cdffad780c85785.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-07ee1b92700f6dbf004809382c8beaef.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -93,7 +103,7 @@ div.csl-indent {
 }</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -106,7 +116,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -123,25 +133,201 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../../../../styles.css">
+<link rel="stylesheet" href="../posts.css">
+<meta property="og:title" content="Kauzalne strukture opservacionih medicinskih studija – Nikola N. Grubor">
+<meta property="og:description" content="Klasično se opservacione studije u medicini dele po kategorijama na osnovu dizajna. Didaktički nije uvek jasno zašto su baš takvi pristupi dizajnu poželjni iz kauzalne perspektive. Iza svakog dizajna stoji kauzalna struktura koja ih objedinjuje. Teorija identifikacije kauzalnih efekata putem grafova nam omogućava da ih sagledamo iz ovog drugog ugla.">
+<meta property="og:image" content="https://nikola-grubor.github.io/myblog/posts/sr/studije/spacetime.jpg">
+<meta property="og:site_name" content="Nikola N. Grubor">
+<meta property="og:image:height" content="1204">
+<meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="Kauzalne strukture opservacionih medicinskih studija – Nikola N. Grubor">
-<meta name="twitter:description" content="Klasično se opservacione studije u medicini dele po kategorijama na osnovu dizajna. Didaktički nije uvek jasno zašto su baš takvi pristupi dizajnu poželjni iz kauzalne perspektive. Iza svakog dizajna stoji kauzalna struktura koja ih objedinjuje. Teorija identifikacije kauzalnih efekata putem gafova nam omugućava da ih sagledamo iz ovog drugog ugla.">
+<meta name="twitter:description" content="Klasično se opservacione studije u medicini dele po kategorijama na osnovu dizajna. Didaktički nije uvek jasno zašto su baš takvi pristupi dizajnu poželjni iz kauzalne perspektive. Iza svakog dizajna stoji kauzalna struktura koja ih objedinjuje. Teorija identifikacije kauzalnih efekata putem grafova nam omogućava da ih sagledamo iz ovog drugog ugla.">
 <meta name="twitter:image" content="https://nikola-grubor.github.io/myblog/posts/sr/studije/spacetime.jpg">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Veb-sajt">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../../../index.html">
     <span class="navbar-title">Nikola N. Grubor</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Pretraži"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Prekidač navigacije" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Prekidač navigacije" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -157,11 +343,12 @@ window.Quarto = {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools tools-wide">
-    <a href="https://x.com/n_grubor" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-twitter-x"></i></a>
+    <a href="https://bsky.app/profile/ngrubor.bsky.social" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-bluesky"></i></a>
     <a href="https://github.com/nikola-grubor" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
     <a href="https://www.linkedin.com/in/herr-grubor/" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-linkedin"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Prekidač za tamnu temu"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Prekidač za tamnu temu" aria-label="Prekidač za tamnu temu"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Pretraži"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -172,7 +359,7 @@ window.Quarto = {
       <h1 class="title">Kauzalne strukture opservacionih medicinskih studija</h1>
                   <div>
         <div class="description">
-          Klasično se opservacione studije u medicini dele po kategorijama na osnovu dizajna. Didaktički nije uvek jasno zašto su <em>baš</em> takvi pristupi dizajnu poželjni iz kauzalne perspektive. Iza svakog dizajna stoji kauzalna struktura koja ih objedinjuje. Teorija identifikacije kauzalnih efekata putem gafova nam omugućava da ih sagledamo iz ovog drugog ugla.
+          Klasično se opservacione studije u medicini dele po kategorijama na osnovu dizajna. Didaktički nije uvek jasno zašto su <em>baš</em> takvi pristupi dizajnu poželjni iz kauzalne perspektive. Iza svakog dizajna stoji kauzalna struktura koja ih objedinjuje. Teorija identifikacije kauzalnih efekata putem grafova nam omogućava da ih sagledamo iz ovog drugog ugla.
         </div>
       </div>
                           <div class="quarto-categories">
@@ -211,7 +398,7 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Na ovoj stranici</h2>
    
   <ul>
@@ -235,23 +422,17 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content quarto-banner-title-block" id="quarto-document-content">
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
 
 
 
 
 
-<div class="cell">
-<style type="text/css">
-p {
-  text-align: justify
-}
-</style>
-</div>
+
 <section id="uvod" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Uvod</h1>
 <p>Opservacione studije imaju dva osnovna tipa dizajna na osnovu <strong>vremena</strong> u kojem se prikupljanje podataka dešava. U <strong>studijama preseka</strong> sva merenja se beleže u jednom trenutku (najčešće je to kratak vremenski interval koji obuhvata presek). Dok se u <strong>kohortnim studijama</strong> merenja prikupljaju čekanjem ishoda tokom dužeg vremenskog perioda u grupi ispitanika koja je definisana na početku studije (tzv. “kohorta”). <strong>Studija slučaj-kontrola</strong> počinje od ishoda koji se već desio i traži njegove uzroke unazad (retrospektivno) kroz vreme.</p>
-<p>Usmereni aciklični grafovi (engl. <em>directed acylic graphs</em>) predstavljaju grafički metod analiziranja kauzalnih struktura u prirodi <span class="citation" data-cites="StatisticalRethinking">(<a href="#ref-StatisticalRethinking" role="doc-biblioref">McElreath, 2020</a>, p.&nbsp;128)</span>. Čvorovi predstavljaju varijable u pretpostavljenom modelu uticaja, dok linije sa strelicama pokazuju tok uzroka i efekata među njima. Same linije ne označavaju nikakav specijalan odnos, već samo da postoji funckija (<span class="math inline">\(f(x)\)</span>) kojom su te varijable povezane. Uz pomoć teorije koju je postavio Džudea Perl moguće je izolovati samo efekte (strelice) koji nas interesuju, čak i u prisustvu pridruženih varijabli (engl. <em>confounder</em>) <span class="citation" data-cites="pearlCausalInferenceStatistics2016a">(<a href="#ref-pearlCausalInferenceStatistics2016a" role="doc-biblioref">Pearl i ostali, 2016</a>)</span>. Svaki kauzalni graf ima četiri osnovna gradivna elementa.</p>
+<p>Usmereni aciklični grafovi (engl. <em>directed acyclic graphs</em>) predstavljaju grafički metod analiziranja kauzalnih struktura u prirodi <span class="citation" data-cites="StatisticalRethinking">(<a href="#ref-StatisticalRethinking" role="doc-biblioref">McElreath, 2020</a>, p.&nbsp;128)</span>. Čvorovi predstavljaju varijable u pretpostavljenom modelu uticaja, dok linije sa strelicama pokazuju tok uzroka i efekata među njima. Same linije ne označavaju nikakav specijalan odnos, već samo da postoji funkcija (<span class="math inline">\(f(x)\)</span>) kojom su te varijable povezane. Uz pomoć teorije koju je postavio Džudea Perl moguće je izolovati samo efekte (strelice) koji nas interesuju, čak i u prisustvu konfaundera (engl. <em>confounder</em>), tj. zajedničkih uzroka izloženosti i ishoda <span class="citation" data-cites="pearlCausalInferenceStatistics2016a">(<a href="#ref-pearlCausalInferenceStatistics2016a" role="doc-biblioref">Pearl и остали, 2016</a>)</span>. Svaki kauzalni graf ima četiri osnovna gradivna elementa.</p>
 <div id="fig-elemental" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-elemental-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -313,7 +494,7 @@ Figura&nbsp;1: Gradivni elementi kauzalnog grafa.
 </figcaption>
 </figure>
 </div>
-<p>Asocijacije mogu slobodno da teku između <span class="math inline">\(X\)</span> i <span class="math inline">\(Y\)</span> preko <span class="math inline">\(Z\)</span> u svim slučajevima osim ako je varijabla <em>ušće</em>. Uticaji nepoželjnih varijabli se mogu isključiti metodom statističke stratifikacije i time izolovati samo uticaj željene varijable. Vizualni pristup analiziranja ih čini jako pogodnim didaktičkim alatom. U narednim poglavljima ćemo opistai neke tipične medicinske opservacione studije i ilustrovati zašto su uspešne u analizi uzroka i posledica.</p>
+<p>Asocijacije mogu slobodno da teku između <span class="math inline">\(X\)</span> i <span class="math inline">\(Y\)</span> preko <span class="math inline">\(Z\)</span> u svim slučajevima osim ako je varijabla <em>ušće</em>. Uticaji nepoželjnih varijabli se mogu isključiti metodom statističke stratifikacije i time izolovati samo uticaj željene varijable. Vizualni pristup analiziranja ih čini jako pogodnim didaktičkim alatom. U narednim poglavljima ćemo opisati neke tipične medicinske opservacione studije i ilustrovati zašto su uspešne u analizi uzroka i posledica.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-dag" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -322,7 +503,7 @@ Figura&nbsp;1: Gradivni elementi kauzalnog grafa.
 <img src="index_files/figure-html/fig-dag-1.png" class="img-fluid figure-img" width="384">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2: Usmereni aciklični graf. Pretpostavljeni uzrok <span class="math inline">\(X\)</span> utiče na pojavu <span class="math inline">\(Y\)</span>, dok pridružena varijabla <span class="math inline">\(C\)</span> svojim efektima utiče na oba. Crvenom bojom je označena linija čiji efekat nas interesuje.
+Figura&nbsp;2: Usmereni aciklični graf. Pretpostavljeni uzrok <span class="math inline">\(X\)</span> utiče na pojavu <span class="math inline">\(Y\)</span>, dok konfaunder <span class="math inline">\(C\)</span> svojim efektima utiče na oba. Crvenom bojom je označena linija čiji efekat nas interesuje.
 </figcaption>
 </figure>
 </div>
@@ -331,7 +512,7 @@ Figura&nbsp;2: Usmereni aciklični graf. Pretpostavljeni uzrok <span class="math
 </section>
 <section id="studija-preseka" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Studija preseka</h1>
-<p>Studije preseka podrazumevaju prikupljanje željenih podataka u jednom vremskom intervalu kako bi se ispitale associjacije između varijabli <span class="citation" data-cites="ClinicalResearch2013a">(<a href="#ref-ClinicalResearch2013a" role="doc-biblioref">Stephen B. Hulley, 2013</a>)</span>. Pošto asocijacije same po sebi nemaju kauzalnu strukturu (smer uticaja), na istraživaču je da odredi šta smatra ishodom, a šta prediktorom. Posto je presek u vremenu, istraživač se ne može osloniti na vremenski tok kao pomoć u određivanju uzroka i posledica. Olakšavajuća okolnost je što se neki demografski podaci se ne menjaju u odnosu na druge varijable, te su oni uvek prediktori (starost, pol). Još jedna posledica fiksiranosi u vremenu je da ovaj tip studije ne pruža informacije o incidenci (novonastalim slučajevima), već samo o prevalenci, proporciji trenutnih slučajeva.</p>
+<p>Studije preseka podrazumevaju prikupljanje željenih podataka u jednom vremenskom intervalu kako bi se ispitale asocijacije između varijabli <span class="citation" data-cites="ClinicalResearch2013a">(<a href="#ref-ClinicalResearch2013a" role="doc-biblioref">Stephen B. Hulley, 2013</a>)</span>. Pošto asocijacije same po sebi nemaju kauzalnu strukturu (smer uticaja), na istraživaču je da odredi šta smatra ishodom, a šta prediktorom. Pošto je presek u vremenu, istraživač se ne može osloniti na vremenski tok kao pomoć u određivanju uzroka i posledica. Olakšavajuća okolnost je što se neki demografski podaci ne menjaju u odnosu na druge varijable, te su oni uvek prediktori (starost, pol). Još jedna posledica fiksiranosti u vremenu je da ovaj tip studije ne pruža informacije o incidenci (novonastalim slučajevima), već samo o prevalenci, proporciji trenutnih slučajeva.</p>
 <div id="fig-csdag" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-csdag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -363,7 +544,7 @@ Figura&nbsp;2: Usmereni aciklični graf. Pretpostavljeni uzrok <span class="math
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-csdag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;3: (a) Osnovna stuktura varijabli u studiji preseka. Istraživač je taj koji definiše model. (b) Primer gde gojaznost utiče na poboljšano preživaljavanje pacijenata na dijalizi sa hroničnom bubrežnom insuficijencijom. Bez eliminacije uticaja gojaznosti na preživljavanje dobićemo nestavrno precenjen odnos gojaznosti i hronične bubrežne insuficijencije.
+Figura&nbsp;3: (a) Osnovna struktura varijabli u studiji preseka. Istraživač je taj koji definiše model. (b) Primer gde starost utiče i na gojaznost i na hipertenziju. Bez kontrolisanja za starost dobićemo pristrasnu procenu odnosa gojaznosti i hipertenzije. Oba podatka (gojaznost i prisustvo hipertenzije) mogu se izmeriti u istom trenutku, pa je pitanje prikladno za studiju preseka.
 </figcaption>
 </figure>
 </div>
@@ -373,14 +554,14 @@ Figura&nbsp;3: (a) Osnovna stuktura varijabli u studiji preseka. Istraživač je
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Primer istraživačkog pitanja
+<span class="screen-reader-only">Beleška</span>Primer istraživačkog pitanja
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <ul>
 <li>“Da li postoji odnos između telesne težine i hipertenzije?”</li>
-<li>“Kauzalni efekat telesne težine na nastanak hipertenzije?”</li>
-<li>“Asocijacija <em>prediktora</em> i <em>ishoda</em></li>
+<li>“Kauzalni efekat telesne težine na prisustvo hipertenzije?”</li>
+<li>“Asocijacija <em>prediktora</em> i <em>ishoda</em>”</li>
 </ul>
 </div>
 </div>
@@ -390,7 +571,7 @@ Primer istraživačkog pitanja
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Prednosti
+<span class="screen-reader-only">Savet</span>Prednosti
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -407,18 +588,18 @@ Prednosti
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Problemi
+<span class="screen-reader-only">Bitno</span>Problemi
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <ul>
 <li>Nepovoljne za retke ishode</li>
-<li>Teže je arugmentovati kauzalnost</li>
+<li>Teže je argumentovati kauzalnost</li>
 <li>Lako je pomešati uzroke i asocijacije</li>
 </ul>
 </div>
 </div>
-<p>Usmereni aciklički graf je alat koji nam služi da odgonetnemo moguće odnose u studijama ovog tipa. Uvek je zahvalno opisati istraživani fenomen kauzalnim dijagramom (<a href="#fig-csdag-2" class="quarto-xref">Figura&nbsp;3 (b)</a>) kako se ne bismo zavarali pri računanju uticaja između varijabli. Pošto ove studije ne mere incidencu, već samo prevalencu, posebno je bitno izmeriti sve pridružene varijable.</p>
+<p>Usmereni aciklički graf je alat koji nam služi da odgonetnemo moguće odnose u studijama ovog tipa. Uvek je zahvalno opisati istraživani fenomen kauzalnim dijagramom (<a href="#fig-csdag-2" class="quarto-xref">Figura&nbsp;3 (b)</a>) kako se ne bismo zavarali pri računanju uticaja između varijabli. Pošto ove studije ne mere incidencu, već samo prevalencu, posebno je bitno izmeriti sve konfaundere.</p>
 <!-- 
 
 Relativna prevalenca ishoda. Rezultat koji dobijamo kada poredimo pisustvo i odsustvo prediktora. Kao relativni rizik.
@@ -434,177 +615,172 @@ Tabela&nbsp;1: <code>ID</code> pacijenta se uvek odnosi na istu jedinicu posmatr
 </figcaption>
 <div aria-describedby="tbl-presek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
- 
+<!-- preamble start -->
 
-  
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tinytable_tofnaj2szlja7k1c57vz</title>
-    <style>
-.table td.tinytable_css_dfmw9o7h8669nmpws9ca, .table th.tinytable_css_dfmw9o7h8669nmpws9ca {    border-bottom: solid 0.1em #d3d8dc; }
-    </style>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>
-    MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']]
-      },
-      svg: {
-        fontCache: 'global'
-      }
-    };
-    </script>
-  
 
-  
+      function styleCell_79x9lbjgytenm6sempv6(i, j, css_id) {
+          var table = document.getElementById("tinytable_79x9lbjgytenm6sempv6");
+          var cell = table.querySelector(`[data-row="${i}"][data-col="${j}"]`);
+          if (cell) {
+              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
+              cell.classList.add(css_id);
+          } else {
+              console.warn(`Cell at (${i}, ${j}) not found.`);
+          }
+      }
+      function insertSpanRow(i, colspan, content) {
+        var table = document.getElementById('tinytable_79x9lbjgytenm6sempv6');
+        // Find the row with data-row attribute matching i
+        var targetRow = table.querySelector(`tr [data-row="${i}"]`).closest('tr');
+        var newRow = table.insertRow(targetRow.rowIndex);
+        var newCell = newRow.insertCell(0);
+        newCell.setAttribute("colspan", colspan);
+        newCell.setAttribute("data-col", "0");
+        newCell.setAttribute("data-row", i - 1);
+        // newCell.innerText = content;
+        // this may be unsafe, but innerText does not interpret <br>
+        newCell.innerHTML = content;
+      }
+      function spanCell_79x9lbjgytenm6sempv6(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_79x9lbjgytenm6sempv6");
+        const targetCell = table.querySelector(`[data-row="${i}"][data-col="${j}"]`);
+        if (!targetCell) {
+          console.warn(`Cell at (${i}, ${j}) not found.`);
+        }
+
+        // Get all cells that need to be removed
+        const cellsToRemove = [];
+        for (let r = 0; r < rowspan; r++) {
+          for (let c = 0; c < colspan; c++) {
+            if (r === 0 && c === 0) continue; // Skip the target cell
+            const cell = table.querySelector(`[data-row="${i + r}"][data-col="${j + c}"]`);
+            if (cell) {
+              cellsToRemove.push(cell);
+            }
+          }
+        }
+
+        // Remove all cells
+        cellsToRemove.forEach(cell => cell.remove());
+
+        // Set rowspan and colspan of the target cell if it exists
+        if (targetCell) {
+          targetCell.rowSpan = rowspan;
+          targetCell.colSpan = colspan;
+        }
+      }
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '5', j: 0 }, { i: '5', j: 1 }, { i: '5', j: 2 }, { i: '5', j: 3 }, { i: '5', j: 4 }, { i: '5', j: 5 }, { i: '5', j: 6 }, { i: '5', j: 7 }, { i: '5', j: 8 }, { i: '5', j: 9 }, { i: '5', j: 10 },  ], css_id: 'tinytable_css_tofnaj2szlja7k1c57vz',}, 
+          { positions: [ { i: '0', j: 0 }, { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 }, { i: '0', j: 6 }, { i: '0', j: 7 }, { i: '0', j: 8 }, { i: '0', j: 9 }, { i: '0', j: 10 },  ], css_id: 'tinytable_css_q45fnvkaziop86xci30t',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  styleCell_79x9lbjgytenm6sempv6(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <style>
+      /* tinytable css entries after */
+      .table td.tinytable_css_tofnaj2szlja7k1c57vz, .table th.tinytable_css_tofnaj2szlja7k1c57vz { border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_q45fnvkaziop86xci30t, .table th.tinytable_css_q45fnvkaziop86xci30t { border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+    </style>
     <div class="container">
-      <table class="table table-borderless" id="tinytable_tofnaj2szlja7k1c57vz" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table table-borderless" id="tinytable_79x9lbjgytenm6sempv6" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <thead>
         
               <tr>
-                <th scope="col">id</th>
-                <th scope="col">pol</th>
-                <th scope="col">starost</th>
-                <th scope="col">obrazovanje</th>
-                <th scope="col">prihodi_tercil</th>
-                <th scope="col">sistolni_ta</th>
-                <th scope="col">komorbiditeti</th>
-                <th scope="col">holesterol</th>
-                <th scope="col">faktor_rizika</th>
-                <th scope="col">faktor_rizika_2</th>
-                <th scope="col">stadijum</th>
+                <th scope="col" data-row="0" data-col="0">id</th>
+                <th scope="col" data-row="0" data-col="1">pol</th>
+                <th scope="col" data-row="0" data-col="2">starost</th>
+                <th scope="col" data-row="0" data-col="3">obrazovanje</th>
+                <th scope="col" data-row="0" data-col="4">prihodi_tercil</th>
+                <th scope="col" data-row="0" data-col="5">sistolni_ta</th>
+                <th scope="col" data-row="0" data-col="6">komorbiditeti</th>
+                <th scope="col" data-row="0" data-col="7">holesterol</th>
+                <th scope="col" data-row="0" data-col="8">faktor_rizika</th>
+                <th scope="col" data-row="0" data-col="9">faktor_rizika_2</th>
+                <th scope="col" data-row="0" data-col="10">stadijum</th>
               </tr>
         </thead>
         
         <tbody>
                 <tr>
-                  <td>1</td>
-                  <td>Z</td>
-                  <td>30</td>
-                  <td>Sekundarno</td>
-                  <td>2</td>
-                  <td>128</td>
-                  <td>DM    </td>
-                  <td>1.97</td>
-                  <td>Ne</td>
-                  <td>Ne</td>
-                  <td>Drugi</td>
+                  <td data-row="1" data-col="0">1</td>
+                  <td data-row="1" data-col="1">Z</td>
+                  <td data-row="1" data-col="2">30</td>
+                  <td data-row="1" data-col="3">Sekundarno</td>
+                  <td data-row="1" data-col="4">2</td>
+                  <td data-row="1" data-col="5">128</td>
+                  <td data-row="1" data-col="6">DM</td>
+                  <td data-row="1" data-col="7">1.97</td>
+                  <td data-row="1" data-col="8">Ne</td>
+                  <td data-row="1" data-col="9">Ne</td>
+                  <td data-row="1" data-col="10">Drugi</td>
                 </tr>
                 <tr>
-                  <td>2</td>
-                  <td>M</td>
-                  <td>65</td>
-                  <td>Primarno  </td>
-                  <td>2</td>
-                  <td>124</td>
-                  <td>DM|HTA</td>
-                  <td>4.52</td>
-                  <td>Ne</td>
-                  <td>Ne</td>
-                  <td>Prvi </td>
+                  <td data-row="2" data-col="0">2</td>
+                  <td data-row="2" data-col="1">M</td>
+                  <td data-row="2" data-col="2">65</td>
+                  <td data-row="2" data-col="3">Primarno</td>
+                  <td data-row="2" data-col="4">2</td>
+                  <td data-row="2" data-col="5">124</td>
+                  <td data-row="2" data-col="6">DM|HTA</td>
+                  <td data-row="2" data-col="7">4.52</td>
+                  <td data-row="2" data-col="8">Ne</td>
+                  <td data-row="2" data-col="9">Ne</td>
+                  <td data-row="2" data-col="10">Prvi</td>
                 </tr>
                 <tr>
-                  <td>3</td>
-                  <td>Z</td>
-                  <td>49</td>
-                  <td>Primarno  </td>
-                  <td>2</td>
-                  <td>104</td>
-                  <td>DM    </td>
-                  <td>2.09</td>
-                  <td>Ne</td>
-                  <td>Da</td>
-                  <td>Prvi </td>
+                  <td data-row="3" data-col="0">3</td>
+                  <td data-row="3" data-col="1">Z</td>
+                  <td data-row="3" data-col="2">49</td>
+                  <td data-row="3" data-col="3">Primarno</td>
+                  <td data-row="3" data-col="4">2</td>
+                  <td data-row="3" data-col="5">104</td>
+                  <td data-row="3" data-col="6">DM</td>
+                  <td data-row="3" data-col="7">2.09</td>
+                  <td data-row="3" data-col="8">Ne</td>
+                  <td data-row="3" data-col="9">Da</td>
+                  <td data-row="3" data-col="10">Prvi</td>
                 </tr>
                 <tr>
-                  <td>4</td>
-                  <td>M</td>
-                  <td>49</td>
-                  <td>Primarno  </td>
-                  <td>3</td>
-                  <td>139</td>
-                  <td>DM    </td>
-                  <td>2.98</td>
-                  <td>Ne</td>
-                  <td>Da</td>
-                  <td>Prvi </td>
+                  <td data-row="4" data-col="0">4</td>
+                  <td data-row="4" data-col="1">M</td>
+                  <td data-row="4" data-col="2">49</td>
+                  <td data-row="4" data-col="3">Primarno</td>
+                  <td data-row="4" data-col="4">3</td>
+                  <td data-row="4" data-col="5">139</td>
+                  <td data-row="4" data-col="6">DM</td>
+                  <td data-row="4" data-col="7">2.98</td>
+                  <td data-row="4" data-col="8">Ne</td>
+                  <td data-row="4" data-col="9">Da</td>
+                  <td data-row="4" data-col="10">Prvi</td>
                 </tr>
                 <tr>
-                  <td>5</td>
-                  <td>M</td>
-                  <td>52</td>
-                  <td>Više      </td>
-                  <td>2</td>
-                  <td>132</td>
-                  <td>DM    </td>
-                  <td>3.29</td>
-                  <td>Ne</td>
-                  <td>Ne</td>
-                  <td>Drugi</td>
+                  <td data-row="5" data-col="0">5</td>
+                  <td data-row="5" data-col="1">M</td>
+                  <td data-row="5" data-col="2">52</td>
+                  <td data-row="5" data-col="3">Više</td>
+                  <td data-row="5" data-col="4">2</td>
+                  <td data-row="5" data-col="5">132</td>
+                  <td data-row="5" data-col="6">DM</td>
+                  <td data-row="5" data-col="7">3.29</td>
+                  <td data-row="5" data-col="8">Ne</td>
+                  <td data-row="5" data-col="9">Ne</td>
+                  <td data-row="5" data-col="10">Drugi</td>
                 </tr>
         </tbody>
       </table>
     </div>
-
-    <script>
-      function styleCell_tinytable_79x9lbjgytenm6sempv6(i, j, css_id) {
-        var table = document.getElementById("tinytable_tofnaj2szlja7k1c57vz");
-        table.rows[i].cells[j].classList.add(css_id);
-      }
-      function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_tofnaj2szlja7k1c57vz');
-        var newRow = table.insertRow(i);
-        var newCell = newRow.insertCell(0);
-        newCell.setAttribute("colspan", colspan);
-        // newCell.innerText = content;
-        // this may be unsafe, but innerText does not interpret <br>
-        newCell.innerHTML = content;
-      }
-      function spanCell_tinytable_79x9lbjgytenm6sempv6(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_tofnaj2szlja7k1c57vz");
-        const targetRow = table.rows[i];
-        const targetCell = targetRow.cells[j];
-        for (let r = 0; r < rowspan; r++) {
-          // Only start deleting cells to the right for the first row (r == 0)
-          if (r === 0) {
-            // Delete cells to the right of the target cell in the first row
-            for (let c = colspan - 1; c > 0; c--) {
-              if (table.rows[i + r].cells[j + c]) {
-                table.rows[i + r].deleteCell(j + c);
-              }
-            }
-          }
-          // For rows below the first, delete starting from the target column
-          if (r > 0) {
-            for (let c = colspan - 1; c >= 0; c--) {
-              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
-                table.rows[i + r].deleteCell(j);
-              }
-            }
-          }
-        }
-        // Set rowspan and colspan of the target cell
-        targetCell.rowSpan = rowspan;
-        targetCell.colSpan = colspan;
-      }
-
-window.addEventListener('load', function () { styleCell_tinytable_79x9lbjgytenm6sempv6(0, 0, 'tinytable_css_dfmw9o7h8669nmpws9ca') })
-window.addEventListener('load', function () { styleCell_tinytable_79x9lbjgytenm6sempv6(0, 1, 'tinytable_css_dfmw9o7h8669nmpws9ca') })
-window.addEventListener('load', function () { styleCell_tinytable_79x9lbjgytenm6sempv6(0, 2, 'tinytable_css_dfmw9o7h8669nmpws9ca') })
-window.addEventListener('load', function () { styleCell_tinytable_79x9lbjgytenm6sempv6(0, 3, 'tinytable_css_dfmw9o7h8669nmpws9ca') })
-window.addEventListener('load', function () { styleCell_tinytable_79x9lbjgytenm6sempv6(0, 4, 'tinytable_css_dfmw9o7h8669nmpws9ca') })
-window.addEventListener('load', function () { styleCell_tinytable_79x9lbjgytenm6sempv6(0, 5, 'tinytable_css_dfmw9o7h8669nmpws9ca') })
-window.addEventListener('load', function () { styleCell_tinytable_79x9lbjgytenm6sempv6(0, 6, 'tinytable_css_dfmw9o7h8669nmpws9ca') })
-window.addEventListener('load', function () { styleCell_tinytable_79x9lbjgytenm6sempv6(0, 7, 'tinytable_css_dfmw9o7h8669nmpws9ca') })
-window.addEventListener('load', function () { styleCell_tinytable_79x9lbjgytenm6sempv6(0, 8, 'tinytable_css_dfmw9o7h8669nmpws9ca') })
-window.addEventListener('load', function () { styleCell_tinytable_79x9lbjgytenm6sempv6(0, 9, 'tinytable_css_dfmw9o7h8669nmpws9ca') })
-window.addEventListener('load', function () { styleCell_tinytable_79x9lbjgytenm6sempv6(0, 10, 'tinytable_css_dfmw9o7h8669nmpws9ca') })
-    </script>
-
-  
-
-
+<!-- hack to avoid NA insertion in last line -->
 </div>
 </div>
 </figure>
@@ -612,7 +788,7 @@ window.addEventListener('load', function () { styleCell_tinytable_79x9lbjgytenm6
 </div>
 <section id="serijske-studije-preseka-upitnici" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="serijske-studije-preseka-upitnici"><span class="header-section-number">2.1</span> Serijske studije preseka (upitnici)</h2>
-<p>Popis ili demografski upitnici su primeri serijskih studija preseka. U tom slučaju se studija preseka ponavlja na određen period vremena, recimo, svakih 5 godina. Razlikuje se od kohortnih studija jer se svaki put uzima novi uzorak ispitanika. Kako uzorak potiče iz populacije koja se menja (migracije, rođenja, smrti), promene na podacima će biti uslovljenje promenama u strukturi početne populacije. Analiza prikazana na <a href="#fig-cssdag" class="quarto-xref">Figura&nbsp;4</a> se može odnositi na vremensku seriju preseka ili više različitih populacija uključenih u analizu. Kako god, korisno je uočiti da se osnovni trougao uticaja (prikazan na <a href="#fig-csdag-1" class="quarto-xref">Figura&nbsp;3 (a)</a>) i dalje nalazi u sredini grafa, ma koliko njegovo proširenje delovalo komplikovano. Nepristrasna analiza uzroka u ovakvim mrežama uticaja prevazilazi obim ovog članka.</p>
+<p>Popis ili demografski upitnici su primeri serijskih studija preseka. U tom slučaju se studija preseka ponavlja na određen period vremena, recimo, svakih 5 godina. Razlikuje se od kohortnih studija jer se svaki put uzima novi uzorak ispitanika. Kako uzorak potiče iz populacije koja se menja (migracije, rođenja, smrti), promene na podacima će biti uslovljene promenama u strukturi početne populacije. Analiza prikazana na <a href="#fig-cssdag" class="quarto-xref">Figura&nbsp;4</a> se može odnositi na vremensku seriju preseka ili više različitih populacija uključenih u analizu. Kako god, korisno je uočiti da se osnovni trougao uticaja (prikazan na <a href="#fig-csdag-1" class="quarto-xref">Figura&nbsp;3 (a)</a>) i dalje nalazi u sredini grafa, ma koliko njegovo proširenje delovalo komplikovano. Nepristrasna analiza uzroka u ovakvim mrežama uticaja prevazilazi obim ovog članka.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-cssdag" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -621,7 +797,7 @@ window.addEventListener('load', function () { styleCell_tinytable_79x9lbjgytenm6
 <img src="index_files/figure-html/fig-cssdag-1.png" class="img-fluid figure-img" width="576">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cssdag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;4: Serijske (longitudinalne) studije preseka imaju veoma komplikovanu kauzalnu strukturu. Promene u populaciji utiču na preciznost merenja prediktora (<span class="math inline">\(P\)</span>) i ishoda (<span class="math inline">\(I\)</span>). Zajednička pridružena varijabla <span class="math inline">\(C\)</span>, kao i <span class="math inline">\(P\)</span> i <span class="math inline">\(I\)</span> više nisu merene precizno več sa greškama <span class="math inline">\(e_c, e_p, e_i\)</span>. Pored toga, zaokružene varijable su nisu opservirane direktno, već su funkcija pomenutih greški i njihovih opserviranih vrednosti <span class="math inline">\(C^*, P^*\)</span> i <span class="math inline">\(I^*\)</span>. Mi kao istraživači, imamo samo pristup opserviranim vrednostima koje su merene sa greškom.
+Figura&nbsp;4: Serijske studije preseka imaju veoma komplikovanu kauzalnu strukturu. Promene u populaciji utiču na preciznost merenja prediktora (<span class="math inline">\(P\)</span>) i ishoda (<span class="math inline">\(I\)</span>). Konfaunder <span class="math inline">\(C\)</span>, kao i <span class="math inline">\(P\)</span> i <span class="math inline">\(I\)</span> više nisu merene precizno već sa greškama <span class="math inline">\(e_c, e_p, e_i\)</span>. Pored toga, zaokružene varijable nisu opservirane direktno, već su funkcija pomenutih grešaka i njihovih opserviranih vrednosti <span class="math inline">\(C^*, P^*\)</span> i <span class="math inline">\(I^*\)</span>. Mi kao istraživači, imamo samo pristup opserviranim vrednostima koje su merene sa greškom.
 </figcaption>
 </figure>
 </div>
@@ -675,7 +851,7 @@ Figura&nbsp;4: Serijske (longitudinalne) studije preseka imaju veoma komplikovan
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kdag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;5: Osnovni kauzalni dijagram kohortne studije. Uticaj prediktora (<span class="math inline">\(P\)</span>) na ishod (<span class="math inline">\(I\)</span>) nije opserviran direktno zbog differencijalnog gubitka (<span class="math inline">\(G\)</span>) pacijenata tokom praćenja. Opserviran je pristrasan ishod (<span class="math inline">\(I^*\)</span>) uslovljen različitim uzrocima.
+Figura&nbsp;5: Osnovni kauzalni dijagram kohortne studije. Uticaj prediktora (<span class="math inline">\(P\)</span>) na ishod (<span class="math inline">\(I\)</span>) nije opserviran direktno zbog diferencijalnog gubitka (<span class="math inline">\(G\)</span>) pacijenata tokom praćenja. Opserviran je pristrasan ishod (<span class="math inline">\(I^*\)</span>) uslovljen različitim uzrocima.
 </figcaption>
 </figure>
 </div>
@@ -685,14 +861,14 @@ Figura&nbsp;5: Osnovni kauzalni dijagram kohortne studije. Uticaj prediktora (<s
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Primer istraživačkog pitanja
+<span class="screen-reader-only">Beleška</span>Primer istraživačkog pitanja
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <ul>
 <li>Da li postoji odnos između telesne težine i raka dojke?</li>
 <li>Koja je stopa nastanka depresije ukoliko je pacijent izložen hroničnom stresu?</li>
-<li>Kakav je rizik od nastanka leukemije kod dece koja su bila izložena CT skeneru?</li>
+<li>Kakav je rizik od nastanka leukemije kod dece koja su bila izložena CT snimanju?</li>
 <li>Koji je kauzalni efekat <em>prediktora</em> na prethodno definisan <em>ishod</em></li>
 </ul>
 </div>
@@ -703,7 +879,7 @@ Primer istraživačkog pitanja
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Prednosti
+<span class="screen-reader-only">Savet</span>Prednosti
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -719,371 +895,363 @@ Prednosti
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Problemi
+<span class="screen-reader-only">Bitno</span>Problemi
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li>Praćenje kohorte, gubitak pacijanata</li>
-<li>Ponovljenja merenja, preciznost merenja</li>
+<li>Praćenje kohorte, gubitak pacijenata</li>
+<li>Ponovljena merenja, preciznost merenja</li>
 <li>Dugo vreme izvođenja studije</li>
 </ul>
 </div>
 </div>
 <section id="prospektivna-i-retrospektivna-kohorta" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="prospektivna-i-retrospektivna-kohorta"><span class="header-section-number">3.1</span> Prospektivna i retrospektivna kohorta</h2>
-<p>U prospektivnoj kohorti merenje prediktora pre ishoda uspotavlja vremenski odnos između uzroka i posledice. Ovo ojačava kauzalni argument studije. Međutim, ako je ishod redak, neće se desiti dovoljno puta kako bi omogućio analizu.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Retrospektivna kohorta se razlikuje od prospektivne kohorte jer su se ishod, svi prediktori, kao i uspotavljanje kohorte <strong>već desili</strong>. Ovakva studija je moguća samo ako postoje adekvatni podaci već prikupljeni u nekom administrativnom registru za druge potrebe. Prednost je to što je istraživanje praktično već završeno i potrebno je samo prikupiti podatke. Nedostaci su što istraživač nema kontrolu nad kvalitetom postojećih podataka i traženim ishodom, te je moguće da podaci nisu dovoljni da odgovare na postavljeno instraživačko pitanje.</p>
+<p>U prospektivnoj kohorti merenje prediktora pre ishoda uspostavlja vremenski odnos između uzroka i posledice. Ovo ojačava kauzalni argument studije. Međutim, ako je ishod redak, neće se desiti dovoljno puta kako bi omogućio analizu.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Retrospektivna kohorta se razlikuje od prospektivne kohorte jer su se ishod, svi prediktori, kao i uspostavljanje kohorte <strong>već desili</strong>. Ovakva studija je moguća samo ako postoje adekvatni podaci već prikupljeni u nekom administrativnom registru za druge potrebe. Prednost je to što je istraživanje praktično već završeno i potrebno je samo prikupiti podatke. Nedostaci su što istraživač nema kontrolu nad kvalitetom postojećih podataka i traženim ishodom, te je moguće da podaci nisu dovoljni da odgovare na postavljeno istraživačko pitanje.</p>
 <!-- Variables: age, calendar period, exposure_i, covariate_i. -->
 <div class="cell">
 <div id="tbl-pk" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;2: Tabela podataka prikupljenih za analizu prospektivne kohorte. Varijabla <code>grupa</code> se odnosi na multiple kohorte. <code>datum_pocetka</code> je potrebno zabeležiti ako praćenje ne počinje u isto vreme za sve ispitanike; takođe omogućava naprednije verzije ugnježdenih studije slučaja i konrole unutar kohorti. <code>vreme_ishoda</code> ima jedinice u danima, mesecima, godinama, itd. Varijabla <code>cenzura</code> je potrebna kako bismo razlikovali pacijente koji su napustili studiju pre njenog završetka i one koji nisu imali događaj po njenom završetku.
+Tabela&nbsp;2: Tabela podataka prikupljenih za analizu prospektivne kohorte. Varijabla <code>grupa</code> se odnosi na multiple kohorte. <code>datum_pocetka</code> je potrebno zabeležiti ako praćenje ne počinje u isto vreme za sve ispitanike; takođe omogućava naprednije verzije ugnježdenih studija slučaja i kontrole unutar kohorti. <code>duzina_pracenja</code> je izražena u mesecima. Varijabla <code>cenzura</code> je potrebna kako bismo razlikovali pacijente koji su napustili studiju pre njenog završetka i one koji nisu imali događaj po njenom završetku.
 </figcaption>
 <div aria-describedby="tbl-pk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
- 
+<!-- preamble start -->
 
-  
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tinytable_qt3nr25zt9ozo3elnefi</title>
-    <style>
-.table td.tinytable_css_7uf8at9xjd5h17ak6m79, .table th.tinytable_css_7uf8at9xjd5h17ak6m79 {    border-bottom: solid 0.1em #d3d8dc; }
-    </style>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>
-    MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']]
-      },
-      svg: {
-        fontCache: 'global'
-      }
-    };
-    </script>
-  
 
-  
+      function styleCell_zqqym2u1m28tut8zxlrs(i, j, css_id) {
+          var table = document.getElementById("tinytable_zqqym2u1m28tut8zxlrs");
+          var cell = table.querySelector(`[data-row="${i}"][data-col="${j}"]`);
+          if (cell) {
+              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
+              cell.classList.add(css_id);
+          } else {
+              console.warn(`Cell at (${i}, ${j}) not found.`);
+          }
+      }
+      function insertSpanRow(i, colspan, content) {
+        var table = document.getElementById('tinytable_zqqym2u1m28tut8zxlrs');
+        // Find the row with data-row attribute matching i
+        var targetRow = table.querySelector(`tr [data-row="${i}"]`).closest('tr');
+        var newRow = table.insertRow(targetRow.rowIndex);
+        var newCell = newRow.insertCell(0);
+        newCell.setAttribute("colspan", colspan);
+        newCell.setAttribute("data-col", "0");
+        newCell.setAttribute("data-row", i - 1);
+        // newCell.innerText = content;
+        // this may be unsafe, but innerText does not interpret <br>
+        newCell.innerHTML = content;
+      }
+      function spanCell_zqqym2u1m28tut8zxlrs(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_zqqym2u1m28tut8zxlrs");
+        const targetCell = table.querySelector(`[data-row="${i}"][data-col="${j}"]`);
+        if (!targetCell) {
+          console.warn(`Cell at (${i}, ${j}) not found.`);
+        }
+
+        // Get all cells that need to be removed
+        const cellsToRemove = [];
+        for (let r = 0; r < rowspan; r++) {
+          for (let c = 0; c < colspan; c++) {
+            if (r === 0 && c === 0) continue; // Skip the target cell
+            const cell = table.querySelector(`[data-row="${i + r}"][data-col="${j + c}"]`);
+            if (cell) {
+              cellsToRemove.push(cell);
+            }
+          }
+        }
+
+        // Remove all cells
+        cellsToRemove.forEach(cell => cell.remove());
+
+        // Set rowspan and colspan of the target cell if it exists
+        if (targetCell) {
+          targetCell.rowSpan = rowspan;
+          targetCell.colSpan = colspan;
+        }
+      }
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '5', j: 0 }, { i: '5', j: 1 }, { i: '5', j: 2 }, { i: '5', j: 3 }, { i: '5', j: 4 }, { i: '5', j: 5 }, { i: '5', j: 6 }, { i: '5', j: 7 }, { i: '5', j: 8 }, { i: '5', j: 9 }, { i: '5', j: 10 },  ], css_id: 'tinytable_css_sjt79gha1iccutlt9f4z',}, 
+          { positions: [ { i: '0', j: 0 }, { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 }, { i: '0', j: 6 }, { i: '0', j: 7 }, { i: '0', j: 8 }, { i: '0', j: 9 }, { i: '0', j: 10 },  ], css_id: 'tinytable_css_wibxkgbtyto2hvgvpcjj',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  styleCell_zqqym2u1m28tut8zxlrs(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <style>
+      /* tinytable css entries after */
+      .table td.tinytable_css_sjt79gha1iccutlt9f4z, .table th.tinytable_css_sjt79gha1iccutlt9f4z { border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_wibxkgbtyto2hvgvpcjj, .table th.tinytable_css_wibxkgbtyto2hvgvpcjj { border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+    </style>
     <div class="container">
-      <table class="table table-borderless" id="tinytable_qt3nr25zt9ozo3elnefi" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table table-borderless" id="tinytable_zqqym2u1m28tut8zxlrs" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <thead>
         
               <tr>
-                <th scope="col">id</th>
-                <th scope="col">grupa</th>
-                <th scope="col">datum_pocetka</th>
-                <th scope="col">duzina_pracenja</th>
-                <th scope="col">cenzura</th>
-                <th scope="col">ishod</th>
-                <th scope="col">faktor_od_interesa</th>
-                <th scope="col">starost</th>
-                <th scope="col">tezina</th>
-                <th scope="col">sistolni_ta</th>
-                <th scope="col">stadijum</th>
+                <th scope="col" data-row="0" data-col="0">id</th>
+                <th scope="col" data-row="0" data-col="1">grupa</th>
+                <th scope="col" data-row="0" data-col="2">datum_pocetka</th>
+                <th scope="col" data-row="0" data-col="3">duzina_pracenja</th>
+                <th scope="col" data-row="0" data-col="4">cenzura</th>
+                <th scope="col" data-row="0" data-col="5">ishod</th>
+                <th scope="col" data-row="0" data-col="6">faktor_od_interesa</th>
+                <th scope="col" data-row="0" data-col="7">starost</th>
+                <th scope="col" data-row="0" data-col="8">tezina</th>
+                <th scope="col" data-row="0" data-col="9">sistolni_ta</th>
+                <th scope="col" data-row="0" data-col="10">stadijum</th>
               </tr>
         </thead>
         
         <tbody>
                 <tr>
-                  <td>1</td>
-                  <td>izlozen </td>
-                  <td>2011</td>
-                  <td>21</td>
-                  <td>1</td>
-                  <td>Ne</td>
-                  <td>4.58</td>
-                  <td>53</td>
-                  <td>100</td>
-                  <td>153</td>
-                  <td>Prvi </td>
+                  <td data-row="1" data-col="0">1</td>
+                  <td data-row="1" data-col="1">izlozen</td>
+                  <td data-row="1" data-col="2">2014</td>
+                  <td data-row="1" data-col="3">22</td>
+                  <td data-row="1" data-col="4">0</td>
+                  <td data-row="1" data-col="5">Da</td>
+                  <td data-row="1" data-col="6">2.24</td>
+                  <td data-row="1" data-col="7">41</td>
+                  <td data-row="1" data-col="8">88</td>
+                  <td data-row="1" data-col="9">129</td>
+                  <td data-row="1" data-col="10">Prvi</td>
                 </tr>
                 <tr>
-                  <td>2</td>
-                  <td>izlozen </td>
-                  <td>2015</td>
-                  <td>24</td>
-                  <td>1</td>
-                  <td>Da</td>
-                  <td>8.50</td>
-                  <td>46</td>
-                  <td> 79</td>
-                  <td>140</td>
-                  <td>Drugi</td>
+                  <td data-row="2" data-col="0">2</td>
+                  <td data-row="2" data-col="1">izlozen</td>
+                  <td data-row="2" data-col="2">2010</td>
+                  <td data-row="2" data-col="3">26</td>
+                  <td data-row="2" data-col="4">0</td>
+                  <td data-row="2" data-col="5">Ne</td>
+                  <td data-row="2" data-col="6">7.06</td>
+                  <td data-row="2" data-col="7">47</td>
+                  <td data-row="2" data-col="8">84</td>
+                  <td data-row="2" data-col="9">119</td>
+                  <td data-row="2" data-col="10">Prvi</td>
                 </tr>
                 <tr>
-                  <td>3</td>
-                  <td>izlozen </td>
-                  <td>2014</td>
-                  <td>25</td>
-                  <td>0</td>
-                  <td>Da</td>
-                  <td>5.42</td>
-                  <td>51</td>
-                  <td> 51</td>
-                  <td>116</td>
-                  <td>Prvi </td>
+                  <td data-row="3" data-col="0">3</td>
+                  <td data-row="3" data-col="1">izlozen</td>
+                  <td data-row="3" data-col="2">2011</td>
+                  <td data-row="3" data-col="3">23</td>
+                  <td data-row="3" data-col="4">0</td>
+                  <td data-row="3" data-col="5">Ne</td>
+                  <td data-row="3" data-col="6">4.92</td>
+                  <td data-row="3" data-col="7">41</td>
+                  <td data-row="3" data-col="8">51</td>
+                  <td data-row="3" data-col="9">84</td>
+                  <td data-row="3" data-col="10">Drugi</td>
                 </tr>
                 <tr>
-                  <td>4</td>
-                  <td>kontrola</td>
-                  <td>2010</td>
-                  <td>25</td>
-                  <td>1</td>
-                  <td>Da</td>
-                  <td>7.43</td>
-                  <td>39</td>
-                  <td> 61</td>
-                  <td>128</td>
-                  <td>Prvi </td>
+                  <td data-row="4" data-col="0">4</td>
+                  <td data-row="4" data-col="1">kontrola</td>
+                  <td data-row="4" data-col="2">2010</td>
+                  <td data-row="4" data-col="3">27</td>
+                  <td data-row="4" data-col="4">1</td>
+                  <td data-row="4" data-col="5">Da</td>
+                  <td data-row="4" data-col="6">6.32</td>
+                  <td data-row="4" data-col="7">55</td>
+                  <td data-row="4" data-col="8">83</td>
+                  <td data-row="4" data-col="9">120</td>
+                  <td data-row="4" data-col="10">Drugi</td>
                 </tr>
                 <tr>
-                  <td>5</td>
-                  <td>kontrola</td>
-                  <td>2010</td>
-                  <td>23</td>
-                  <td>1</td>
-                  <td>Da</td>
-                  <td>3.67</td>
-                  <td>34</td>
-                  <td> 52</td>
-                  <td>114</td>
-                  <td>Prvi </td>
+                  <td data-row="5" data-col="0">5</td>
+                  <td data-row="5" data-col="1">izlozen</td>
+                  <td data-row="5" data-col="2">2011</td>
+                  <td data-row="5" data-col="3">28</td>
+                  <td data-row="5" data-col="4">1</td>
+                  <td data-row="5" data-col="5">Da</td>
+                  <td data-row="5" data-col="6">1.89</td>
+                  <td data-row="5" data-col="7">35</td>
+                  <td data-row="5" data-col="8">35</td>
+                  <td data-row="5" data-col="9">119</td>
+                  <td data-row="5" data-col="10">Prvi</td>
                 </tr>
         </tbody>
       </table>
     </div>
-
-    <script>
-      function styleCell_tinytable_4zwfrbr1b5fei2wwaz9n(i, j, css_id) {
-        var table = document.getElementById("tinytable_qt3nr25zt9ozo3elnefi");
-        table.rows[i].cells[j].classList.add(css_id);
-      }
-      function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_qt3nr25zt9ozo3elnefi');
-        var newRow = table.insertRow(i);
-        var newCell = newRow.insertCell(0);
-        newCell.setAttribute("colspan", colspan);
-        // newCell.innerText = content;
-        // this may be unsafe, but innerText does not interpret <br>
-        newCell.innerHTML = content;
-      }
-      function spanCell_tinytable_4zwfrbr1b5fei2wwaz9n(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_qt3nr25zt9ozo3elnefi");
-        const targetRow = table.rows[i];
-        const targetCell = targetRow.cells[j];
-        for (let r = 0; r < rowspan; r++) {
-          // Only start deleting cells to the right for the first row (r == 0)
-          if (r === 0) {
-            // Delete cells to the right of the target cell in the first row
-            for (let c = colspan - 1; c > 0; c--) {
-              if (table.rows[i + r].cells[j + c]) {
-                table.rows[i + r].deleteCell(j + c);
-              }
-            }
-          }
-          // For rows below the first, delete starting from the target column
-          if (r > 0) {
-            for (let c = colspan - 1; c >= 0; c--) {
-              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
-                table.rows[i + r].deleteCell(j);
-              }
-            }
-          }
-        }
-        // Set rowspan and colspan of the target cell
-        targetCell.rowSpan = rowspan;
-        targetCell.colSpan = colspan;
-      }
-
-window.addEventListener('load', function () { styleCell_tinytable_4zwfrbr1b5fei2wwaz9n(0, 0, 'tinytable_css_7uf8at9xjd5h17ak6m79') })
-window.addEventListener('load', function () { styleCell_tinytable_4zwfrbr1b5fei2wwaz9n(0, 1, 'tinytable_css_7uf8at9xjd5h17ak6m79') })
-window.addEventListener('load', function () { styleCell_tinytable_4zwfrbr1b5fei2wwaz9n(0, 2, 'tinytable_css_7uf8at9xjd5h17ak6m79') })
-window.addEventListener('load', function () { styleCell_tinytable_4zwfrbr1b5fei2wwaz9n(0, 3, 'tinytable_css_7uf8at9xjd5h17ak6m79') })
-window.addEventListener('load', function () { styleCell_tinytable_4zwfrbr1b5fei2wwaz9n(0, 4, 'tinytable_css_7uf8at9xjd5h17ak6m79') })
-window.addEventListener('load', function () { styleCell_tinytable_4zwfrbr1b5fei2wwaz9n(0, 5, 'tinytable_css_7uf8at9xjd5h17ak6m79') })
-window.addEventListener('load', function () { styleCell_tinytable_4zwfrbr1b5fei2wwaz9n(0, 6, 'tinytable_css_7uf8at9xjd5h17ak6m79') })
-window.addEventListener('load', function () { styleCell_tinytable_4zwfrbr1b5fei2wwaz9n(0, 7, 'tinytable_css_7uf8at9xjd5h17ak6m79') })
-window.addEventListener('load', function () { styleCell_tinytable_4zwfrbr1b5fei2wwaz9n(0, 8, 'tinytable_css_7uf8at9xjd5h17ak6m79') })
-window.addEventListener('load', function () { styleCell_tinytable_4zwfrbr1b5fei2wwaz9n(0, 9, 'tinytable_css_7uf8at9xjd5h17ak6m79') })
-window.addEventListener('load', function () { styleCell_tinytable_4zwfrbr1b5fei2wwaz9n(0, 10, 'tinytable_css_7uf8at9xjd5h17ak6m79') })
-    </script>
-
-  
-
-
+<!-- hack to avoid NA insertion in last line -->
 </div>
 </div>
 </figure>
 </div>
 </div>
-<p>Kohorne studije nisu standardno smatrane za studije ponovljenih merenja jer su obično dizajnirane sa idejom reevaluacije po njenom završetku. Međutim, kada je prospektivna kohorta uspotavljena, moguće je ponavljati merenja tako da se ona pretvori u longitudinalnu sturiju sa ponovljenim merenjima.</p>
+<p>Kohortne studije nisu standardno smatrane za studije ponovljenih merenja jer su obično dizajnirane sa idejom reevaluacije po njenom završetku. Međutim, kada je prospektivna kohorta uspostavljena, moguće je ponavljati merenja tako da se ona pretvori u longitudinalnu studiju sa ponovljenim merenjima.</p>
 <div class="cell">
 <div id="tbl-rk" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;3: Tabela podataka prikupljenih za analizu prospektivne kohorte. <code>vreme_ishoda</code> ima jedinice u danima, mesecima, godinama, itd.
+Tabela&nbsp;3: Tabela podataka prikupljenih za analizu retrospektivne kohorte. <code>vreme_ishoda</code> ima jedinice u danima, mesecima, godinama, itd.
 </figcaption>
 <div aria-describedby="tbl-rk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
- 
+<!-- preamble start -->
 
-  
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tinytable_nvoa9eu9ny97v6gjw991</title>
-    <style>
-.table td.tinytable_css_emy158moel7sk8xa36aw, .table th.tinytable_css_emy158moel7sk8xa36aw {    border-bottom: solid 0.1em #d3d8dc; }
-    </style>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>
-    MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']]
-      },
-      svg: {
-        fontCache: 'global'
-      }
-    };
-    </script>
-  
 
-  
+      function styleCell_5rvyrj04aj196zmxn3sm(i, j, css_id) {
+          var table = document.getElementById("tinytable_5rvyrj04aj196zmxn3sm");
+          var cell = table.querySelector(`[data-row="${i}"][data-col="${j}"]`);
+          if (cell) {
+              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
+              cell.classList.add(css_id);
+          } else {
+              console.warn(`Cell at (${i}, ${j}) not found.`);
+          }
+      }
+      function insertSpanRow(i, colspan, content) {
+        var table = document.getElementById('tinytable_5rvyrj04aj196zmxn3sm');
+        // Find the row with data-row attribute matching i
+        var targetRow = table.querySelector(`tr [data-row="${i}"]`).closest('tr');
+        var newRow = table.insertRow(targetRow.rowIndex);
+        var newCell = newRow.insertCell(0);
+        newCell.setAttribute("colspan", colspan);
+        newCell.setAttribute("data-col", "0");
+        newCell.setAttribute("data-row", i - 1);
+        // newCell.innerText = content;
+        // this may be unsafe, but innerText does not interpret <br>
+        newCell.innerHTML = content;
+      }
+      function spanCell_5rvyrj04aj196zmxn3sm(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_5rvyrj04aj196zmxn3sm");
+        const targetCell = table.querySelector(`[data-row="${i}"][data-col="${j}"]`);
+        if (!targetCell) {
+          console.warn(`Cell at (${i}, ${j}) not found.`);
+        }
+
+        // Get all cells that need to be removed
+        const cellsToRemove = [];
+        for (let r = 0; r < rowspan; r++) {
+          for (let c = 0; c < colspan; c++) {
+            if (r === 0 && c === 0) continue; // Skip the target cell
+            const cell = table.querySelector(`[data-row="${i + r}"][data-col="${j + c}"]`);
+            if (cell) {
+              cellsToRemove.push(cell);
+            }
+          }
+        }
+
+        // Remove all cells
+        cellsToRemove.forEach(cell => cell.remove());
+
+        // Set rowspan and colspan of the target cell if it exists
+        if (targetCell) {
+          targetCell.rowSpan = rowspan;
+          targetCell.colSpan = colspan;
+        }
+      }
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '5', j: 0 }, { i: '5', j: 1 }, { i: '5', j: 2 }, { i: '5', j: 3 }, { i: '5', j: 4 }, { i: '5', j: 5 }, { i: '5', j: 6 }, { i: '5', j: 7 }, { i: '5', j: 8 },  ], css_id: 'tinytable_css_ntmvgpmpz7ez2wprpgm9',}, 
+          { positions: [ { i: '0', j: 0 }, { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 }, { i: '0', j: 6 }, { i: '0', j: 7 }, { i: '0', j: 8 },  ], css_id: 'tinytable_css_aw2wtx1jdo6yulflswu7',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  styleCell_5rvyrj04aj196zmxn3sm(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <style>
+      /* tinytable css entries after */
+      .table td.tinytable_css_ntmvgpmpz7ez2wprpgm9, .table th.tinytable_css_ntmvgpmpz7ez2wprpgm9 { border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_aw2wtx1jdo6yulflswu7, .table th.tinytable_css_aw2wtx1jdo6yulflswu7 { border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+    </style>
     <div class="container">
-      <table class="table table-borderless" id="tinytable_nvoa9eu9ny97v6gjw991" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table table-borderless" id="tinytable_5rvyrj04aj196zmxn3sm" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <thead>
         
               <tr>
-                <th scope="col">id</th>
-                <th scope="col">vreme_ishoda</th>
-                <th scope="col">ishod</th>
-                <th scope="col">starost</th>
-                <th scope="col">tezina</th>
-                <th scope="col">sistolni_ta</th>
-                <th scope="col">holesterol</th>
-                <th scope="col">dijabetes</th>
-                <th scope="col">stadijum</th>
+                <th scope="col" data-row="0" data-col="0">id</th>
+                <th scope="col" data-row="0" data-col="1">vreme_ishoda</th>
+                <th scope="col" data-row="0" data-col="2">ishod</th>
+                <th scope="col" data-row="0" data-col="3">starost</th>
+                <th scope="col" data-row="0" data-col="4">tezina</th>
+                <th scope="col" data-row="0" data-col="5">sistolni_ta</th>
+                <th scope="col" data-row="0" data-col="6">holesterol</th>
+                <th scope="col" data-row="0" data-col="7">dijabetes</th>
+                <th scope="col" data-row="0" data-col="8">stadijum</th>
               </tr>
         </thead>
         
         <tbody>
                 <tr>
-                  <td>1</td>
-                  <td>2.7</td>
-                  <td>Ne</td>
-                  <td>47</td>
-                  <td>106</td>
-                  <td>111</td>
-                  <td>5.27</td>
-                  <td>Da</td>
-                  <td>Prvi </td>
+                  <td data-row="1" data-col="0">1</td>
+                  <td data-row="1" data-col="1">1.9</td>
+                  <td data-row="1" data-col="2">Da</td>
+                  <td data-row="1" data-col="3">46</td>
+                  <td data-row="1" data-col="4">49</td>
+                  <td data-row="1" data-col="5">115</td>
+                  <td data-row="1" data-col="6">6.64</td>
+                  <td data-row="1" data-col="7">Ne</td>
+                  <td data-row="1" data-col="8">Prvi</td>
                 </tr>
                 <tr>
-                  <td>2</td>
-                  <td>0.3</td>
-                  <td>Ne</td>
-                  <td>55</td>
-                  <td> 45</td>
-                  <td>105</td>
-                  <td>5.74</td>
-                  <td>Da</td>
-                  <td>Prvi </td>
+                  <td data-row="2" data-col="0">2</td>
+                  <td data-row="2" data-col="1">2.8</td>
+                  <td data-row="2" data-col="2">Da</td>
+                  <td data-row="2" data-col="3">33</td>
+                  <td data-row="2" data-col="4">66</td>
+                  <td data-row="2" data-col="5">93</td>
+                  <td data-row="2" data-col="6">7.88</td>
+                  <td data-row="2" data-col="7">Da</td>
+                  <td data-row="2" data-col="8">Drugi</td>
                 </tr>
                 <tr>
-                  <td>3</td>
-                  <td>1.8</td>
-                  <td>Ne</td>
-                  <td>39</td>
-                  <td> 63</td>
-                  <td>122</td>
-                  <td>5.69</td>
-                  <td>Ne</td>
-                  <td>Prvi </td>
+                  <td data-row="3" data-col="0">3</td>
+                  <td data-row="3" data-col="1">4.9</td>
+                  <td data-row="3" data-col="2">Ne</td>
+                  <td data-row="3" data-col="3">39</td>
+                  <td data-row="3" data-col="4">56</td>
+                  <td data-row="3" data-col="5">127</td>
+                  <td data-row="3" data-col="6">7.09</td>
+                  <td data-row="3" data-col="7">Ne</td>
+                  <td data-row="3" data-col="8">Drugi</td>
                 </tr>
                 <tr>
-                  <td>4</td>
-                  <td>3.6</td>
-                  <td>Ne</td>
-                  <td>60</td>
-                  <td> 82</td>
-                  <td>120</td>
-                  <td>2.00</td>
-                  <td>Da</td>
-                  <td>Drugi</td>
+                  <td data-row="4" data-col="0">4</td>
+                  <td data-row="4" data-col="1">2.9</td>
+                  <td data-row="4" data-col="2">Ne</td>
+                  <td data-row="4" data-col="3">50</td>
+                  <td data-row="4" data-col="4">81</td>
+                  <td data-row="4" data-col="5">91</td>
+                  <td data-row="4" data-col="6">8.02</td>
+                  <td data-row="4" data-col="7">Ne</td>
+                  <td data-row="4" data-col="8">Prvi</td>
                 </tr>
                 <tr>
-                  <td>5</td>
-                  <td>4.1</td>
-                  <td>Da</td>
-                  <td>44</td>
-                  <td> 78</td>
-                  <td> 93</td>
-                  <td>6.60</td>
-                  <td>Ne</td>
-                  <td>Drugi</td>
+                  <td data-row="5" data-col="0">5</td>
+                  <td data-row="5" data-col="1">1.6</td>
+                  <td data-row="5" data-col="2">Da</td>
+                  <td data-row="5" data-col="3">45</td>
+                  <td data-row="5" data-col="4">83</td>
+                  <td data-row="5" data-col="5">112</td>
+                  <td data-row="5" data-col="6">3.37</td>
+                  <td data-row="5" data-col="7">Da</td>
+                  <td data-row="5" data-col="8">Prvi</td>
                 </tr>
         </tbody>
       </table>
     </div>
-
-    <script>
-      function styleCell_tinytable_t3pa4ziyw4mok4b1h3m7(i, j, css_id) {
-        var table = document.getElementById("tinytable_nvoa9eu9ny97v6gjw991");
-        table.rows[i].cells[j].classList.add(css_id);
-      }
-      function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_nvoa9eu9ny97v6gjw991');
-        var newRow = table.insertRow(i);
-        var newCell = newRow.insertCell(0);
-        newCell.setAttribute("colspan", colspan);
-        // newCell.innerText = content;
-        // this may be unsafe, but innerText does not interpret <br>
-        newCell.innerHTML = content;
-      }
-      function spanCell_tinytable_t3pa4ziyw4mok4b1h3m7(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_nvoa9eu9ny97v6gjw991");
-        const targetRow = table.rows[i];
-        const targetCell = targetRow.cells[j];
-        for (let r = 0; r < rowspan; r++) {
-          // Only start deleting cells to the right for the first row (r == 0)
-          if (r === 0) {
-            // Delete cells to the right of the target cell in the first row
-            for (let c = colspan - 1; c > 0; c--) {
-              if (table.rows[i + r].cells[j + c]) {
-                table.rows[i + r].deleteCell(j + c);
-              }
-            }
-          }
-          // For rows below the first, delete starting from the target column
-          if (r > 0) {
-            for (let c = colspan - 1; c >= 0; c--) {
-              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
-                table.rows[i + r].deleteCell(j);
-              }
-            }
-          }
-        }
-        // Set rowspan and colspan of the target cell
-        targetCell.rowSpan = rowspan;
-        targetCell.colSpan = colspan;
-      }
-
-window.addEventListener('load', function () { styleCell_tinytable_t3pa4ziyw4mok4b1h3m7(0, 0, 'tinytable_css_emy158moel7sk8xa36aw') })
-window.addEventListener('load', function () { styleCell_tinytable_t3pa4ziyw4mok4b1h3m7(0, 1, 'tinytable_css_emy158moel7sk8xa36aw') })
-window.addEventListener('load', function () { styleCell_tinytable_t3pa4ziyw4mok4b1h3m7(0, 2, 'tinytable_css_emy158moel7sk8xa36aw') })
-window.addEventListener('load', function () { styleCell_tinytable_t3pa4ziyw4mok4b1h3m7(0, 3, 'tinytable_css_emy158moel7sk8xa36aw') })
-window.addEventListener('load', function () { styleCell_tinytable_t3pa4ziyw4mok4b1h3m7(0, 4, 'tinytable_css_emy158moel7sk8xa36aw') })
-window.addEventListener('load', function () { styleCell_tinytable_t3pa4ziyw4mok4b1h3m7(0, 5, 'tinytable_css_emy158moel7sk8xa36aw') })
-window.addEventListener('load', function () { styleCell_tinytable_t3pa4ziyw4mok4b1h3m7(0, 6, 'tinytable_css_emy158moel7sk8xa36aw') })
-window.addEventListener('load', function () { styleCell_tinytable_t3pa4ziyw4mok4b1h3m7(0, 7, 'tinytable_css_emy158moel7sk8xa36aw') })
-window.addEventListener('load', function () { styleCell_tinytable_t3pa4ziyw4mok4b1h3m7(0, 8, 'tinytable_css_emy158moel7sk8xa36aw') })
-    </script>
-
-  
-
-
+<!-- hack to avoid NA insertion in last line -->
 </div>
 </div>
 </figure>
@@ -1092,7 +1260,7 @@ window.addEventListener('load', function () { styleCell_tinytable_t3pa4ziyw4mok4
 </section>
 <section id="multipla-kohortna-studija" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="multipla-kohortna-studija"><span class="header-section-number">3.2</span> Multipla kohortna studija</h2>
-<p>Multiple kohortna studije je potencijano jedan od retkih dizajnova koji omogućava proučavanje radnih i sredinskih rizika. Podaci iz administrativnih registara se mogu koristiti kao eksterne kontrole kohorti koja je pod praćenjem.</p>
+<p>Multipla kohortna studija je potencijalno jedan od retkih dizajnova koji omogućava proučavanje radnih i sredinskih rizika. Podaci iz administrativnih registara se mogu koristiti kao eksterne kontrole kohorte koja je pod praćenjem.</p>
 <div id="fig-kdagmulti" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-kdagmulti-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1116,7 +1284,7 @@ window.addEventListener('load', function () { styleCell_tinytable_t3pa4ziyw4mok4
 <img src="index_files/figure-html/fig-kdagmulti-2.png" class="img-fluid figure-img" data-ref-parent="fig-kdagmulti" width="576">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-kdagmulti-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(b) Primer kauzalnog dijagrama studije efekta rada u uranijumskim rudnicima na razvitak karcinoma pluća. Populacija radnika i populacije njima sličnim ljudima je praćena za razvitak ishoda.
+(b) Primer kauzalnog dijagrama studije efekta rada u uranijumskim rudnicima na razvitak karcinoma pluća. Populacija radnika i populacija njima sličnih ljudi praćene su za razvitak ishoda.
 </figcaption>
 </figure>
 </div>
@@ -1124,11 +1292,11 @@ window.addEventListener('load', function () { styleCell_tinytable_t3pa4ziyw4mok4
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kdagmulti-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;6: Kohorte uzete iz različitih populacija utiču na grešku merenja prediktora (<span class="math inline">\(e_p\)</span>). Pored toga, moguće su i druge pridružene varijable koje otežavaju nepristrasnu analizu.
+Figura&nbsp;6: Kohorte uzete iz različitih populacija utiču na grešku merenja prediktora (<span class="math inline">\(e_p\)</span>). Pored toga, mogući su i drugi konfaunderi koji otežavaju nepristrasnu analizu.
 </figcaption>
 </figure>
 </div>
-<p>Naravno, raznolike greške merenja su moguće. Jedna od manje benignih je činjenica da ispitanici iz različitih populacija mogu biti izgubljene iz kohorte različitim stopama (spoj <a href="#fig-kdagmulti-2" class="quarto-xref">Figura&nbsp;6 (b)</a> i <a href="#fig-kdag-2" class="quarto-xref">Figura&nbsp;5 (b)</a>), te će to izmeniti asocijaciju ukoliko ne budemo pažljivi.</p>
+<p>Naravno, raznolike greške merenja su moguće. Jedna od manje benignih je činjenica da ispitanici iz različitih populacija mogu biti izgubljeni iz kohorte različitom stopom (spoj <a href="#fig-kdagmulti-2" class="quarto-xref">Figura&nbsp;6 (b)</a> i <a href="#fig-kdag-2" class="quarto-xref">Figura&nbsp;5 (b)</a>), te će to izmeniti asocijaciju ukoliko ne budemo pažljivi.</p>
 <div class="cell">
 <div id="tbl-mk" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -1137,170 +1305,166 @@ Tabela&nbsp;4: Tabela podataka prikupljenih za analizu multiple kohorte. Varijab
 </figcaption>
 <div aria-describedby="tbl-mk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
- 
+<!-- preamble start -->
 
-  
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tinytable_beys6sx809m5vfpf1xdt</title>
-    <style>
-.table td.tinytable_css_rkmto5329rb20wzcecth, .table th.tinytable_css_rkmto5329rb20wzcecth {    border-bottom: solid 0.1em #d3d8dc; }
-    </style>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>
-    MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']]
-      },
-      svg: {
-        fontCache: 'global'
-      }
-    };
-    </script>
-  
 
-  
+      function styleCell_3n32a9sm4nvoa9eu9ny9(i, j, css_id) {
+          var table = document.getElementById("tinytable_3n32a9sm4nvoa9eu9ny9");
+          var cell = table.querySelector(`[data-row="${i}"][data-col="${j}"]`);
+          if (cell) {
+              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
+              cell.classList.add(css_id);
+          } else {
+              console.warn(`Cell at (${i}, ${j}) not found.`);
+          }
+      }
+      function insertSpanRow(i, colspan, content) {
+        var table = document.getElementById('tinytable_3n32a9sm4nvoa9eu9ny9');
+        // Find the row with data-row attribute matching i
+        var targetRow = table.querySelector(`tr [data-row="${i}"]`).closest('tr');
+        var newRow = table.insertRow(targetRow.rowIndex);
+        var newCell = newRow.insertCell(0);
+        newCell.setAttribute("colspan", colspan);
+        newCell.setAttribute("data-col", "0");
+        newCell.setAttribute("data-row", i - 1);
+        // newCell.innerText = content;
+        // this may be unsafe, but innerText does not interpret <br>
+        newCell.innerHTML = content;
+      }
+      function spanCell_3n32a9sm4nvoa9eu9ny9(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_3n32a9sm4nvoa9eu9ny9");
+        const targetCell = table.querySelector(`[data-row="${i}"][data-col="${j}"]`);
+        if (!targetCell) {
+          console.warn(`Cell at (${i}, ${j}) not found.`);
+        }
+
+        // Get all cells that need to be removed
+        const cellsToRemove = [];
+        for (let r = 0; r < rowspan; r++) {
+          for (let c = 0; c < colspan; c++) {
+            if (r === 0 && c === 0) continue; // Skip the target cell
+            const cell = table.querySelector(`[data-row="${i + r}"][data-col="${j + c}"]`);
+            if (cell) {
+              cellsToRemove.push(cell);
+            }
+          }
+        }
+
+        // Remove all cells
+        cellsToRemove.forEach(cell => cell.remove());
+
+        // Set rowspan and colspan of the target cell if it exists
+        if (targetCell) {
+          targetCell.rowSpan = rowspan;
+          targetCell.colSpan = colspan;
+        }
+      }
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '5', j: 0 }, { i: '5', j: 1 }, { i: '5', j: 2 }, { i: '5', j: 3 }, { i: '5', j: 4 }, { i: '5', j: 5 }, { i: '5', j: 6 }, { i: '5', j: 7 }, { i: '5', j: 8 }, { i: '5', j: 9 },  ], css_id: 'tinytable_css_sk8xa36awak92yxrc715',}, 
+          { positions: [ { i: '0', j: 0 }, { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 }, { i: '0', j: 6 }, { i: '0', j: 7 }, { i: '0', j: 8 }, { i: '0', j: 9 },  ], css_id: 'tinytable_css_7v6gjw991emy158moel7',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  styleCell_3n32a9sm4nvoa9eu9ny9(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <style>
+      /* tinytable css entries after */
+      .table td.tinytable_css_sk8xa36awak92yxrc715, .table th.tinytable_css_sk8xa36awak92yxrc715 { border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_7v6gjw991emy158moel7, .table th.tinytable_css_7v6gjw991emy158moel7 { border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+    </style>
     <div class="container">
-      <table class="table table-borderless" id="tinytable_beys6sx809m5vfpf1xdt" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table table-borderless" id="tinytable_3n32a9sm4nvoa9eu9ny9" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <thead>
         
               <tr>
-                <th scope="col">id</th>
-                <th scope="col">grupa</th>
-                <th scope="col">vreme_ishoda</th>
-                <th scope="col">ishod</th>
-                <th scope="col">starost</th>
-                <th scope="col">tezina</th>
-                <th scope="col">sistolni_ta</th>
-                <th scope="col">holesterol</th>
-                <th scope="col">dijabetes</th>
-                <th scope="col">stadijum</th>
+                <th scope="col" data-row="0" data-col="0">id</th>
+                <th scope="col" data-row="0" data-col="1">grupa</th>
+                <th scope="col" data-row="0" data-col="2">vreme_ishoda</th>
+                <th scope="col" data-row="0" data-col="3">ishod</th>
+                <th scope="col" data-row="0" data-col="4">starost</th>
+                <th scope="col" data-row="0" data-col="5">tezina</th>
+                <th scope="col" data-row="0" data-col="6">sistolni_ta</th>
+                <th scope="col" data-row="0" data-col="7">holesterol</th>
+                <th scope="col" data-row="0" data-col="8">dijabetes</th>
+                <th scope="col" data-row="0" data-col="9">stadijum</th>
               </tr>
         </thead>
         
         <tbody>
                 <tr>
-                  <td>1</td>
-                  <td>izlozen </td>
-                  <td>2.3</td>
-                  <td>Da</td>
-                  <td>64</td>
-                  <td>63</td>
-                  <td>102</td>
-                  <td> 2.82</td>
-                  <td>Ne</td>
-                  <td>Treci</td>
+                  <td data-row="1" data-col="0">1</td>
+                  <td data-row="1" data-col="1">izlozen</td>
+                  <td data-row="1" data-col="2">3.2</td>
+                  <td data-row="1" data-col="3">Ne</td>
+                  <td data-row="1" data-col="4">47</td>
+                  <td data-row="1" data-col="5">39</td>
+                  <td data-row="1" data-col="6">111</td>
+                  <td data-row="1" data-col="7">5.00</td>
+                  <td data-row="1" data-col="8">Ne</td>
+                  <td data-row="1" data-col="9">Drugi</td>
                 </tr>
                 <tr>
-                  <td>2</td>
-                  <td>izlozen </td>
-                  <td>3.6</td>
-                  <td>Ne</td>
-                  <td>54</td>
-                  <td>81</td>
-                  <td>130</td>
-                  <td> 8.50</td>
-                  <td>Ne</td>
-                  <td>Prvi </td>
+                  <td data-row="2" data-col="0">2</td>
+                  <td data-row="2" data-col="1">kontrola</td>
+                  <td data-row="2" data-col="2">3.2</td>
+                  <td data-row="2" data-col="3">Ne</td>
+                  <td data-row="2" data-col="4">60</td>
+                  <td data-row="2" data-col="5">91</td>
+                  <td data-row="2" data-col="6">110</td>
+                  <td data-row="2" data-col="7">6.47</td>
+                  <td data-row="2" data-col="8">Ne</td>
+                  <td data-row="2" data-col="9">Treci</td>
                 </tr>
                 <tr>
-                  <td>3</td>
-                  <td>izlozen </td>
-                  <td>2.1</td>
-                  <td>Ne</td>
-                  <td>43</td>
-                  <td>52</td>
-                  <td>156</td>
-                  <td> 5.92</td>
-                  <td>Ne</td>
-                  <td>Drugi</td>
+                  <td data-row="3" data-col="0">3</td>
+                  <td data-row="3" data-col="1">kontrola</td>
+                  <td data-row="3" data-col="2">1.9</td>
+                  <td data-row="3" data-col="3">Da</td>
+                  <td data-row="3" data-col="4">61</td>
+                  <td data-row="3" data-col="5">72</td>
+                  <td data-row="3" data-col="6">115</td>
+                  <td data-row="3" data-col="7">6.70</td>
+                  <td data-row="3" data-col="8">Ne</td>
+                  <td data-row="3" data-col="9">Drugi</td>
                 </tr>
                 <tr>
-                  <td>4</td>
-                  <td>kontrola</td>
-                  <td>2.7</td>
-                  <td>Ne</td>
-                  <td>48</td>
-                  <td>83</td>
-                  <td>112</td>
-                  <td>10.13</td>
-                  <td>Ne</td>
-                  <td>Prvi </td>
+                  <td data-row="4" data-col="0">4</td>
+                  <td data-row="4" data-col="1">izlozen</td>
+                  <td data-row="4" data-col="2">3.5</td>
+                  <td data-row="4" data-col="3">Da</td>
+                  <td data-row="4" data-col="4">55</td>
+                  <td data-row="4" data-col="5">70</td>
+                  <td data-row="4" data-col="6">95</td>
+                  <td data-row="4" data-col="7">8.76</td>
+                  <td data-row="4" data-col="8">Ne</td>
+                  <td data-row="4" data-col="9">Prvi</td>
                 </tr>
                 <tr>
-                  <td>5</td>
-                  <td>izlozen </td>
-                  <td>3.6</td>
-                  <td>Ne</td>
-                  <td>47</td>
-                  <td>83</td>
-                  <td>133</td>
-                  <td> 0.79</td>
-                  <td>Ne</td>
-                  <td>Prvi </td>
+                  <td data-row="5" data-col="0">5</td>
+                  <td data-row="5" data-col="1">kontrola</td>
+                  <td data-row="5" data-col="2">4.4</td>
+                  <td data-row="5" data-col="3">Da</td>
+                  <td data-row="5" data-col="4">49</td>
+                  <td data-row="5" data-col="5">66</td>
+                  <td data-row="5" data-col="6">148</td>
+                  <td data-row="5" data-col="7">1.92</td>
+                  <td data-row="5" data-col="8">Ne</td>
+                  <td data-row="5" data-col="9">Prvi</td>
                 </tr>
         </tbody>
       </table>
     </div>
-
-    <script>
-      function styleCell_tinytable_pczorsckosjsccy4cmr7(i, j, css_id) {
-        var table = document.getElementById("tinytable_beys6sx809m5vfpf1xdt");
-        table.rows[i].cells[j].classList.add(css_id);
-      }
-      function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_beys6sx809m5vfpf1xdt');
-        var newRow = table.insertRow(i);
-        var newCell = newRow.insertCell(0);
-        newCell.setAttribute("colspan", colspan);
-        // newCell.innerText = content;
-        // this may be unsafe, but innerText does not interpret <br>
-        newCell.innerHTML = content;
-      }
-      function spanCell_tinytable_pczorsckosjsccy4cmr7(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_beys6sx809m5vfpf1xdt");
-        const targetRow = table.rows[i];
-        const targetCell = targetRow.cells[j];
-        for (let r = 0; r < rowspan; r++) {
-          // Only start deleting cells to the right for the first row (r == 0)
-          if (r === 0) {
-            // Delete cells to the right of the target cell in the first row
-            for (let c = colspan - 1; c > 0; c--) {
-              if (table.rows[i + r].cells[j + c]) {
-                table.rows[i + r].deleteCell(j + c);
-              }
-            }
-          }
-          // For rows below the first, delete starting from the target column
-          if (r > 0) {
-            for (let c = colspan - 1; c >= 0; c--) {
-              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
-                table.rows[i + r].deleteCell(j);
-              }
-            }
-          }
-        }
-        // Set rowspan and colspan of the target cell
-        targetCell.rowSpan = rowspan;
-        targetCell.colSpan = colspan;
-      }
-
-window.addEventListener('load', function () { styleCell_tinytable_pczorsckosjsccy4cmr7(0, 0, 'tinytable_css_rkmto5329rb20wzcecth') })
-window.addEventListener('load', function () { styleCell_tinytable_pczorsckosjsccy4cmr7(0, 1, 'tinytable_css_rkmto5329rb20wzcecth') })
-window.addEventListener('load', function () { styleCell_tinytable_pczorsckosjsccy4cmr7(0, 2, 'tinytable_css_rkmto5329rb20wzcecth') })
-window.addEventListener('load', function () { styleCell_tinytable_pczorsckosjsccy4cmr7(0, 3, 'tinytable_css_rkmto5329rb20wzcecth') })
-window.addEventListener('load', function () { styleCell_tinytable_pczorsckosjsccy4cmr7(0, 4, 'tinytable_css_rkmto5329rb20wzcecth') })
-window.addEventListener('load', function () { styleCell_tinytable_pczorsckosjsccy4cmr7(0, 5, 'tinytable_css_rkmto5329rb20wzcecth') })
-window.addEventListener('load', function () { styleCell_tinytable_pczorsckosjsccy4cmr7(0, 6, 'tinytable_css_rkmto5329rb20wzcecth') })
-window.addEventListener('load', function () { styleCell_tinytable_pczorsckosjsccy4cmr7(0, 7, 'tinytable_css_rkmto5329rb20wzcecth') })
-window.addEventListener('load', function () { styleCell_tinytable_pczorsckosjsccy4cmr7(0, 8, 'tinytable_css_rkmto5329rb20wzcecth') })
-window.addEventListener('load', function () { styleCell_tinytable_pczorsckosjsccy4cmr7(0, 9, 'tinytable_css_rkmto5329rb20wzcecth') })
-    </script>
-
-  
-
-
+<!-- hack to avoid NA insertion in last line -->
 </div>
 </div>
 </figure>
@@ -1310,7 +1474,7 @@ window.addEventListener('load', function () { styleCell_tinytable_pczorsckosjscc
 </section>
 <section id="longitudinalna-studija" class="level1" data-number="4">
 <h1 data-number="4"><span class="header-section-number">4</span> Longitudinalna studija</h1>
-<p>Longitudinalni podaci su multidimenzionalna<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> merenja u vremenu. Kada se iste opservacione jedinice beleže kroz vreme one se još nazivaju i panel podacima. <strong>Vremenske serije</strong> i <strong>studije preseka</strong> se mogu smatrati specijalnim jednodimenzionalnim oblicima panel podataka (npr. isti pacijenti su praćeni kroz vreme).<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> <strong>Kohortne studije</strong> su podtip longitudinalne studije gde se <em>definiše kohorta</em> na počteku studije. Opšte longitudinalne studije ne moraju pratiti usko definisanu grupu ispitanika. Njihovi kauzalni grafovi mogu podrazumevati vremenski promenljive uticaje (videti <a href="#fig-series" class="quarto-xref">Figura&nbsp;7</a>).</p>
+<p>Longitudinalni podaci su multidimenzionalna<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> merenja u vremenu. Kada se iste opservacione jedinice beleže kroz vreme one se još nazivaju i panel podacima. <strong>Vremenske serije</strong> i <strong>studije preseka</strong> se mogu smatrati specijalnim jednodimenzionalnim oblicima panel podataka (npr. isti pacijenti su praćeni kroz vreme).<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> <strong>Kohortne studije</strong> su podtip longitudinalne studije gde se <em>definiše kohorta</em> na početku studije. Opšte longitudinalne studije ne moraju pratiti usko definisanu grupu ispitanika. Njihovi kauzalni grafovi mogu podrazumevati vremenski promenljive uticaje (videti <a href="#fig-series" class="quarto-xref">Figura&nbsp;7</a>).</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-series" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -1319,170 +1483,174 @@ window.addEventListener('load', function () { styleCell_tinytable_pczorsckosjscc
 <img src="index_files/figure-html/fig-series-1.png" class="img-fluid figure-img" width="576">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-series-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;7: Kauzalni graf vremenskog praćenja uticaja različitih doza eritropoetina na preživaljavanje pacijenata.<span class="math inline">\(Hg\)</span>, hemoglobin; <span class="math inline">\(Epo\)</span>, eritropoetin; <span class="math inline">\(Status\)</span>, status pacijenta (npr. živ/preminuo). Indeksi označavaju vreme merenja, tako da je <span class="math inline">\(Hg_0\)</span> izmeren hemoglobin u vremenu <span class="math inline">\(t_0\)</span>. Neopservirana varijabla <span class="math inline">\(U\)</span> predstavlja pridužene varijable (npr. težina bolesti). Strelica iz <span class="math inline">\(Status_1\)</span> u <span class="math inline">\(Status_2\)</span> je podrazumevana.
+Figura&nbsp;7: Kauzalni graf vremenskog praćenja uticaja različitih doza eritropoetina na preživljavanje pacijenata. <span class="math inline">\(Hg\)</span>, hemoglobin; <span class="math inline">\(Epo\)</span>, eritropoetin; <span class="math inline">\(Status\)</span>, status pacijenta (npr. živ/preminuo). Indeksi označavaju vreme merenja, tako da je <span class="math inline">\(Hg_0\)</span> izmeren hemoglobin u vremenu <span class="math inline">\(t_0\)</span>. Neopservirana varijabla <span class="math inline">\(U\)</span> predstavlja konfaundere (npr. težinu bolesti). Hemoglobin <span class="math inline">\(Hg_1\)</span> je istovremeno posledica ranije terapije (<span class="math inline">\(Epo_0
+ightarrow Hg_1\)</span>) i uzrok kasnije terapije (<span class="math inline">\(Hg_1
+ightarrow Epo_1\)</span>). Strelica iz <span class="math inline">\(Status_1\)</span> u <span class="math inline">\(Status_2\)</span> je podrazumevana.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
+<p>Ovakva struktura se naziva povratnom spregom terapije i konfaundera (engl. <em>treatment-confounder feedback</em>). Kada procenjujemo efekat kasnije doze (<span class="math inline">\(Epo_1\)</span>) na <span class="math inline">\(Status_2\)</span>, moramo kontrolisati za <span class="math inline">\(Hg_1\)</span> jer je on konfaunder: lekari daju veće doze pacijentima sa nižim hemoglobinom. Međutim, <span class="math inline">\(Hg_1\)</span> je i posrednik efekta ranije doze (<span class="math inline">\(Epo_0 \rightarrow Hg_1\)</span>), pa kontrolisanjem za njega prekidamo deo efekta <span class="math inline">\(Epo_0\)</span> koji želimo da izmerimo. Pored toga, <span class="math inline">\(Hg_1\)</span> je ušće na putu <span class="math inline">\(Epo_0 \rightarrow Hg_1 \leftarrow U \rightarrow Status_2\)</span>, pa kontrolisanje za njega otvara put kroz neizmerenu varijablu <span class="math inline">\(U\)</span> i stvara lažnu asocijaciju. Ni klasična regresija sa <span class="math inline">\(Hg_1\)</span>, ni regresija bez njega ne daje nepristrasnu procenu ukupnog efekta terapije tokom vremena. Za takva pitanja razvijene su posebne metode (tzv. g-metode, npr. inverzno ponderisanje verovatnoćom terapije i g-formula), koje prevazilaze obim ovog članka.</p>
 <div class="cell">
 <div class="cell-output-display">
- 
+<!-- preamble start -->
 
-  
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tinytable_2acizjug3mfda4b5yedg</title>
-    <style>
-.table td.tinytable_css_60h28ajmzpyzaoch7feu, .table th.tinytable_css_60h28ajmzpyzaoch7feu {    border-bottom: solid 0.1em #d3d8dc; }
-    </style>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>
-    MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']]
-      },
-      svg: {
-        fontCache: 'global'
-      }
-    };
-    </script>
-  
 
-  
+      function styleCell_exw8y3aifcnlc379hdls(i, j, css_id) {
+          var table = document.getElementById("tinytable_exw8y3aifcnlc379hdls");
+          var cell = table.querySelector(`[data-row="${i}"][data-col="${j}"]`);
+          if (cell) {
+              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
+              cell.classList.add(css_id);
+          } else {
+              console.warn(`Cell at (${i}, ${j}) not found.`);
+          }
+      }
+      function insertSpanRow(i, colspan, content) {
+        var table = document.getElementById('tinytable_exw8y3aifcnlc379hdls');
+        // Find the row with data-row attribute matching i
+        var targetRow = table.querySelector(`tr [data-row="${i}"]`).closest('tr');
+        var newRow = table.insertRow(targetRow.rowIndex);
+        var newCell = newRow.insertCell(0);
+        newCell.setAttribute("colspan", colspan);
+        newCell.setAttribute("data-col", "0");
+        newCell.setAttribute("data-row", i - 1);
+        // newCell.innerText = content;
+        // this may be unsafe, but innerText does not interpret <br>
+        newCell.innerHTML = content;
+      }
+      function spanCell_exw8y3aifcnlc379hdls(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_exw8y3aifcnlc379hdls");
+        const targetCell = table.querySelector(`[data-row="${i}"][data-col="${j}"]`);
+        if (!targetCell) {
+          console.warn(`Cell at (${i}, ${j}) not found.`);
+        }
+
+        // Get all cells that need to be removed
+        const cellsToRemove = [];
+        for (let r = 0; r < rowspan; r++) {
+          for (let c = 0; c < colspan; c++) {
+            if (r === 0 && c === 0) continue; // Skip the target cell
+            const cell = table.querySelector(`[data-row="${i + r}"][data-col="${j + c}"]`);
+            if (cell) {
+              cellsToRemove.push(cell);
+            }
+          }
+        }
+
+        // Remove all cells
+        cellsToRemove.forEach(cell => cell.remove());
+
+        // Set rowspan and colspan of the target cell if it exists
+        if (targetCell) {
+          targetCell.rowSpan = rowspan;
+          targetCell.colSpan = colspan;
+        }
+      }
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '8', j: 0 }, { i: '8', j: 1 }, { i: '8', j: 2 }, { i: '8', j: 3 }, { i: '8', j: 4 },  ], css_id: 'tinytable_css_z923e1ncun51tbp1b0qx',}, 
+          { positions: [ { i: '0', j: 0 }, { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 },  ], css_id: 'tinytable_css_ii6uzb99e9sa1wkie52p',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  styleCell_exw8y3aifcnlc379hdls(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <style>
+      /* tinytable css entries after */
+      .table td.tinytable_css_z923e1ncun51tbp1b0qx, .table th.tinytable_css_z923e1ncun51tbp1b0qx { border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_ii6uzb99e9sa1wkie52p, .table th.tinytable_css_ii6uzb99e9sa1wkie52p { border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+    </style>
     <div class="container">
-      <table class="table table-borderless" id="tinytable_2acizjug3mfda4b5yedg" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table table-borderless" id="tinytable_exw8y3aifcnlc379hdls" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <thead>
         
               <tr>
-                <th scope="col">id</th>
-                <th scope="col">godina</th>
-                <th scope="col">starost</th>
-                <th scope="col">tezina</th>
-                <th scope="col">holesterol</th>
+                <th scope="col" data-row="0" data-col="0">id</th>
+                <th scope="col" data-row="0" data-col="1">godina</th>
+                <th scope="col" data-row="0" data-col="2">starost</th>
+                <th scope="col" data-row="0" data-col="3">tezina</th>
+                <th scope="col" data-row="0" data-col="4">holesterol</th>
               </tr>
         </thead>
         
         <tbody>
                 <tr>
-                  <td>1</td>
-                  <td>2010</td>
-                  <td>42</td>
-                  <td> 91</td>
-                  <td>1.884221</td>
+                  <td data-row="1" data-col="0">1</td>
+                  <td data-row="1" data-col="1">2010</td>
+                  <td data-row="1" data-col="2">52</td>
+                  <td data-row="1" data-col="3">96</td>
+                  <td data-row="1" data-col="4">7.762881</td>
                 </tr>
                 <tr>
-                  <td>1</td>
-                  <td>2011</td>
-                  <td>43</td>
-                  <td> 93</td>
-                  <td>1.883294</td>
+                  <td data-row="2" data-col="0">1</td>
+                  <td data-row="2" data-col="1">2011</td>
+                  <td data-row="2" data-col="2">53</td>
+                  <td data-row="2" data-col="3">98</td>
+                  <td data-row="2" data-col="4">6.509818</td>
                 </tr>
                 <tr>
-                  <td>1</td>
-                  <td>2012</td>
-                  <td>44</td>
-                  <td> 92</td>
-                  <td>1.719462</td>
+                  <td data-row="3" data-col="0">1</td>
+                  <td data-row="3" data-col="1">2012</td>
+                  <td data-row="3" data-col="2">54</td>
+                  <td data-row="3" data-col="3">102</td>
+                  <td data-row="3" data-col="4">6.799311</td>
                 </tr>
                 <tr>
-                  <td>1</td>
-                  <td>2013</td>
-                  <td>45</td>
-                  <td> 92</td>
-                  <td>2.365345</td>
+                  <td data-row="4" data-col="0">1</td>
+                  <td data-row="4" data-col="1">2013</td>
+                  <td data-row="4" data-col="2">55</td>
+                  <td data-row="4" data-col="3">98</td>
+                  <td data-row="4" data-col="4">7.829125</td>
                 </tr>
                 <tr>
-                  <td>1</td>
-                  <td>2014</td>
-                  <td>46</td>
-                  <td> 94</td>
-                  <td>3.206937</td>
+                  <td data-row="5" data-col="0">1</td>
+                  <td data-row="5" data-col="1">2014</td>
+                  <td data-row="5" data-col="2">56</td>
+                  <td data-row="5" data-col="3">99</td>
+                  <td data-row="5" data-col="4">7.485673</td>
                 </tr>
                 <tr>
-                  <td>2</td>
-                  <td>2010</td>
-                  <td>45</td>
-                  <td>100</td>
-                  <td>5.803859</td>
+                  <td data-row="6" data-col="0">2</td>
+                  <td data-row="6" data-col="1">2010</td>
+                  <td data-row="6" data-col="2">46</td>
+                  <td data-row="6" data-col="3">99</td>
+                  <td data-row="6" data-col="4">3.172502</td>
                 </tr>
                 <tr>
-                  <td>2</td>
-                  <td>2011</td>
-                  <td>46</td>
-                  <td> 98</td>
-                  <td>4.210551</td>
+                  <td data-row="7" data-col="0">2</td>
+                  <td data-row="7" data-col="1">2011</td>
+                  <td data-row="7" data-col="2">47</td>
+                  <td data-row="7" data-col="3">100</td>
+                  <td data-row="7" data-col="4">4.103909</td>
                 </tr>
                 <tr>
-                  <td>2</td>
-                  <td>2012</td>
-                  <td>47</td>
-                  <td> 98</td>
-                  <td>5.929867</td>
+                  <td data-row="8" data-col="0">2</td>
+                  <td data-row="8" data-col="1">2012</td>
+                  <td data-row="8" data-col="2">48</td>
+                  <td data-row="8" data-col="3">98</td>
+                  <td data-row="8" data-col="4">3.530350</td>
                 </tr>
         </tbody>
       </table>
     </div>
-
-    <script>
-      function styleCell_tinytable_hxh7syxq3tb0wpvbaspb(i, j, css_id) {
-        var table = document.getElementById("tinytable_2acizjug3mfda4b5yedg");
-        table.rows[i].cells[j].classList.add(css_id);
-      }
-      function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_2acizjug3mfda4b5yedg');
-        var newRow = table.insertRow(i);
-        var newCell = newRow.insertCell(0);
-        newCell.setAttribute("colspan", colspan);
-        // newCell.innerText = content;
-        // this may be unsafe, but innerText does not interpret <br>
-        newCell.innerHTML = content;
-      }
-      function spanCell_tinytable_hxh7syxq3tb0wpvbaspb(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_2acizjug3mfda4b5yedg");
-        const targetRow = table.rows[i];
-        const targetCell = targetRow.cells[j];
-        for (let r = 0; r < rowspan; r++) {
-          // Only start deleting cells to the right for the first row (r == 0)
-          if (r === 0) {
-            // Delete cells to the right of the target cell in the first row
-            for (let c = colspan - 1; c > 0; c--) {
-              if (table.rows[i + r].cells[j + c]) {
-                table.rows[i + r].deleteCell(j + c);
-              }
-            }
-          }
-          // For rows below the first, delete starting from the target column
-          if (r > 0) {
-            for (let c = colspan - 1; c >= 0; c--) {
-              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
-                table.rows[i + r].deleteCell(j);
-              }
-            }
-          }
-        }
-        // Set rowspan and colspan of the target cell
-        targetCell.rowSpan = rowspan;
-        targetCell.colSpan = colspan;
-      }
-
-window.addEventListener('load', function () { styleCell_tinytable_hxh7syxq3tb0wpvbaspb(0, 0, 'tinytable_css_60h28ajmzpyzaoch7feu') })
-window.addEventListener('load', function () { styleCell_tinytable_hxh7syxq3tb0wpvbaspb(0, 1, 'tinytable_css_60h28ajmzpyzaoch7feu') })
-window.addEventListener('load', function () { styleCell_tinytable_hxh7syxq3tb0wpvbaspb(0, 2, 'tinytable_css_60h28ajmzpyzaoch7feu') })
-window.addEventListener('load', function () { styleCell_tinytable_hxh7syxq3tb0wpvbaspb(0, 3, 'tinytable_css_60h28ajmzpyzaoch7feu') })
-window.addEventListener('load', function () { styleCell_tinytable_hxh7syxq3tb0wpvbaspb(0, 4, 'tinytable_css_60h28ajmzpyzaoch7feu') })
-    </script>
-
-  
-
-
+<!-- hack to avoid NA insertion in last line -->
 </div>
 </div>
 </section>
 <section id="studija-slučaja-i-kontrole" class="level1" data-number="5">
 <h1 data-number="5"><span class="header-section-number">5</span> Studija slučaja i kontrole</h1>
-<p>Studije slučaja i kontrole su nužno <strong>retrospektivne</strong> jer zahtevaju <strong>identifikaciju pacijenata sa ishodom</strong> koji se već desio (<span class="citation" data-cites="ClinicalResearch2013a">Stephen B. Hulley (<a href="#ref-ClinicalResearch2013a" role="doc-biblioref">2013</a>)</span>). To ih čini pogodnim za istraživanje retkih događaja u nedostatku adekvatnih nacionalnih registara. Kada se identifikuje grupa sa ishodom, potrebno je dodeliti njima adekvatnu <strong>kontrolnu grupu</strong>. Kada su formirane obe grupe ispitanika, istraživač poredi verovatnoću prisustva prediktora koji objašnjava razlike između grupa. Ono što je čini drugačijim od studije preseka, koje ispituje <em>trenutne</em> faktore rizike, je što ispituje faktore rizika iz prošlosti koji bi objasnili razvitak ishoda (tj. da ispitanik postane slučaj).<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<p>Studije slučaja i kontrole su najčešće <strong>retrospektivne</strong> jer zahtevaju <strong>identifikaciju pacijenata sa ishodom</strong> koji se već desio (<span class="citation" data-cites="ClinicalResearch2013a">Stephen B. Hulley (<a href="#ref-ClinicalResearch2013a" role="doc-biblioref">2013</a>)</span>). To ih čini pogodnim za istraživanje retkih događaja u nedostatku adekvatnih nacionalnih registara. Kada se identifikuje grupa sa ishodom, potrebno je dodeliti njima adekvatnu <strong>kontrolnu grupu</strong>. Kada su formirane obe grupe ispitanika, istraživač poredi verovatnoću prisustva prediktora koji objašnjava razlike između grupa. Ono što je čini drugačijim od studije preseka, koja ispituje <em>trenutne</em> faktore rizika, je što ispituje faktore rizika iz prošlosti koji bi objasnili razvitak ishoda (tj. da ispitanik postane slučaj).<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
 <div id="fig-ccbias" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ccbias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1494,7 +1662,7 @@ window.addEventListener('load', function () { styleCell_tinytable_hxh7syxq3tb0wp
 <img src="index_files/figure-html/fig-ccbias-1.png" class="img-fluid figure-img" data-ref-parent="fig-ccbias" width="576">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-ccbias-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(a) Osnovna kauzalna stuktura studije slučaj-kontrola.
+(a) Osnovna kauzalna struktura studije slučaj-kontrola.
 </figcaption>
 </figure>
 </div>
@@ -1520,7 +1688,7 @@ window.addEventListener('load', function () { styleCell_tinytable_hxh7syxq3tb0wp
 <img src="index_files/figure-html/fig-ccbias-3.png" class="img-fluid figure-img" data-ref-parent="fig-ccbias" width="576">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-ccbias-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(c) Kontrole birane u bolnici gde postoji preklapanje u faktoru rizika koji je od interesa. Preklapanje faktora rizika moze lažno ublažiti ili preuveličati traženu asocijaciju.
+(c) Kontrole birane u bolnici gde postoji preklapanje u faktoru rizika koji je od interesa. Preklapanje faktora rizika može lažno ublažiti ili preuveličati traženu asocijaciju.
 </figcaption>
 </figure>
 </div>
@@ -1532,7 +1700,7 @@ window.addEventListener('load', function () { styleCell_tinytable_hxh7syxq3tb0wp
 <img src="index_files/figure-html/fig-ccbias-4.png" class="img-fluid figure-img" data-ref-parent="fig-ccbias" width="576">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-ccbias-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(d) Kontrole birane na osnovu državnog registra. Kako raste sveobuhvatnost registra, tako studije slučaja-kontrole postaje ugnježđena unutar kohortne studije ili kliničkog eksperimenta.
+(d) Kontrole birane na osnovu državnog registra. Kako raste sveobuhvatnost registra, tako studija slučaja i kontrole postaje ugnježđena unutar kohortne studije ili kliničkog eksperimenta.
 </figcaption>
 </figure>
 </div>
@@ -1540,7 +1708,7 @@ window.addEventListener('load', function () { styleCell_tinytable_hxh7syxq3tb0wp
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ccbias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;8: Osnovni kauzalni grafovi studije slučaj-kontrola. Neizmerene pridružene varijable (<span class="math inline">\(U\)</span>) su zaokružene.
+Figura&nbsp;8: Osnovni kauzalni grafovi studije slučaj-kontrola. Neizmereni konfaunderi (<span class="math inline">\(U\)</span>) su zaokruženi.
 </figcaption>
 </figure>
 </div>
@@ -1550,7 +1718,7 @@ Figura&nbsp;8: Osnovni kauzalni grafovi studije slučaj-kontrola. Neizmerene pri
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Primer istraživačkog pitanja
+<span class="screen-reader-only">Beleška</span>Primer istraživačkog pitanja
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1565,14 +1733,14 @@ Primer istraživačkog pitanja
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Prednosti
+<span class="screen-reader-only">Savet</span>Prednosti
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <ul>
 <li>Dobra za retke ili događaje sa dugim latentnim periodom</li>
 <li>Velika količina informacija za mali broj ispitanika</li>
-<li>Studija primarno da generisanje hipoteza</li>
+<li>Studija primarno za generisanje hipoteza</li>
 <li>Laka za izvođenje</li>
 </ul>
 </div>
@@ -1583,7 +1751,7 @@ Prednosti
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Problemi
+<span class="screen-reader-only">Bitno</span>Problemi
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1630,156 +1798,154 @@ Tabela&nbsp;5: Primer podataka za studiju slučaja i kontrole.
 </figcaption>
 <div aria-describedby="tbl-casecontrol-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
- 
+<!-- preamble start -->
 
-  
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tinytable_nxekaybrmku4g76fde2k</title>
-    <style>
-.table td.tinytable_css_ccc5hf2qico24z7runz9, .table th.tinytable_css_ccc5hf2qico24z7runz9 {    border-bottom: solid 0.1em #d3d8dc; }
-    </style>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>
-    MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']]
-      },
-      svg: {
-        fontCache: 'global'
-      }
-    };
-    </script>
-  
 
-  
+      function styleCell_pj290cecs3qgpdhte9zq(i, j, css_id) {
+          var table = document.getElementById("tinytable_pj290cecs3qgpdhte9zq");
+          var cell = table.querySelector(`[data-row="${i}"][data-col="${j}"]`);
+          if (cell) {
+              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
+              cell.classList.add(css_id);
+          } else {
+              console.warn(`Cell at (${i}, ${j}) not found.`);
+          }
+      }
+      function insertSpanRow(i, colspan, content) {
+        var table = document.getElementById('tinytable_pj290cecs3qgpdhte9zq');
+        // Find the row with data-row attribute matching i
+        var targetRow = table.querySelector(`tr [data-row="${i}"]`).closest('tr');
+        var newRow = table.insertRow(targetRow.rowIndex);
+        var newCell = newRow.insertCell(0);
+        newCell.setAttribute("colspan", colspan);
+        newCell.setAttribute("data-col", "0");
+        newCell.setAttribute("data-row", i - 1);
+        // newCell.innerText = content;
+        // this may be unsafe, but innerText does not interpret <br>
+        newCell.innerHTML = content;
+      }
+      function spanCell_pj290cecs3qgpdhte9zq(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_pj290cecs3qgpdhte9zq");
+        const targetCell = table.querySelector(`[data-row="${i}"][data-col="${j}"]`);
+        if (!targetCell) {
+          console.warn(`Cell at (${i}, ${j}) not found.`);
+        }
+
+        // Get all cells that need to be removed
+        const cellsToRemove = [];
+        for (let r = 0; r < rowspan; r++) {
+          for (let c = 0; c < colspan; c++) {
+            if (r === 0 && c === 0) continue; // Skip the target cell
+            const cell = table.querySelector(`[data-row="${i + r}"][data-col="${j + c}"]`);
+            if (cell) {
+              cellsToRemove.push(cell);
+            }
+          }
+        }
+
+        // Remove all cells
+        cellsToRemove.forEach(cell => cell.remove());
+
+        // Set rowspan and colspan of the target cell if it exists
+        if (targetCell) {
+          targetCell.rowSpan = rowspan;
+          targetCell.colSpan = colspan;
+        }
+      }
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '5', j: 0 }, { i: '5', j: 1 }, { i: '5', j: 2 }, { i: '5', j: 3 }, { i: '5', j: 4 }, { i: '5', j: 5 }, { i: '5', j: 6 }, { i: '5', j: 7 },  ], css_id: 'tinytable_css_nxekaybrmku4g76fde2k',}, 
+          { positions: [ { i: '0', j: 0 }, { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 }, { i: '0', j: 6 }, { i: '0', j: 7 },  ], css_id: 'tinytable_css_qtys6wleban5s6ddwsvg',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  styleCell_pj290cecs3qgpdhte9zq(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <style>
+      /* tinytable css entries after */
+      .table td.tinytable_css_nxekaybrmku4g76fde2k, .table th.tinytable_css_nxekaybrmku4g76fde2k { border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_qtys6wleban5s6ddwsvg, .table th.tinytable_css_qtys6wleban5s6ddwsvg { border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+    </style>
     <div class="container">
-      <table class="table table-borderless" id="tinytable_nxekaybrmku4g76fde2k" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table table-borderless" id="tinytable_pj290cecs3qgpdhte9zq" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <thead>
         
               <tr>
-                <th scope="col">id</th>
-                <th scope="col">starost</th>
-                <th scope="col">pol</th>
-                <th scope="col">grupa</th>
-                <th scope="col">pusac</th>
-                <th scope="col">fizicka_aktivnost</th>
-                <th scope="col">nasledno</th>
-                <th scope="col">holesterol</th>
+                <th scope="col" data-row="0" data-col="0">id</th>
+                <th scope="col" data-row="0" data-col="1">starost</th>
+                <th scope="col" data-row="0" data-col="2">pol</th>
+                <th scope="col" data-row="0" data-col="3">grupa</th>
+                <th scope="col" data-row="0" data-col="4">pusac</th>
+                <th scope="col" data-row="0" data-col="5">fizicka_aktivnost</th>
+                <th scope="col" data-row="0" data-col="6">nasledno</th>
+                <th scope="col" data-row="0" data-col="7">holesterol</th>
               </tr>
         </thead>
         
         <tbody>
                 <tr>
-                  <td> 11</td>
-                  <td>64</td>
-                  <td>Z</td>
-                  <td>Slucaj  </td>
-                  <td>Nikad   </td>
-                  <td>Nekad  </td>
-                  <td>Ne</td>
-                  <td>179</td>
+                  <td data-row="1" data-col="0">11</td>
+                  <td data-row="1" data-col="1">69</td>
+                  <td data-row="1" data-col="2">M</td>
+                  <td data-row="1" data-col="3">Slucaj</td>
+                  <td data-row="1" data-col="4">Nikad</td>
+                  <td data-row="1" data-col="5">Redovno</td>
+                  <td data-row="1" data-col="6">Ne</td>
+                  <td data-row="1" data-col="7">210</td>
                 </tr>
                 <tr>
-                  <td>388</td>
-                  <td>39</td>
-                  <td>Z</td>
-                  <td>Kontrola</td>
-                  <td>Trenutno</td>
-                  <td>Nekad  </td>
-                  <td>Ne</td>
-                  <td>217</td>
+                  <td data-row="2" data-col="0">388</td>
+                  <td data-row="2" data-col="1">46</td>
+                  <td data-row="2" data-col="2">M</td>
+                  <td data-row="2" data-col="3">Kontrola</td>
+                  <td data-row="2" data-col="4">Nikad</td>
+                  <td data-row="2" data-col="5">Nekad</td>
+                  <td data-row="2" data-col="6">Da</td>
+                  <td data-row="2" data-col="7">227</td>
                 </tr>
                 <tr>
-                  <td>  1</td>
-                  <td>50</td>
-                  <td>M</td>
-                  <td>Slucaj  </td>
-                  <td>Nikad   </td>
-                  <td>Redovno</td>
-                  <td>Da</td>
-                  <td>212</td>
+                  <td data-row="3" data-col="0">1</td>
+                  <td data-row="3" data-col="1">68</td>
+                  <td data-row="3" data-col="2">Z</td>
+                  <td data-row="3" data-col="3">Slucaj</td>
+                  <td data-row="3" data-col="4">Nekad</td>
+                  <td data-row="3" data-col="5">Nikad</td>
+                  <td data-row="3" data-col="6">Ne</td>
+                  <td data-row="3" data-col="7">208</td>
                 </tr>
                 <tr>
-                  <td> 66</td>
-                  <td>53</td>
-                  <td>M</td>
-                  <td>Slucaj  </td>
-                  <td>Trenutno</td>
-                  <td>Redovno</td>
-                  <td>Ne</td>
-                  <td>224</td>
+                  <td data-row="4" data-col="0">66</td>
+                  <td data-row="4" data-col="1">58</td>
+                  <td data-row="4" data-col="2">M</td>
+                  <td data-row="4" data-col="3">Slucaj</td>
+                  <td data-row="4" data-col="4">Trenutno</td>
+                  <td data-row="4" data-col="5">Nikad</td>
+                  <td data-row="4" data-col="6">Ne</td>
+                  <td data-row="4" data-col="7">215</td>
                 </tr>
                 <tr>
-                  <td>365</td>
-                  <td>45</td>
-                  <td>M</td>
-                  <td>Kontrola</td>
-                  <td>Nikad   </td>
-                  <td>Redovno</td>
-                  <td>Ne</td>
-                  <td>274</td>
+                  <td data-row="5" data-col="0">365</td>
+                  <td data-row="5" data-col="1">36</td>
+                  <td data-row="5" data-col="2">M</td>
+                  <td data-row="5" data-col="3">Kontrola</td>
+                  <td data-row="5" data-col="4">Trenutno</td>
+                  <td data-row="5" data-col="5">Redovno</td>
+                  <td data-row="5" data-col="6">Ne</td>
+                  <td data-row="5" data-col="7">197</td>
                 </tr>
         </tbody>
       </table>
     </div>
-
-    <script>
-      function styleCell_tinytable_pj290cecs3qgpdhte9zq(i, j, css_id) {
-        var table = document.getElementById("tinytable_nxekaybrmku4g76fde2k");
-        table.rows[i].cells[j].classList.add(css_id);
-      }
-      function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_nxekaybrmku4g76fde2k');
-        var newRow = table.insertRow(i);
-        var newCell = newRow.insertCell(0);
-        newCell.setAttribute("colspan", colspan);
-        // newCell.innerText = content;
-        // this may be unsafe, but innerText does not interpret <br>
-        newCell.innerHTML = content;
-      }
-      function spanCell_tinytable_pj290cecs3qgpdhte9zq(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_nxekaybrmku4g76fde2k");
-        const targetRow = table.rows[i];
-        const targetCell = targetRow.cells[j];
-        for (let r = 0; r < rowspan; r++) {
-          // Only start deleting cells to the right for the first row (r == 0)
-          if (r === 0) {
-            // Delete cells to the right of the target cell in the first row
-            for (let c = colspan - 1; c > 0; c--) {
-              if (table.rows[i + r].cells[j + c]) {
-                table.rows[i + r].deleteCell(j + c);
-              }
-            }
-          }
-          // For rows below the first, delete starting from the target column
-          if (r > 0) {
-            for (let c = colspan - 1; c >= 0; c--) {
-              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
-                table.rows[i + r].deleteCell(j);
-              }
-            }
-          }
-        }
-        // Set rowspan and colspan of the target cell
-        targetCell.rowSpan = rowspan;
-        targetCell.colSpan = colspan;
-      }
-
-window.addEventListener('load', function () { styleCell_tinytable_pj290cecs3qgpdhte9zq(0, 0, 'tinytable_css_ccc5hf2qico24z7runz9') })
-window.addEventListener('load', function () { styleCell_tinytable_pj290cecs3qgpdhte9zq(0, 1, 'tinytable_css_ccc5hf2qico24z7runz9') })
-window.addEventListener('load', function () { styleCell_tinytable_pj290cecs3qgpdhte9zq(0, 2, 'tinytable_css_ccc5hf2qico24z7runz9') })
-window.addEventListener('load', function () { styleCell_tinytable_pj290cecs3qgpdhte9zq(0, 3, 'tinytable_css_ccc5hf2qico24z7runz9') })
-window.addEventListener('load', function () { styleCell_tinytable_pj290cecs3qgpdhte9zq(0, 4, 'tinytable_css_ccc5hf2qico24z7runz9') })
-window.addEventListener('load', function () { styleCell_tinytable_pj290cecs3qgpdhte9zq(0, 5, 'tinytable_css_ccc5hf2qico24z7runz9') })
-window.addEventListener('load', function () { styleCell_tinytable_pj290cecs3qgpdhte9zq(0, 6, 'tinytable_css_ccc5hf2qico24z7runz9') })
-window.addEventListener('load', function () { styleCell_tinytable_pj290cecs3qgpdhte9zq(0, 7, 'tinytable_css_ccc5hf2qico24z7runz9') })
-    </script>
-
-  
-
-
+<!-- hack to avoid NA insertion in last line -->
 </div>
 </div>
 </figure>
@@ -1789,7 +1955,7 @@ window.addEventListener('load', function () { styleCell_tinytable_pj290cecs3qgpd
 </section>
 <section id="zaključak" class="level1" data-number="6">
 <h1 data-number="6"><span class="header-section-number">6</span> Zaključak</h1>
-<p>Česti oblici pristrastnosti se mogu prikazati grafički uz pomoć usmerenih acikličih grafova. Pošto se ovi grafovi mogu analizirati vizuelno, lakše je prepoznati značaj kontrolisanja za pridružene varijable, greške u merenju, i pretpostavljenje mehanizme napuštanja studija. Sastavljanje grafa informisanog naučnom teorijom jasno prikazuje pretpostavke koje je istraživač napravio i od velike je koristi u komunikaciji. Pored toga, iscrtavanje sopstvenih pretpostavki može uticati na to da istraživač otkrije da je njegov traženi efekat nemoguće identifikovati bez dodatnih podataka.</p>
+<p>Česti oblici pristrasnosti se mogu prikazati grafički uz pomoć usmerenih acikličnih grafova. Pošto se ovi grafovi mogu analizirati vizuelno, lakše je prepoznati značaj kontrolisanja za konfaundere, greške u merenju, i pretpostavljene mehanizme napuštanja studija. Sastavljanje grafa informisanog naučnom teorijom jasno prikazuje pretpostavke koje je istraživač napravio i od velike je koristi u komunikaciji. Pored toga, iscrtavanje sopstvenih pretpostavki može uticati na to da istraživač otkrije da je njegov traženi efekat nemoguće identifikovati bez dodatnih podataka.</p>
 <div id="fig-forms" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-forms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1859,401 +2025,372 @@ Stephen B. Hulley, W. S. B. M., Steven R. Cummings. (2013). <em>Designing <span>
 </div></section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Fusnota</h2>
 
 <ol>
-<li id="fn1"><p>Ishodi u kohortnim studijama mogu biti događaji po osobnim-godinama (engl. <em>event person-years</em>), vreme-do-događaja (engl. <em>time-to-event</em>), dinamična-izloženost i vreme-do-događaja (engl. <em>dynamic exposure time-to-event</em>), slučaj za ugnježdenu studiju slučaja i kontrole (engl. <em>case in nested case-control</em>), slučaj za ugnježdenu sludiju slučaj-kohorta (engl. <em>case in nested case-cohort</em>), kao i ponovljenja merenja ishoda. Za više pogledati <span class="citation" data-cites="CohortStudy1998">Samet &amp; Muñoz (<a href="#ref-CohortStudy1998" role="doc-biblioref">1998</a>)</span>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>Ishodi u kohortnim studijama mogu biti događaji po osoba-godinama (engl. <em>event person-years</em>), vreme-do-događaja (engl. <em>time-to-event</em>), dinamična-izloženost i vreme-do-događaja (engl. <em>dynamic exposure time-to-event</em>), slučaj za ugnježdenu studiju slučaja i kontrole (engl. <em>case in nested case-control</em>), slučaj za ugnježdenu studiju slučaj-kohorta (engl. <em>case in nested case-cohort</em>), kao i ponovljena merenja ishoda. Za više pogledati <span class="citation" data-cites="CohortStudy1998">Samet &amp; Muñoz (<a href="#ref-CohortStudy1998" role="doc-biblioref">1998</a>)</span>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn2"><p>Čak i bolesti za koje smatramo da su relativno česte, kao što je rak dojke, predstavljaju problem jer se ispitanici moraju pratiti veoma dugo.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn3"><p>Baze sadrže veliki broj varijabli.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn4"><p>Vremenske serije prate iste opservacione jedinice kroz vreme, a studije preseka se dešavaju u samo jednom vremenu.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn5"><p>Kao bitna napomena je da da su kohortne studije pogodne za istraživanje rizika (<span class="math inline">\(R_{pop} = P(X|Y)\)</span>) i odnosa rizika (<span class="math inline">\(RR_{pop} = \frac{P(X|Y)}{P(X|\lnot Y)}\)</span>) u populaciji jer imaju reprezentativan uzorak. Pošto studije slučaja i kontrole podrazumevaju selekciju ispitanika <span class="math inline">\(R_{pop}\)</span> i <span class="math inline">\(RR_{pop}\)</span> se ne mogu izračunati jer verovatnoće nisu iste <span class="math inline">\(R_{slučaj-kontrola} = \frac{P(Y|X)}{P(Y|X) + P(Y|\lnot X)} \not = R_{pop}\)</span>. Osmišljena mera <span class="math inline">\(OR\)</span> (odnos šansi) je adekvatna za kohortne i studije slučaja i kontrole.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Kao bitnu napomenu treba istaći da su kohortne studije pogodne za procenu rizika (<span class="math inline">\(R = P(Y|X)\)</span>) i relativnog rizika (<span class="math inline">\(RR = \frac{P(Y|X)}{P(Y|\lnot X)}\)</span>) u populaciji, jer prate ispitanike od izloženosti ka ishodu. U studijama slučaja i kontrole odnos broja slučajeva i kontrola određuje istraživač, pa se <span class="math inline">\(P(Y|X)\)</span> i <span class="math inline">\(RR\)</span> ne mogu direktno izračunati. Odnos šansi (<span class="math inline">\(OR\)</span>) je, međutim, isti bez obzira na to da li se računa iz šansi izloženosti među slučajevima i kontrolama ili iz šansi ishoda među izloženima i neizloženima, pa je adekvatna mera i za kohortne i za studije slučaja i kontrole.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
-</section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Navođenje</h2><div><div class="quarto-appendix-secondary-label">BibTeX navođenje:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{n._grubor2024,
+</section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Navođenje</h2><div><div class="quarto-appendix-secondary-label">BibTeX navođenje:</div><div class="code-copy-outer-scaffold"><pre class="sourceCode quarto-appendix-bibtex code-with-copy"><code class="sourceCode bibtex">@online{n._grubor2024,
   author = {N. Grubor, Nikola},
   title = {Kauzalne strukture opservacionih medicinskih studija},
   date = {2024-08-17},
   url = {https://nikola-grubor.github.io/myblog/posts/sr/studije/},
   langid = {sr-Latn}
 }
-</code><button title="Kopiraj" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">Za pripisivanje autoru, molimo navedite ovaj rad sa:</div><div id="ref-n._grubor2024" class="csl-entry quarto-appendix-citeas" role="listitem">
+</code></pre><button title="Kopiraj" class="code-copy-button"><i class="bi"></i></button></div><div class="quarto-appendix-secondary-label">Za pripisivanje autoru, molimo navedite ovaj rad sa:</div><div id="ref-n._grubor2024" class="csl-entry quarto-appendix-citeas" role="listitem">
 N. Grubor, N. (2024, August 17). <em>Kauzalne strukture opservacionih
 medicinskih studija</em>. <a href="https://nikola-grubor.github.io/myblog/posts/sr/studije/">https://nikola-grubor.github.io/myblog/posts/sr/studije/</a>
 </div></div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
-window.document.addEventListener("DOMContentLoaded", function (event) {
-  const toggleBodyColorMode = (bsSheetEl) => {
-    const mode = bsSheetEl.getAttribute("data-mode");
-    const bodyEl = window.document.querySelector("body");
-    if (mode === "dark") {
-      bodyEl.classList.add("quarto-dark");
-      bodyEl.classList.remove("quarto-light");
-    } else {
-      bodyEl.classList.add("quarto-light");
-      bodyEl.classList.remove("quarto-dark");
-    }
-  }
-  const toggleBodyColorPrimary = () => {
-    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-    if (bsSheetEl) {
-      toggleBodyColorMode(bsSheetEl);
-    }
-  }
-  toggleBodyColorPrimary();  
-  const disableStylesheet = (stylesheets) => {
-    for (let i=0; i < stylesheets.length; i++) {
-      const stylesheet = stylesheets[i];
-      stylesheet.rel = 'prefetch';
-    }
-  }
-  const enableStylesheet = (stylesheets) => {
-    for (let i=0; i < stylesheets.length; i++) {
-      const stylesheet = stylesheets[i];
-      stylesheet.rel = 'stylesheet';
-    }
-  }
-  const manageTransitions = (selector, allowTransitions) => {
-    const els = window.document.querySelectorAll(selector);
-    for (let i=0; i < els.length; i++) {
-      const el = els[i];
-      if (allowTransitions) {
-        el.classList.remove('notransition');
-      } else {
-        el.classList.add('notransition');
-      }
-    }
-  }
-  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
-    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
-    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
-    let newTheme = '';
-    if(darkModeDefault) {
-      newTheme = isAlternate ? baseTheme : alternateTheme;
-    } else {
-      newTheme = isAlternate ? alternateTheme : baseTheme;
-    }
-    const changeGiscusTheme = () => {
-      // From: https://github.com/giscus/giscus/issues/336
-      const sendMessage = (message) => {
-        const iframe = document.querySelector('iframe.giscus-frame');
-        if (!iframe) return;
-        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
-      }
-      sendMessage({
-        setConfig: {
-          theme: newTheme
-        }
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Prekidač za tamnu temu");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
       });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Prekidač za tamnu temu");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
-    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
-    if (isGiscussLoaded) {
-      changeGiscusTheme();
-    }
-  }
-  const toggleColorMode = (alternate) => {
-    // Switch the stylesheets
-    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
-    manageTransitions('#quarto-margin-sidebar .nav-link', false);
-    if (alternate) {
-      enableStylesheet(alternateStylesheets);
-      for (const sheetNode of alternateStylesheets) {
-        if (sheetNode.id === "quarto-bootstrap") {
-          toggleBodyColorMode(sheetNode);
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
         }
       }
-    } else {
-      disableStylesheet(alternateStylesheets);
-      toggleBodyColorPrimary();
-    }
-    manageTransitions('#quarto-margin-sidebar .nav-link', true);
-    // Switch the toggles
-    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
-    for (let i=0; i < toggles.length; i++) {
-      const toggle = toggles[i];
-      if (toggle) {
-        if (alternate) {
-          toggle.classList.add("alternate");     
-        } else {
-          toggle.classList.remove("alternate");
-        }
-      }
-    }
-    // Hack to workaround the fact that safari doesn't
-    // properly recolor the scrollbar when toggling (#1455)
-    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
-      manageTransitions("body", false);
-      window.scrollTo(0, 1);
-      setTimeout(() => {
-        window.scrollTo(0, 0);
-        manageTransitions("body", true);
-      }, 40);  
-    }
-  }
-  const isFileUrl = () => { 
-    return window.location.protocol === 'file:';
-  }
-  const hasAlternateSentinel = () => {  
-    let styleSentinel = getColorSchemeSentinel();
-    if (styleSentinel !== null) {
-      return styleSentinel === "alternate";
-    } else {
       return false;
     }
-  }
-  const setStyleSentinel = (alternate) => {
-    const value = alternate ? "alternate" : "default";
-    if (!isFileUrl()) {
-      window.localStorage.setItem("quarto-color-scheme", value);
-    } else {
-      localAlternateSentinel = value;
-    }
-  }
-  const getColorSchemeSentinel = () => {
-    if (!isFileUrl()) {
-      const storageValue = window.localStorage.getItem("quarto-color-scheme");
-      return storageValue != null ? storageValue : localAlternateSentinel;
-    } else {
-      return localAlternateSentinel;
-    }
-  }
-  const darkModeDefault = false;
-  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
-  // Dark / light mode switch
-  window.quartoToggleColorScheme = () => {
-    // Read the current dark / light value 
-    let toAlternate = !hasAlternateSentinel();
-    toggleColorMode(toAlternate);
-    setStyleSentinel(toAlternate);
-    toggleGiscusIfUsed(toAlternate, darkModeDefault);
-  };
-  // Ensure there is a toggle, if there isn't float one in the top right
-  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-    const a = window.document.createElement('a');
-    a.classList.add('top-right');
-    a.classList.add('quarto-color-scheme-toggle');
-    a.href = "";
-    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
-    const i = window.document.createElement("i");
-    i.classList.add('bi');
-    a.appendChild(i);
-    window.document.body.appendChild(a);
-  }
-  // Switch to dark mode if need be
-  if (hasAlternateSentinel()) {
-    toggleColorMode(true);
-  } else {
-    toggleColorMode(false);
-  }
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
-  };
-  anchorJS.add('.anchored');
-  const isCodeAnnotation = (el) => {
-    for (const clz of el.classList) {
-      if (clz.startsWith('code-annotation-')) {                     
-        return true;
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopirano!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopirano!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
       }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
     }
-    return false;
-  }
-  const onCopySuccess = function(e) {
-    // button target
-    const button = e.trigger;
-    // don't keep focus
-    button.blur();
-    // flash "checked"
-    button.classList.add('code-copy-button-checked');
-    var currentTitle = button.getAttribute("title");
-    button.setAttribute("title", "Kopirano!");
-    let tooltip;
-    if (window.bootstrap) {
-      button.setAttribute("data-bs-toggle", "tooltip");
-      button.setAttribute("data-bs-placement", "left");
-      button.setAttribute("data-bs-title", "Kopirano!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
-          customClass: "code-copy-button-tooltip",
-          offset: [0, -8]});
-      tooltip.show();    
-    }
-    setTimeout(function() {
-      if (tooltip) {
-        tooltip.hide();
-        button.removeAttribute("data-bs-title");
-        button.removeAttribute("data-bs-toggle");
-        button.removeAttribute("data-bs-placement");
-      }
-      button.setAttribute("title", currentTitle);
-      button.classList.remove('code-copy-button-checked');
-    }, 1000);
-    // clear code selection
-    e.clearSelection();
-  }
-  const getTextToCopy = function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
       for (const childEl of codeEl.children) {
         if (isCodeAnnotation(childEl)) {
           childEl.remove();
         }
       }
       return codeEl.innerText;
-  }
-  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-    text: getTextToCopy
-  });
-  clipboard.on('success', onCopySuccess);
-  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-    // For code content inside modals, clipBoardJS needs to be initialized with a container option
-    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
-    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-      text: getTextToCopy,
-      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
     });
-    clipboardModal.on('success', onCopySuccess);
-  }
-    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-    var mailtoRegex = new RegExp(/^mailto:/);
-      var filterRegex = new RegExp("https:\/\/nikola-grubor\.github\.io");
-    var isInternal = (href) => {
-        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
     }
-    // Inspect non-navigation links and adorn them if external
- 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-    for (var i=0; i<links.length; i++) {
-      const link = links[i];
-      if (!isInternal(link.href)) {
-        // undo the damage that might have been done by quarto-nav.js in the case of
-        // links that we want to consider external
-        if (link.dataset.originalHref !== undefined) {
-          link.href = link.dataset.originalHref;
-        }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/nikola-grubor\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
-    }
-  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-    const config = {
-      allowHTML: true,
-      maxWidth: 500,
-      delay: 100,
-      arrow: false,
-      appendTo: function(el) {
-          return el.parentElement;
-      },
-      interactive: true,
-      interactiveBorder: 10,
-      theme: 'quarto',
-      placement: 'bottom-start',
-    };
-    if (contentFn) {
-      config.content = contentFn;
-    }
-    if (onTriggerFn) {
-      config.onTrigger = onTriggerFn;
-    }
-    if (onUntriggerFn) {
-      config.onUntrigger = onUntriggerFn;
-    }
-    window.tippy(el, config); 
-  }
-  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-  for (var i=0; i<noterefs.length; i++) {
-    const ref = noterefs[i];
-    tippyHover(ref, function() {
-      // use id or data attribute instead here
-      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-      try { href = new URL(href).hash; } catch {}
-      const id = href.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      if (note) {
-        return note.innerHTML;
-      } else {
-        return "";
-      }
-    });
-  }
-  const xrefs = window.document.querySelectorAll('a.quarto-xref');
-  const processXRef = (id, note) => {
-    // Strip column container classes
-    const stripColumnClz = (el) => {
-      el.classList.remove("page-full", "page-columns");
-      if (el.children) {
-        for (const child of el.children) {
-          stripColumnClz(child);
-        }
-      }
-    }
-    stripColumnClz(note)
-    if (id === null || id.startsWith('sec-')) {
-      // Special case sections, only their first couple elements
-      const container = document.createElement("div");
-      if (note.children && note.children.length > 2) {
-        container.appendChild(note.children[0].cloneNode(true));
-        for (let i = 1; i < note.children.length; i++) {
-          const child = note.children[i];
-          if (child.tagName === "P" && child.innerText === "") {
-            continue;
-          } else {
-            container.appendChild(child.cloneNode(true));
-            break;
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
           }
         }
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(container);
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
         }
-        return container.innerHTML
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
       } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
         if (window.Quarto?.typesetMath) {
           window.Quarto.typesetMath(note);
         }
-        return note.innerHTML;
-      }
-    } else {
-      // Remove any anchor links if they are present
-      const anchorLink = note.querySelector('a.anchorjs-link');
-      if (anchorLink) {
-        anchorLink.remove();
-      }
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(note);
-      }
-      // TODO in 1.5, we should make sure this works without a callout special case
-      if (note.classList.contains("callout")) {
-        return note.outerHTML;
-      } else {
-        return note.innerHTML;
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
       }
     }
-  }
-  for (var i=0; i<xrefs.length; i++) {
-    const xref = xrefs[i];
-    tippyHover(xref, undefined, function(instance) {
-      instance.disable();
-      let url = xref.getAttribute('href');
-      let hash = undefined; 
-      if (url.startsWith('#')) {
-        hash = url;
-      } else {
-        try { hash = new URL(url).hash; } catch {}
-      }
-      if (hash) {
-        const id = hash.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note !== null) {
-          try {
-            const html = processXRef(id, note.cloneNode(true));
-            instance.setContent(html);
-          } finally {
-            instance.enable();
-            instance.show();
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
           }
         } else {
-          // See if we can fetch this
-          fetch(url.split('#')[0])
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
           .then(res => res.text())
           .then(html => {
             const parser = new DOMParser();
             const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.getElementById(id);
+            const note = htmlDoc.querySelector('main.content');
             if (note !== null) {
-              const html = processXRef(id, note);
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
               instance.setContent(html);
             } 
           }).finally(() => {
@@ -2261,65 +2398,55 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             instance.show();
           });
         }
-      } else {
-        // See if we can fetch a full url (with no hash to target)
-        // This is a special case and we should probably do some content thinning / targeting
-        fetch(url)
-        .then(res => res.text())
-        .then(html => {
-          const parser = new DOMParser();
-          const htmlDoc = parser.parseFromString(html, "text/html");
-          const note = htmlDoc.querySelector('main.content');
-          if (note !== null) {
-            // This should only happen for chapter cross references
-            // (since there is no id in the URL)
-            // remove the first header
-            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-              note.children[0].remove();
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
             }
-            const html = processXRef(null, note);
-            instance.setContent(html);
-          } 
-        }).finally(() => {
-          instance.enable();
-          instance.show();
-        });
-      }
-    }, function(instance) {
-    });
-  }
-      let selectedAnnoteEl;
-      const selectorForAnnotation = ( cell, annotation) => {
-        let cellAttr = 'data-code-cell="' + cell + '"';
-        let lineAttr = 'data-code-annotation="' +  annotation + '"';
-        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-        return selector;
-      }
-      const selectCodeLines = (annoteEl) => {
-        const doc = window.document;
-        const targetCell = annoteEl.getAttribute("data-target-cell");
-        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-        const lineIds = lines.map((line) => {
-          return targetCell + "-" + line;
-        })
-        let top = null;
-        let height = null;
-        let parent = null;
-        if (lineIds.length > 0) {
-            //compute the position of the single el (top and bottom and make a div)
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
             const el = window.document.getElementById(lineIds[0]);
-            top = el.offsetTop;
-            height = el.offsetHeight;
-            parent = el.parentElement.parentElement;
-          if (lineIds.length > 1) {
             const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-            height = bottom - top;
-          }
-          if (top !== null && height !== null && parent !== null) {
-            // cook up a div (if necessary) and position it 
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
             let div = window.document.getElementById("code-annotation-line-highlight");
             if (div === null) {
               div = window.document.createElement("div");
@@ -2327,9 +2454,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
               div.style.position = 'absolute';
               parent.appendChild(div);
             }
-            div.style.top = top - 2 + "px";
-            div.style.height = height + 4 + "px";
-            div.style.left = 0;
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
             let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
             if (gutterDiv === null) {
               gutterDiv = window.document.createElement("div");
@@ -2339,107 +2464,108 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
               const gutter = codeCell.querySelector('.code-annotation-gutter');
               gutter.appendChild(gutterDiv);
             }
-            gutterDiv.style.top = top - 2 + "px";
-            gutterDiv.style.height = height + 4 + "px";
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
           }
-          selectedAnnoteEl = annoteEl;
-        }
-      };
-      const unselectCodeLines = () => {
-        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-        elementsIds.forEach((elId) => {
-          const div = window.document.getElementById(elId);
-          if (div) {
-            div.remove();
-          }
-        });
-        selectedAnnoteEl = undefined;
-      };
-        // Handle positioning of the toggle
-    window.addEventListener(
-      "resize",
-      throttle(() => {
-        elRect = undefined;
-        if (selectedAnnoteEl) {
-          selectCodeLines(selectedAnnoteEl);
-        }
-      }, 10)
-    );
-    function throttle(fn, ms) {
-    let throttle = false;
-    let timer;
-      return (...args) => {
-        if(!throttle) { // first call gets through
-            fn.apply(this, args);
-            throttle = true;
-        } else { // all the others get throttled
-            if(timer) clearTimeout(timer); // cancel #2
-            timer = setTimeout(() => {
-              fn.apply(this, args);
-              timer = throttle = false;
-            }, ms);
-        }
-      };
-    }
-      // Attach click handler to the DT
-      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-      for (const annoteDlNode of annoteDls) {
-        annoteDlNode.addEventListener('click', (event) => {
-          const clickedEl = event.target;
-          if (clickedEl !== selectedAnnoteEl) {
-            unselectCodeLines();
-            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-            if (activeEl) {
-              activeEl.classList.remove('code-annotation-active');
-            }
-            selectCodeLines(clickedEl);
-            clickedEl.classList.add('code-annotation-active');
-          } else {
-            // Unselect the line
-            unselectCodeLines();
-            clickedEl.classList.remove('code-annotation-active');
-          }
-        });
-      }
-  const findCites = (el) => {
-    const parentEl = el.parentElement;
-    if (parentEl) {
-      const cites = parentEl.dataset.cites;
-      if (cites) {
-        return {
-          el,
-          cites: cites.split(' ')
         };
-      } else {
-        return findCites(el.parentElement)
-      }
-    } else {
-      return undefined;
-    }
-  };
-  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-  for (var i=0; i<bibliorefs.length; i++) {
-    const ref = bibliorefs[i];
-    const citeInfo = findCites(ref);
-    if (citeInfo) {
-      tippyHover(citeInfo.el, function() {
-        var popup = window.document.createElement('div');
-        citeInfo.cites.forEach(function(cite) {
-          var citeDiv = window.document.createElement('div');
-          citeDiv.classList.add('hanging-indent');
-          citeDiv.classList.add('csl-entry');
-          var biblioDiv = window.document.getElementById('ref-' + cite);
-          if (biblioDiv) {
-            citeDiv.innerHTML = biblioDiv.innerHTML;
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
           }
-          popup.appendChild(citeDiv);
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
         });
-        return popup.innerHTML;
-      });
+      }
     }
-  }
-});
-</script>
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Kod sa pomeranjem","output":"Izlaz sa pomeranjem"};
+  </script>
 </div> <!-- /content -->
 
 

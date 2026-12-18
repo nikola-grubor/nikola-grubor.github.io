@@ -1,35 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://nikola-grubor.github.io/myblog/index.html</loc>
-    <lastmod>2026-11-28T02:28:50.873Z</lastmod>
-  </url>
-  <url>
-    <loc>https://nikola-grubor.github.io/myblog/posts/sr/gravitacija/index.html</loc>
-    <lastmod>2026-11-28T02:28:50.855Z</lastmod>
-  </url>
-  <url>
-    <loc>https://nikola-grubor.github.io/myblog/posts/sr/med-dg/index.html</loc>
-    <lastmod>2026-11-28T02:28:50.821Z</lastmod>
-  </url>
-  <url>
-    <loc>https://nikola-grubor.github.io/index.html</loc>
-    <lastmod>2026-11-28T02:28:50.689Z</lastmod>
-  </url>
-  <url>
     <loc>https://nikola-grubor.github.io/myblog/posts/sr/uredni-podaci/index.html</loc>
-    <lastmod>2026-11-28T02:28:50.816Z</lastmod>
-  </url>
-  <url>
-    <loc>https://nikola-grubor.github.io/myblog/posts/sr/studije/index.html</loc>
-    <lastmod>2026-11-28T02:28:50.820Z</lastmod>
+    <lastmod>2026-12-18T19:33:58.691Z</lastmod>
   </url>
   <url>
     <loc>https://nikola-grubor.github.io/myblog/posts/sr/sir/index.html</loc>
-    <lastmod>2026-11-28T02:28:50.851Z</lastmod>
+    <lastmod>2026-12-18T19:42:50.247Z</lastmod>
   </url>
   <url>
     <loc>https://nikola-grubor.github.io/myblog/posts/sr/kauzalno-zakljucivanje/index.html</loc>
-    <lastmod>2026-11-28T02:28:50.872Z</lastmod>
+    <lastmod>2026-12-18T19:33:58.689Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nikola-grubor.github.io/myblog/index.html</loc>
+    <lastmod>2026-12-18T18:53:13.051Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nikola-grubor.github.io/index.html</loc>
+    <lastmod>2026-12-18T18:54:56.941Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nikola-grubor.github.io/myblog/posts/sr/gravitacija/index.html</loc>
+    <lastmod>2026-12-18T19:33:58.688Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nikola-grubor.github.io/myblog/posts/sr/med-dg/index.html</loc>
+    <lastmod>2026-12-18T19:33:58.689Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nikola-grubor.github.io/myblog/posts/sr/studije/index.html</loc>
+    <lastmod>2026-12-18T19:35:31.855Z</lastmod>
   </url>
 </urlset>

@@ -1,33 +1,13 @@
 ---
 title: "Kauzalno zaključivanje je moguće iz opservacionih studija"
-description: "Eksperiment je do skoro bio jedini način da se ispitaju prirodni fenomeni, ekskluzivno dostupan samo naukama koje mogu lako da ih izvode. Kauzalno, uzročno-posledično, zaključivanje je pravi naučni cilj. Džudea Perl je popularizovao način kojim možemo opservacije pretvoriti u randomizovane eksperimente, kako bi od njih dobili odgovore na uzročna pitanja."
+description: "Eksperiment je do skoro bio jedini način da se ispitaju prirodni fenomeni, ekskluzivno dostupan samo naukama koje mogu lako da ih izvode. Kauzalno, uzročno-posledično, zaključivanje je pravi naučni cilj. Džudea Perl je popularizovao način kojim možemo opservacije pretvoriti u randomizovane eksperimente, kako bismo od njih dobili odgovore na uzročna pitanja."
 date: 2023-08-07
-date-format: D/MM/YYYY
-lang: hr
-language: language-sr-Latn.yml
-author:
-  - name: Nikola N. Grubor
-    url: https://nikola-grubor.github.io
-    # affiliation: Univerzutet u Beogradu, Medicinski fakultet
-    # affiliation-url: https://www.mfub.bg.ac.rs/
-csl: apa.csl
-citation:
-  language: sr-Latn
 bibliography: biblio.bib
 categories: [statistika, kauzalnost, srpski]
 image: "observation.jpg"
-mermaid: 
-  theme: forest
-engine: knitr
 ---
 
-```{css, echo = FALSE}
-p {
-  text-align: justify
-}
-```
-
-Eksperiment je do skoro bio jedini način da se ispitaju prirodni fenomeni, ekskluzivno dostupan samo naukama koje mogu lako da ih izvode. Istraživač koji bi hteo da ispita prirodu neeksperimentalnim metodama (zato što je izvođenje eksperimenta neetičko ili nemoguće) je bio ograničen na ispitivanje korelacija. Kada u prirodi vidimo dve stvari koje se dešavaju zajedno, ne možemo zasigurno znati koja uzrokuje koju, niti da li su uopšte povezane (takođe, postoje uzroci koji uopšte nisu korelisani).[^1] Svet medicine, a i nauke njoj sličnoj, bile su ograničene na tvrdnje asocijacija. Naučnici su želeli da kažu $A$ uzrokuje $B$ ($A\rightarrow B$), ali nisu smeli, jer su takve tvrdnje bile prejake za statističke metode. Medicinska literatura je prepuna reči koje izbegavaju uzročne tvrdnje --- kao što su: veza, asocijacija, korelacija, značajna povezanost [@hernán2018]. Možemo li bez ikakvog intervenisanja, tj. samo gledanjem prirode, doći do zaključaka šta bi se desilo da zapravo uradimo nešto?
+Eksperiment je do skoro bio jedini način da se ispitaju prirodni fenomeni, ekskluzivno dostupan samo naukama koje mogu lako da ih izvode. Istraživač koji bi hteo da ispita prirodu neeksperimentalnim metodama (zato što je izvođenje eksperimenta neetičko ili nemoguće) je bio ograničen na ispitivanje korelacija. Kada u prirodi vidimo dve stvari koje se dešavaju zajedno, ne možemo zasigurno znati koja uzrokuje koju, niti da li su uopšte povezane (takođe, postoje uzroci koji uopšte nisu korelisani).[^1] Medicina i njoj slične nauke bile su ograničene na tvrdnje o asocijacijama. Naučnici su želeli da kažu $A$ uzrokuje $B$ ($A\rightarrow B$), ali nisu smeli, jer su takve tvrdnje bile prejake za statističke metode. Medicinska literatura je prepuna reči koje izbegavaju uzročne tvrdnje --- kao što su: veza, asocijacija, korelacija, značajna povezanost [@hernán2018]. Možemo li bez ikakvog intervenisanja, tj. samo gledanjem prirode, doći do zaključaka šta bi se desilo da zapravo uradimo nešto?
 
 [^1]: Poznata mantra statistike: "Korelacija ne znači kauzalnost." Međutim, kauzalnost ne garantuje ni korelaciju.
 
@@ -51,19 +31,19 @@ Velika većina istraživanja se bazira na asocijacijama. Posledica takvih istra�
 
 # Šta je kauzalno zaključivanje?
 
-Kauzalno, uzročno-posledično, zaključivanje je pravi naučni cilj. Ponekad je dobro imati predviđanja, ali uglavnom ono što želimo je da razumemo fenomen kako bismo mogli da intervenišemo tj. promenimo nešto. Produžimo životni vek, sprečimo bolest, smanjimo rizik, planiramo projekat, itd. U tom slučaju ne možemo vršiti zaključivanja uz pomoć prvog stepenika, već pričamo o drugom stepeniku --- intervencijama. Tad nas [korelacije mogu zavarati](https://www.tylervigen.com/spurious-correlations). Treba nam način da otkrijemo kako su stvari zapravo povezane, a da se ne zavaravamo lažnim asocijacijama. Interesantno je kako je Francis Galton (1822-1911), Britanski učenjak, u svojoj potrazi za uzrocima, nabasao prvo na korelaciju ($\rho$). Tim putem moramo proći i mi.
+Kauzalno, uzročno-posledično, zaključivanje je pravi naučni cilj. Ponekad je dobro imati predviđanja, ali uglavnom ono što želimo je da razumemo fenomen kako bismo mogli da intervenišemo tj. promenimo nešto. Produžimo životni vek, sprečimo bolest, smanjimo rizik, planiramo projekat, itd. U tom slučaju ne možemo vršiti zaključivanja uz pomoć prvog stepenika, već pričamo o drugom stepeniku --- intervencijama. Tad nas [korelacije mogu zavarati](https://www.tylervigen.com/spurious-correlations). Treba nam način da otkrijemo kako su stvari zapravo povezane, a da se ne zavaravamo lažnim asocijacijama. Interesantno je kako je Francis Galton (1822-1911), britanski učenjak, u svojoj potrazi za uzrocima, nabasao prvo na korelaciju ($\rho$). Tim putem moramo proći i mi.
 
 ## Galton otkriva regresiju
 
-Francis Galton je tražio uzročno objašnjenje nasleđivanja visine ljudi.[^2] Elem, Galton je primetio da viši očevi imaju prosečno više sinove, ali ne više od sebe. Sinovi niskih očeva bili su, u proseku, niži ali ne niski kao svoji očevi (@fig-regresija-1). Galton je ovaj fenomen približavanja visine pojedinca ka prosečnoj vrednosti visine kroz generacije nazvao "regresija ka mediokritetu."[^3] Na trenutak je delovalo kao da ovaj "zakon" regresije sprečava da visoki ljudi postaju sve viši, a niži ljudi sve niži (dok ne nestanu?). Galtonov pokušaj kauzalnog objašnjenja ponašao se nešto nalik elastičnoj opruzi koja se vraća u svoj prvobitni oblik kada se istegne ili sabije. Galton je pogrešio, ali nije jedini. Mnogli ljudi danas prave sličnu grešku kada traže uzročno objašnjenje, na primer, košarkaškog igrača koji je odigrao dobru prošlu sezonu u odnosu na trenutnu. Neki uzroci sigurno postoje, ali bi se takve pojave dešavle i samo pukom srećom.
+Francis Galton je tražio uzročno objašnjenje nasleđivanja visine ljudi.[^2] Elem, Galton je primetio da viši očevi imaju prosečno više sinove, ali ne više od sebe. Sinovi niskih očeva bili su, u proseku, niži ali ne niski kao svoji očevi (@fig-regresija-1). Galton je ovaj fenomen približavanja visine pojedinca ka prosečnoj vrednosti visine kroz generacije nazvao "regresija ka mediokritetu."[^3] Na trenutak je delovalo kao da ovaj "zakon" regresije sprečava da visoki ljudi postaju sve viši, a niži ljudi sve niži (dok ne nestanu?). Galtonov pokušaj kauzalnog objašnjenja ponašao se nešto nalik elastičnoj opruzi koja se vraća u svoj prvobitni oblik kada se istegne ili sabije. Galton je pogrešio, ali nije jedini. Mnogi ljudi danas prave sličnu grešku kada traže uzročno objašnjenje, na primer, košarkaškog igrača koji je odigrao dobru prošlu sezonu u odnosu na trenutnu. Neki uzroci sigurno postoje, ali bi se takve pojave dešavale i samo pukom srećom.
 
-[^2]: Njegova motivacija je jasnija kad saznamo da je on bio prvi rođak Čarlsa Darvina. Zapravo, Galtona je zanimala naslednost inteligencije, kao i većinu tadašnjeg Britanskog noblesa opsednutog razlikama između sebe i "prostog" naroda.
+[^2]: Njegova motivacija je jasnija kad saznamo da je on bio rođak Čarlsa Darvina (imali su zajedničkog dedu, Erazmusa Darvina). Zapravo, Galtona je zanimala naslednost inteligencije, kao i većinu tadašnjeg britanskog plemstva opsednutog razlikama između sebe i "prostog" naroda.
 
 [^3]: Tipično za tadašnje tzv. visoko društvo.
 
-Galton je ubrzo počeo da meri odnose između visine i raznih drugih vrednosti, poput dužine podlaktice. Svaka od tih merenja je pokazala istu pojavu regresije ka proseku. Očigledno je da visina nije uzrok dužine podlaktice, ili obrnuto ($Visina \nrightarrow Dužina\,podlaktice$ ili $Visina \nleftarrow Dužina\,podlaktice$). Štaviše, obe vrednosti sigurno imaju genetske i sredinske uzroke. Regresija ka proseku (kako je danas poznata) je statistička pojava prisutna svuda oko nas --- u tom trenutku Galton je nije prepoznao, već je mislio da je nabasao na zakon nasleđivanja. Do 1889. je shvatio da je zapravo otkrio korelaciju, a da je regresija ka proseku posledica sreće ($Visina = Prava\,visina + sreća$).
+Galton je ubrzo počeo da meri odnose između visine i raznih drugih vrednosti, poput dužine podlaktice. Svako od tih merenja je pokazalo istu pojavu regresije ka proseku. Očigledno je da visina nije uzrok dužine podlaktice, ili obrnuto ($Visina \nrightarrow Dužina\,podlaktice$ ili $Visina \nleftarrow Dužina\,podlaktice$). Štaviše, obe vrednosti sigurno imaju genetske i sredinske uzroke. Regresija ka proseku (kako je danas poznata) je statistička pojava prisutna svuda oko nas --- u tom trenutku Galton je nije prepoznao, već je mislio da je nabasao na zakon nasleđivanja. Do 1889. je shvatio da je zapravo otkrio korelaciju, a da je regresija ka proseku posledica sreće ($Visina = Prava\,visina + sreća$).
 
-Regresija je način da se povežu dve numeričke vrednosti, a fenomen regresije ka proseku nastaje između bilo koje dve korelisane vrednosti. Regresiona linija je ona linija koja najbolje predviđa nepoznatu varijablu kada nam je jedna poznata. Zapravo postoje dve regresione linije (@fig-regresija-1 i @fig-regresija-2). Obe linije predviđaju jednako dobro. Jednačine regresionih linija su različite, ali je situacija potpuno simetrična. Kada nam je poznata visina oca, možemo predviđati visnu sina; sa poznatom visinom sina možemo predviđati visinu oca. Kada je Galton shvatio da se vremenski redosled može potpuno obrnuti odustao je od bilo kakvog pokušaja da tretira regresiju ka proseku kao uzrok. Regresija ka proseku ne može biti uzrok jer ne razlikuje nikakav redosled događaja.
+Regresija je način da se povežu dve numeričke vrednosti, a fenomen regresije ka proseku nastaje između bilo koje dve korelisane vrednosti. Regresiona linija je ona linija koja najbolje predviđa nepoznatu varijablu kada nam je jedna poznata. Zapravo postoje dve regresione linije (@fig-regresija-1 i @fig-regresija-2). Obe linije predviđaju jednako dobro. Jednačine regresionih linija su različite, ali je situacija potpuno simetrična. Kada nam je poznata visina oca, možemo predviđati visinu sina; sa poznatom visinom sina možemo predviđati visinu oca. Kada je Galton shvatio da se vremenski redosled može potpuno obrnuti odustao je od bilo kakvog pokušaja da tretira regresiju ka proseku kao uzrok. Regresija ka proseku ne može biti uzrok jer ne razlikuje nikakav redosled događaja.
 
 <!-- Dve varijable (visina očeva i sinova) su korelisane ako jedna "predviđa" drugu, a koeficijent korelacije je veći što su obe varijable bliže pravoj liniji. U slučaju savršene korelacije ($\rho = 1$) između visine očeva i njihovih sinova, svaki dodatni centimetar visine oca bi deterministički bio prenesen na sina, što nije slučaj. -->
 
@@ -116,16 +96,16 @@ d %>%
   )
 ```
 
-Galton je otkrio objektivnu meru povezanosti dve varijable. Kasnije će njegov učenik Karl Pirson definisati Pirsonov koeficijent ($\rho$ ili $r$) koji je dobro poznat svakom naučniku. Insistiranje na korišćenju korelacija zarad neke fiktivne "objektivnosti" je unazadilo nauku desetinama godina. Prodaja sladoleda je korelisana sa stopom kriminala, ali nikad ne bismo izmislili priču da objasnimo kako prodaja sladoleda utiče na kriminal --- jasno nam je da su slučajno povezani. Korelacije ne govore ništa o uzrocima. Mogu poslužiti u predviđanjima, ali nemaju nikakvu eksplanatornu vrednost. Zaključivanje o intervencijama je nepouzdano. Provlačenjem kroz skupštinu zakona o zabrani prodaje sladoleda, neće smanjiti kriminal.
+Galton je otkrio objektivnu meru povezanosti dve varijable. Kasnije će njegov učenik Karl Pirson definisati Pirsonov koeficijent ($\rho$ ili $r$) koji je dobro poznat svakom naučniku. Insistiranje na korišćenju korelacija zarad neke fiktivne "objektivnosti" je unazadilo nauku desetinama godina. Prodaja sladoleda je korelisana sa stopom kriminala, ali nikad ne bismo izmislili priču da objasnimo kako prodaja sladoleda utiče na kriminal --- jasno nam je da obe zavise od nečeg trećeg (npr. letnjih vrućina). Korelacije ne govore ništa o uzrocima. Mogu poslužiti u predviđanjima, ali nemaju nikakvu eksplanatornu vrednost. Zaključivanje o intervencijama je nepouzdano. Zakon o zabrani prodaje sladoleda neće smanjiti kriminal.
 
 Zašto su prodaja sladoleda i kriminal povezani; gde se kriju uzroci?
 
 ## Konfaunder, ili skrivena treća varijabla
 
-Konfaunder, od Latinskog *confundere*, što znači "umešano", je varijabla čiji efekat utiče na izloženost i ishod, stvarajući lažnu asocijaciju. Na primer, ako procenjujemo efekat leka na bolest ($Lek \rightarrow Bolest$), ali nam je kontrolna grupa starija od ispitne, $Starost$ postaje konfaunder ($Lek \leftarrow Starost \rightarrow Bolest$) --- ispitivač je sam stvorio lažnu asocijaciju. Svaki uticaj $Leka$ sad će biti lažno izmenjen uticajem $Starosti$. Srećom, ako smo prikupili podatke o starosti pacijenata, lako možemo raspetljati efekte treće varijable od $Leka$.
+Konfaunder, od latinskog *confundere*, što znači "pomešati", je varijabla čiji efekat utiče na izloženost i ishod, stvarajući lažnu asocijaciju. Na primer, ako procenjujemo efekat leka na bolest ($Lek \rightarrow Bolest$), ali nam je kontrolna grupa starija od ispitne, $Starost$ postaje konfaunder ($Lek \leftarrow Starost \rightarrow Bolest$) --- ispitivač je sam stvorio lažnu asocijaciju. Svaki uticaj $Leka$ sad će biti lažno izmenjen uticajem $Starosti$. Srećom, ako smo prikupili podatke o starosti pacijenata, lako možemo raspetljati efekte treće varijable od $Leka$.
 
 ::: {.callout-note collapse="true"}
-## Dodatak: Matematičko objašnjenje kontrolisanja treće varijable
+## Dodatak: matematičko objašnjenje kontrolisanja treće varijable
 
 Regresijom povlačimo najbolju liniju kroz oblak podataka. Za objašnjenje ($X$) i ishod ($Y$), jednačina regresione linije bi izgledala: $Y = aX + b$. U tom slučaju, jedna jedinica povećanja $X$ će, u proseku, povećati $Y$ za $a$-jedinica. Ako nema nikakvih konfaundera onda je to procena naše intervencije. Ukoliko postoji neka treća varijabla, onda $a$ daje prosečan trend, tj. korelaciju, a ne kauzalni efekat. Ako pretpostavimo da imamo konfaunder $Z$, onda varijable $X, Y, Z$ prave "oblak" u 3D prostoru, i naša regresiona linija postaje ravan $Y = aX + bZ + c$, ukoliko uvrstimo $Z$ u regresionu jednačinu. Koeficijent $a$ onda predstavlja parcijalni regresioni koeficijent "kontrolisan" za $Z$. Tako smo uklonili neželjeni efekat $Z$ i dobili pravi efekat $X$ na $Y$ [@pearl2018].
 :::
@@ -136,7 +116,7 @@ Regresijom povlačimo najbolju liniju kroz oblak podataka. Za objašnjenje ($X$)
 
 <!-- ::: -->
 
-## Kauzalna Salata
+## Kauzalna salata
 
 ::: columns
 ::: {.column width="50%"}
@@ -152,9 +132,9 @@ Kada znamo da je moguće kontrolisati za lažne asocijacije, da li treba da kont
 
 # Kauzalni dijagrami
 
-U svom radu "Da li biolozi mogu da poprave radio? --- ili, šta sam naučio tokom izučavanje apoptoze," @lazebnik2002 govori kako su biološke nauke oštećenje manjkom formalnog pristupa biološkim sistemima. Jedan od načina da se formalizuju pretpostavke u opservacionim studijama, tj. prirodnim eksperimentima su *usmereni aciklični grafovi* (eng. Directed Acyclic Graphs, DAGs). Putem ovih dijagrama mogu se predstaviti uticaji za koje naučnik smatra da su u osnovi nekog procesa (@fig-confounder).
+U svom radu "Da li biolozi mogu da poprave radio? --- ili, šta sam naučio tokom izučavanja apoptoze," @lazebnik2002 govori kako su biološke nauke oštećene manjkom formalnog pristupa biološkim sistemima. Jedan od načina da se formalizuju pretpostavke u opservacionim studijama, tj. prirodnim eksperimentima su *usmereni aciklični grafovi* (eng. Directed Acyclic Graphs, DAGs). Putem ovih dijagrama mogu se predstaviti uticaji za koje naučnik smatra da su u osnovi nekog procesa (@fig-confounder).
 
-Džudea Perl je popularizovao način kojim možemo opservacije (prvi stepenik) pretvoriti u randomizovane eksperimente, kako bi od njih dobili odgovore na uzročna pitanja (stepenik dva i tri). Naime, definisanjem kauzalnog dijagrama naučnik može saznati koje mu varijable trebaju da dobije odgovor na postavljeno pitanje. Jednom definisan, kauzalni dijagram eliminiše bilo kakvu zbunjenost koje kontrolne varijable treba uključiti u regresiju, a koje ne.[^4]
+Džudea Perl je popularizovao način kojim možemo opservacije (prvi stepenik) pretvoriti u randomizovane eksperimente, kako bismo od njih dobili odgovore na uzročna pitanja (stepenik dva i tri). Naime, definisanjem kauzalnog dijagrama naučnik može saznati koje mu varijable trebaju da dobije odgovor na postavljeno pitanje. Jednom definisan, kauzalni dijagram eliminiše bilo kakvu zbunjenost oko toga koje kontrolne varijable treba uključiti u regresiju, a koje ne.[^4]
 
 [^4]: Ne samo regresiju, već bilo koji proces analize. Uključujući i nelinearne metode.
 
@@ -196,11 +176,11 @@ Kauzalni dijagrami se prave naučnim razmišljanjem. Uzroci se ne mogu dobiti iz
 Ponekad regresioni koeficijenti predstavljaju kauzalne efekte, a ponekad ne. Sve zavisi od kauzalnog dijagrama! Štaviše, ne smeju se svi regresioni koeficijenti iz jedne jednačine tretirati kao kauzalni efekti [@westreich2013].
 :::
 
-## do-Račun: Jezik Intervenisanja
+## do-Račun: jezik intervenisanja
 
-Recimo da smo posmatranjem prikupili podatke o uzimanju određenog leka u populaciji. Nas zanima kako on utiče na pojavu infarkta. Takođe ćemo pretpostaviti da pol utiče na uzimanje leka, što nije nemoguća pretpostavka. @fig-backdoor daje potencijalni kauzalni dijagram za ovaj scenario. Savršeni randomizovani eksperiment bi jednako dodelio lek svakom polu, ali trenutno imamo dostupnu samo opservacionu studiju. Do-Račun koristi matematičku operaciju koje se obeležava sa $do(x)$ da označi intervenciju ili kontračinjenicu. $do(x)$ simulira fizičku intervenciju fiksiranja izabrane varijable menjajući je sa konstantom ($X = x$), dok ostatak kauzalnog modela ostaje nepromenjen.
+Recimo da smo posmatranjem prikupili podatke o uzimanju određenog leka u populaciji. Nas zanima kako on utiče na pojavu infarkta. Takođe ćemo pretpostaviti da pol utiče na uzimanje leka, što nije nemoguća pretpostavka. @fig-backdoor daje potencijalni kauzalni dijagram za ovaj scenario. Savršeni randomizovani eksperiment bi jednako dodelio lek svakom polu, ali trenutno imamo dostupnu samo opservacionu studiju. Do-Račun koristi matematičku operaciju koja se obeležava sa $do(x)$ da označi intervenciju ili kontračinjenicu. $do(x)$ simulira fizičku intervenciju fiksiranja izabrane varijable menjajući je sa konstantom ($X = x$), dok ostatak kauzalnog modela ostaje nepromenjen.
 
-Ono što mi želimo da procenimo je efekat leka na infarkt ($Lek \rightarrow Infarkt$) i to možemo da izrazimo sa $P(Infarkt\,|\,do(Lek))$. Prevedeno, ovaj izraz znači: "Verovatnoća da se infarkt desio, ukoliko smo mi odredili lek." Do-Račun nam omogućava da statistički izolujemo efekat $Leka$ na $Infarkt$ ukoliko nam kauzalni dijagram oslikava moguću realnost. Time smo dobili transformisali kauzalni dijagram na @fig-backdoor-adj, gde se jasno vidi obrisan uticaj $Pola$ na $Lek$.
+Ono što mi želimo da procenimo je efekat leka na infarkt ($Lek \rightarrow Infarkt$) i to možemo da izrazimo sa $P(Infarkt\,|\,do(Lek))$. Prevedeno, ovaj izraz znači: "Verovatnoća da se infarkt desio, ukoliko smo mi odredili lek." Do-Račun nam omogućava da statistički izolujemo efekat $Leka$ na $Infarkt$ ukoliko nam kauzalni dijagram oslikava moguću realnost. Time smo transformisali kauzalni dijagram na @fig-backdoor-adj, gde se jasno vidi obrisan uticaj $Pola$ na $Lek$.
 
 Kriterijumi po kojim se mogu odrediti dobre kontrolne varijable, za bilo koji kauzalni dijagram su **Backdoor** i **Front-door** kriterijum.
 
@@ -210,7 +190,7 @@ Kriterijumi po kojim se mogu odrediti dobre kontrolne varijable, za bilo koji ka
 ::: {.column width="45%"}
 ```{mermaid}
 %%| label: fig-backdoor
-%%| fig-cap: "Kauzalni dijagram uticaja `Pola` na `Lek` i `Infakrt`. `Pol` je u ovom slučaju konfaunder pošto nas zanima kauzalni efekat `Leka` na `Infarkt`"
+%%| fig-cap: "Kauzalni dijagram uticaja `Pola` na `Lek` i `Infarkt`. `Pol` je u ovom slučaju konfaunder pošto nas zanima kauzalni efekat `Leka` na `Infarkt`"
 
 flowchart LR
   Z((Pol)) --> X & Y
@@ -238,9 +218,9 @@ flowchart LR
 :::
 :::
 
-### Backdoor Kriterijum
+### Backdoor kriterijum
 
-Backdoor kriterijum je pravilo o pronalaženju skupa varijabli, kontrolom kojih bi dobili izolovan efekat izloženosti $X$ na ishod $Y$ --- drugačije napisano: $P(Y\,|\,do(X))$. Intuitivno, blokiranjem svih alternativnih puteva (stelica) kojim je naša varijabla ($X$) od interesa povezana za ishodom ($Y$) će izolovati direktnu vezu naše varijable i ishoda ($X \rightarrow Y$). U tom slučaju, svaka korelacija između $X$ i $Y$ istovremeno odgovara efektu $X$ na $Y$. Pored toga što je najbitniji kriterijum, izuzetno je intuitivan i može se upotrebiti kada se dijagram analizira vizuelno. Backdoor kriterijum je primenjen na @fig-backdoor-adj.
+Backdoor kriterijum je pravilo o pronalaženju skupa varijabli, kontrolom kojih bismo dobili izolovan efekat izloženosti $X$ na ishod $Y$ --- drugačije napisano: $P(Y\,|\,do(X))$. Intuitivno, blokiranjem svih alternativnih puteva (strelica) kojim je naša varijabla ($X$) od interesa povezana sa ishodom ($Y$) će izolovati direktnu vezu naše varijable i ishoda ($X \rightarrow Y$). U tom slučaju, svaka korelacija između $X$ i $Y$ istovremeno odgovara efektu $X$ na $Y$. Pored toga što je najbitniji kriterijum, izuzetno je intuitivan i može se upotrebiti kada se dijagram analizira vizuelno. Backdoor kriterijum je primenjen na @fig-backdoor-adj.
 
 <!-- **Metod:** Procena artimetičke sredine efekta u svakom stratumu. Onda weighted average svakog stratuma prema prevalenci u populaciji @fig-backdoor. -->
 
@@ -248,9 +228,9 @@ Backdoor kriterijum je pravilo o pronalaženju skupa varijabli, kontrolom kojih 
 **Upotreba:** kada smo sigurni da imamo sve podatke o velikom broju (najuticajnijih) konfaundera.
 :::
 
-### Front-door Kriterijum
+### Front-door kriterijum
 
-Front-door kriterijum je malo komplikovaniji. Recimo da radimo opservacionu studiju, ali ne možemo da prikupimo podatke o genu podložnosti ka infarktu (možda ne znamo da takav postoji). Ono što jesmo prikupili su podaci o $Leku$, $Krvnom\,Pritisku$ i $Infarktu$. Ako pogledamo @fig-frontdoor-1, videćemo da $Krvni\,Pritisak$ stoji na putu efekta $Leka$ na $Infakrt$. Takva varijabla se zove **medijator**.[^5] Ne možemo iskoristiti Backdoor kriterijum jer nemamo podatke o $Infarkt\,Gen$-u, te ga ne možemo blokirati.
+Front-door kriterijum je malo komplikovaniji. Recimo da radimo opservacionu studiju, ali ne možemo da prikupimo podatke o genu podložnosti ka infarktu (možda ne znamo da takav postoji). Ono što jesmo prikupili su podaci o $Leku$, $Krvnom\,Pritisku$ i $Infarktu$. Ako pogledamo @fig-frontdoor-1, videćemo da $Krvni\,Pritisak$ stoji na putu efekta $Leka$ na $Infarkt$. Takva varijabla se zove **medijator**.[^5] Ne možemo iskoristiti Backdoor kriterijum jer nemamo podatke o $Infarkt\,Gen$-u, te ga ne možemo blokirati.
 
 [^5]: Dobar primer medijativnog efekta je uticaj Vitamina C na kauzalnom putu: $Citrus \rightarrow Vitamin\,C \rightarrow Skorbut$.
 
@@ -275,7 +255,7 @@ flowchart LR
 ::: {.column width="45%"}
 ```{mermaid}
 %%| label: fig-frontdoor-2
-%%| fig-cap: "Veza između `Infarkt Gena` i `Krvnog Pritiska` ne sme da postoji kako bi Front-door kriterijum bio validan. Kada se nađemo u situaciji gde je nemoguće iskoristiti Backdoor kriterijum, treba potražiti postojanje zaštićene varijable koje je medijator efekta `Leka` na `Infarkt`."
+%%| fig-cap: "Veza između `Infarkt Gena` i `Krvnog Pritiska` ne sme da postoji kako bi Front-door kriterijum bio validan. Kada se nađemo u situaciji gde je nemoguće iskoristiti Backdoor kriterijum, treba potražiti postojanje zaštićene varijable koja je medijator efekta `Leka` na `Infarkt`."
 
 flowchart LR
   Z((Infarkt Gen)) --> X & Y
@@ -292,7 +272,7 @@ flowchart LR
 
 Ono što možemo da procenimo je kauzalni efekat Leka na Krvni Pritisak ($Lek\,{\color{blue}\rightarrow}\,Krvni\,pritisak$). Za to nam ne treba nikakva kontrolna varijabla (@fig-frontdoor-1 pokazuje da nema strelice iz Infarkt Gena u Krvni Pritisak ($Infarkt\,Gen \nrightarrow Krvni\,pritisak$). Takođe, možemo da uočimo da je razlika između $P(\text{Krvni Pritisak}\,|\,\text{Lek})$ i $P(\text{Krvni Pritisak}\,|\,\text{Bez Leka})$, prosečan efekat Leka na Krvni Pritisak.
 
-@fig-frontdoor-1 pokazuje da možemo da procenimo kauzalni efekat Krvnog Pritiska na Infarkt ($Krvni\,Pritisak \,{\color{red}\rightarrow}\,Infarkt$). *Backdoor kriterijum* omogućava da blokiramo efekat Leka na Krvni Pritisak. Time smo saznali prosečan efekat prosečan efekat Krvnog Pritiska na Infarkt.
+@fig-frontdoor-1 pokazuje da možemo da procenimo kauzalni efekat Krvnog Pritiska na Infarkt ($Krvni\,Pritisak \,{\color{red}\rightarrow}\,Infarkt$). Između Krvnog Pritiska i Infarkta postoji, međutim, i zaobilazni (backdoor) put preko Leka i Infarkt Gena ($Krvni\,Pritisak \leftarrow Lek \leftarrow Infarkt\,Gen \rightarrow Infarkt$). Gen nismo izmerili, ali Lek jesmo: kontrolisanjem za Lek taj put blokiramo, tj. primenjujemo *Backdoor kriterijum*. Time smo saznali prosečan efekat Krvnog Pritiska na Infarkt.
 
 <!-- Tako ćemo dobiti $P(\text{Infarkt}\,|\,do\text{(Lek)})$ i $P(\text{Infarkt}\,|\,do\text{(Bez Leka)})$. -->
 
@@ -306,7 +286,7 @@ Kombinacijom ova dva efekta prostim množenjem (ukoliko je veza linearna) možem
 
 ::: columns
 ::: {.column width="50%"}
-Poznata priča o Džon Snouovom zaključku da epidemija dijareje u Londonu potiče od zagađenja pijaće vode ljudskim fekalijama, a ne da je uzrokovana mijazmom (česticama lošeg vazduha) ili siromaštvom, je dobra ilustracija kauzalnog zaključivanja. Ova epidemija je odnela skoro 3,000 Života --- uzrok je bilo bitno otkriti. Kako uzročnik, *Vibrio cholerae*, još uvek nije bio poznat Džon Snou je pred sobom imao nekoliko mogućih objašnjenja. Teorija mijazme, koje je bila popularna, tvrdila je da su uzročnik truležne čestice iz vazduha. Pumpa vode, koju je Snou ugasio, se često pominje kao ključan momenat u borbi protiv epidemije. Međutim, gašenje pumpe je jedva promenilo njen tok [@pearl2018 p. 246].
+Poznata priča o Džon Snouovom zaključku da epidemija kolere u Londonu potiče od zagađenja pijaće vode ljudskim fekalijama, a ne da je uzrokovana mijazmom (česticama lošeg vazduha) ili siromaštvom, je dobra ilustracija kauzalnog zaključivanja. Samo u izbijanju kolere oko ulice Brod strit (Broad Street) u Sohou 1854. godine Snou je zabeležio više od 500 smrtnih slučajeva za deset dana [@snow1855] --- uzrok je bilo bitno otkriti. Kako uzročnik, *Vibrio cholerae*, još uvek nije bio poznat Džon Snou je pred sobom imao nekoliko mogućih objašnjenja. Teorija mijazme, koja je bila popularna, tvrdila je da su uzročnik truležne čestice iz vazduha. Uklanjanje ručke pumpe na Brod stritu, na Snouov nagovor, često se pominje kao ključan momenat u borbi protiv epidemije. Međutim, gašenje pumpe je jedva promenilo njen tok [@pearl2018 p. 246].
 :::
 
 ::: {.column width="50%"}
@@ -314,9 +294,9 @@ Poznata priča o Džon Snouovom zaključku da epidemija dijareje u Londonu poti�
 :::
 :::
 
-Najbitnij uvid koji je Džon Snou imao je bio kauzalne prirode. Džon Snou je primetio da su se kompanije koje snabdevaju London vodom podelile na one koje su uzimale vodu iz Temze blizu Londonskog mosta (nizvodno od kanalizacije), i one koje nisu. Ove kompanije su, izdelivši grad London u svoje mreže snabdevanja, u stvari randomizovale stanovnike grada na one koji su dobijali zagađenu vodu i one koji nisu. Ti stanovnici su bili raznolikih pozadina po bogatstvu, godinama, statusu, itd. Polozaj kompanije u kauzalnom dijagramu prikazan je na @fig-instrumental.
+Najbitniji uvid koji je Džon Snou imao je bio kauzalne prirode. Džon Snou je primetio da su se kompanije koje snabdevaju London vodom podelile na one koje su uzimale vodu iz Temze blizu Londonskog mosta (nizvodno od kanalizacije), i one koje nisu. Ove kompanije su, izdelivši grad London u svoje mreže snabdevanja, u stvari randomizovale stanovnike grada na one koji su dobijali zagađenu vodu i one koji nisu. Ti stanovnici su bili raznolikih pozadina po bogatstvu, godinama, statusu, itd. Položaj kompanije u kauzalnom dijagramu prikazan je na @fig-instrumental.
 
-Varijabla koja prirodno randomizuje opservacije naziva se **instrumentalna varijabla**. Takva varijabla po definiciji ispunjava Backdoor kriterijum, tj. nema nikakve sopstvene uzroke. @fig-instrumental pokazuje da varijabla $Kompanija$ ispunjava sledeće:
+Varijabla koja prirodno randomizuje opservacije naziva se **instrumentalna varijabla**. Instrumentalna varijabla ne mora biti bez sopstvenih uzroka, ali mora da ispuni tri uslova: (1) utiče na izloženost, (2) nema zajedničkih uzroka sa ishodom i (3) na ishod utiče samo preko izloženosti. @fig-instrumental pokazuje da varijabla $Kompanija$ ispunjava sva tri:
 
 -   Nema strelice od $Mijazme$ do $Kompanije$\
     (kompanije ne prenose efekat mijazme)
@@ -325,12 +305,12 @@ Varijabla koja prirodno randomizuje opservacije naziva se **instrumentalna varij
 -   Nema strelice od $Kompanije$ do $Dijareje$\
     (nadamo se da kompanije ne zagađuju namerno svoju vodu)
 
-Instrumentalna varijabla nam omogućava da uradimo isti trik kao i sa Front-door kriterijumom. Uz pomoć varijable $Kompanija$ moguće je odrediti kauzalni efekat $Čistoće\,vode$ na $Dijareju$ bez kontrolisanja ili prikupljanja dodatnih podataka.
+Instrumentalna varijabla nam, slično Front-door kriterijumu, omogućava da zaobiđemo neizmerene konfaundere, ali drugim putem. Uz pomoć varijable $Kompanija$ moguće je odrediti kauzalni efekat $Čistoće\,vode$ na $Dijareju$ bez kontrolisanja za mijazmu ili siromaštvo, uz dodatnu pretpostavku o obliku efekta (npr. linearnost ili monotonost).
 
 ::: callout-note
-## Dodatak: Namera lečenja
+## Dodatak: namera lečenja
 
-U modernom dizajnu istraživanja, namera lečenja (eng. intention-to-treat) vriši funkciju instrumentalne varijable. Kako istraživači ne mogu da kontrolišu da li će se pacijenti zapravo pridržavati dodeljene terapije, svaki procenjeni efekat terapije nakon randomizacije će biti pristrasan. Pogotovo ako ima dosta pacijenata koji odustanu od lečenja. Tako da je zapravo bolje govoriti o "efektu" dodeljivanja terapijskoj grupi. Ovo kao što možete pretpostaviti ima problema sa generalizacijom na okruženja van studije.
+U randomizovanim studijama ulogu instrumentalne varijable ima sama randomizacija, tj. dodela grupi. Ona utiče na to koju terapiju pacijent zaista prima, a na ishod deluje samo preko terapije. Kako istraživači ne mogu da kontrolišu da li će se pacijenti zapravo pridržavati dodeljene terapije, poređenje pacijenata prema terapiji koju su *zaista* primili (eng. as-treated, per-protocol) može biti pristrasno, jer razlozi za odustajanje od lečenja mogu biti povezani sa ishodom. Analiza po nameri lečenja (eng. intention-to-treat) poredi grupe onako kako su dodeljene i daje nepristrasnu procenu efekta *dodele* terapije, ne same terapije. Efekat same terapije se, uz dodatne pretpostavke, može proceniti tako što se dodela koristi kao instrumentalna varijabla. Ovo, kao što možete pretpostaviti, ima problema sa generalizacijom na okruženja van studije.
 :::
 
 ```{mermaid}

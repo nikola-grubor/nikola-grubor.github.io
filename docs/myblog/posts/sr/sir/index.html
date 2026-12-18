@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="hr" xml:lang="hr"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="sr-Latn" xml:lang="sr-Latn"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.5.56">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -11,10 +11,16 @@
 
 <title>Epidemiološki modeli uz pomoć diferencijalnih jednačina – Nikola N. Grubor</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -53,17 +59,21 @@ div.csl-indent {
 <script src="../../../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../../../">
 <link href="../../../../icon.png" rel="icon" type="image/png">
-<script src="../../../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-dark.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark.min.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-07ee1b92700f6dbf004809382c8beaef.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-d99c7ec11e0227452cdffad780c85785.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-07ee1b92700f6dbf004809382c8beaef.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -97,7 +107,7 @@ div.csl-indent {
 <link href="../../../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -110,7 +120,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -127,25 +137,201 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../../../../styles.css">
+<link rel="stylesheet" href="../posts.css">
+<meta property="og:title" content="Epidemiološki modeli uz pomoć diferencijalnih jednačina – Nikola N. Grubor">
+<meta property="og:description" content="Kratak pregled kompartmanskih modela i diferencijalnih jednačina uz pomoć kojih možemo da napravimo mehanističke (uzročno posledične) opise prirode.">
+<meta property="og:image" content="https://nikola-grubor.github.io/myblog/posts/sr/sir/lorenz.jpg">
+<meta property="og:site_name" content="Nikola N. Grubor">
+<meta property="og:image:height" content="693">
+<meta property="og:image:width" content="700">
 <meta name="twitter:title" content="Epidemiološki modeli uz pomoć diferencijalnih jednačina – Nikola N. Grubor">
 <meta name="twitter:description" content="Kratak pregled kompartmanskih modela i diferencijalnih jednačina uz pomoć kojih možemo da napravimo mehanističke (uzročno posledične) opise prirode.">
 <meta name="twitter:image" content="https://nikola-grubor.github.io/myblog/posts/sr/sir/lorenz.jpg">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Veb-sajt">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../../../index.html">
     <span class="navbar-title">Nikola N. Grubor</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Pretraži"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Prekidač navigacije" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Prekidač navigacije" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -161,11 +347,12 @@ window.Quarto = {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools tools-wide">
-    <a href="https://x.com/n_grubor" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-twitter-x"></i></a>
+    <a href="https://bsky.app/profile/ngrubor.bsky.social" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-bluesky"></i></a>
     <a href="https://github.com/nikola-grubor" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
     <a href="https://www.linkedin.com/in/herr-grubor/" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-linkedin"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Prekidač za tamnu temu"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Prekidač za tamnu temu" aria-label="Prekidač za tamnu temu"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Pretraži"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -214,7 +401,7 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Na ovoj stranici</h2>
    
   <ul>
@@ -235,32 +422,27 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content quarto-banner-title-block" id="quarto-document-content">
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
 
 
 
 
 
-<div class="cell">
-<style type="text/css">
-p {
-  text-align: justify
-}
-</style>
-</div>
+
 <section id="uvod" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Uvod</h1>
-<p>Recimo da želimo da iskoristimo naše naučno znanje da objasnimo biološko ponašanje epidemije. Konstruisanje naučno inspirisanog biološkog modela ima velike prednosti, jedna od kojih je predviđanje intervencija na sistemu koji opisuje <span class="citation" data-cites="grubor2023">(<a href="#ref-grubor2023" role="doc-biblioref">N. Grubor, 2023</a>)</span>. Kada se infektivni agens uvede u populaciju koje je podložna infekciji, on će se širiti sve do momenta dostizanja kritične tačke gde je malo verovatno da će inficiran čovek sresti nekog ko nije već preležao bolest. U tom trenutku epidemija usporava i agens u toj populaciji izumire (ako nema neki mehanizam dormatnog preživljvanja). Tu kritičnu tačku nazivamo kolektivnim imunitetom, i ona zavisi od mnogih parametara samog agensa. Dodatne komplikacije našem naučnom opisu pretstavljaju prisustvo različitih imunskih sistema kod ljudi, inkubacioni period infektivnog agensa, državne mere prevencije širenja epidemije i programi vakcinacije — jer menjaju način na koji se stvaraju podaci. Pored komplikovanog biološkog sistema, imamo i statističke probleme, gde je tačan broj inficiranih osoba nepoznat. Poslušaćemo savet matematičara Džordža Polje koji kaže da kad imamo kompleksan problem, probamo da identifikujemo i rešimo njegov najjednostavniji oblik <span class="citation" data-cites="polya2015">(<a href="#ref-polya2015" role="doc-biblioref">Polya &amp; Conway, 2015</a>)</span>.</p>
+<p>Recimo da želimo da iskoristimo naše naučno znanje da objasnimo biološko ponašanje epidemije. Konstruisanje naučno inspirisanog biološkog modela ima velike prednosti, jedna od kojih je predviđanje intervencija na sistemu koji opisuje <span class="citation" data-cites="grubor2023">(<a href="#ref-grubor2023" role="doc-biblioref">N. Grubor, 2023</a>)</span>. Kada se infektivni agens uvede u populaciju koja je podložna infekciji, on će se širiti sve do momenta dostizanja kritične tačke gde je malo verovatno da će inficiran čovek sresti nekog ko nije već preležao bolest. U tom trenutku epidemija usporava i agens u toj populaciji izumire (ako nema neki mehanizam dormantnog preživljavanja). Tu kritičnu tačku nazivamo kolektivnim imunitetom, i ona zavisi od mnogih parametara samog agensa. Dodatne komplikacije našem naučnom opisu predstavljaju prisustvo različitih imunskih sistema kod ljudi, inkubacioni period infektivnog agensa, državne mere prevencije širenja epidemije i programi vakcinacije — jer menjaju način na koji se stvaraju podaci. Pored komplikovanog biološkog sistema, imamo i statističke probleme, gde je tačan broj inficiranih osoba nepoznat. Poslušaćemo savet matematičara Džordža Polje koji kaže da kad imamo kompleksan problem, probamo da identifikujemo i rešimo njegov najjednostavniji oblik <span class="citation" data-cites="polya2015">(<a href="#ref-polya2015" role="doc-biblioref">Polya &amp; Conway, 2015</a>)</span>.</p>
 </section>
 <section id="jednostavan-model-epidemije" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Jednostavan model epidemije</h1>
-<p>Modeli zaraznih bolesti potpadaju pod veliku grupu kompartment modela <span class="citation" data-cites="chatzilena2019">(<a href="#ref-chatzilena2019" role="doc-biblioref">Chatzilena i ostali, 2019</a>)</span>. Tipičan kompartment model pretpostavlja jednu jednoličnu grupu entiteta (ljudi, hemikalija) koja prelazi iz jednog kompartmenta (stanja) u sledeće. U našem slučaju, to mogu biti ljudi podložni infekciji koji postaju inficirani prenosioci, koji se zatim oporavljaju (<a href="#fig-comp_simpl" class="quarto-xref">Figura&nbsp;1</a>). Napravićemo nekoliko jakih pretpostavki kako bismo mogli da se bavimo jednostavnijim oblikom ovog problema. (<span class="math inline">\(i\)</span>) Pretpostavićemo da je populacija homogena i da su kontatki između svih osoba jednako mogući, (<span class="math inline">\(ii\)</span>) da ne postoji inkubacioni period, (<span class="math inline">\(iii\)</span>) da se jednom oporavljena osoba ne može zaraziti opet istim agensom.</p>
+<p>Modeli zaraznih bolesti potpadaju pod veliku grupu kompartment modela <span class="citation" data-cites="chatzilena2019">(<a href="#ref-chatzilena2019" role="doc-biblioref">Chatzilena и остали, 2019</a>)</span>. Tipičan kompartment model pretpostavlja jednu jednoličnu grupu entiteta (ljudi, hemikalija) koja prelazi iz jednog kompartmenta (stanja) u sledeće. U našem slučaju, to mogu biti ljudi podložni infekciji koji postaju inficirani prenosioci, koji se zatim oporavljaju (<a href="#fig-comp_simpl" class="quarto-xref">Figura&nbsp;1</a>). Napravićemo nekoliko jakih pretpostavki kako bismo mogli da se bavimo jednostavnijim oblikom ovog problema. (<span class="math inline">\(i\)</span>) Pretpostavićemo da je populacija homogena i da su kontakti između svih osoba jednako mogući, (<span class="math inline">\(ii\)</span>) da ne postoji inkubacioni period, (<span class="math inline">\(iii\)</span>) da se jednom oporavljena osoba ne može zaraziti opet istim agensom.</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div id="fig-comp_simpl" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-comp_simpl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div>
+
 <pre class="mermaid mermaid-js" data-label="fig-comp_simpl">flowchart LR
   A[Podložni]--&gt;|stopa infekcije|B[Inficirani]--&gt;|stopa oporavka|C[Oporavljeni]
 </pre>
@@ -273,18 +455,18 @@ Figura&nbsp;1: Najjednostavniji kompartment model. Ovaj model opisuje dinamičan
 </div>
 </div>
 </div>
-<p>Prelazak podložnih u inficirane (pa u oporavljenje) zavisi od samog broja podložnih, koji se menja u vremenu. Sistemi koji se menjaju u vremenu se mogu opisati diferencijalnim jednačinama. Diferencijalne jednačine, za razliku od klasničnih jednačina čije rešenje je broj (<span class="math inline">\(f(x) = 5\)</span>), imaju kao rešenje neku drugu funkciju (<span class="math inline">\(f(x) = f'(x)\)</span>) koja opisuje kako se unos (<span class="math inline">\(x\)</span>) menja u zavisnosti od toga šta je uopšte uneto.</p>
+<p>Prelazak podložnih u inficirane (pa u oporavljene) zavisi od samog broja podložnih, koji se menja u vremenu. Sistemi koji se menjaju u vremenu se mogu opisati diferencijalnim jednačinama. Diferencijalne jednačine, za razliku od klasičnih jednačina čije rešenje je broj (<span class="math inline">\(f(x) = 5\)</span>), imaju kao rešenje neku drugu funkciju (<span class="math inline">\(f(x) = f'(x)\)</span>) koja opisuje kako se unos (<span class="math inline">\(x\)</span>) menja u zavisnosti od toga šta je uopšte uneto.</p>
 <p>Sistem opisan u <a href="#fig-comp_simpl" class="quarto-xref">Figura&nbsp;1</a> može se predstaviti sledećim sistemom jednačina,</p>
 <p><span id="eq-sir"><span class="math display">\[
 S' = -\beta \frac{I}{N} S, \; \; \; I' = \beta \frac{I}{N} S  - \gamma I, \; \; \; R' = \gamma I
 \tag{1}\]</span></span></p>
 <p>gde je:</p>
 <ul>
-<li><span class="math inline">\(S'\)</span> funkcija čije rešenje daje broj <em>podložnih</em> u bilo kom trenutku vremena,</li>
-<li><span class="math inline">\(I'\)</span> funkcija čije rešenje daje broj <em>inficiranih</em> u bilo kom trenutku vremena,</li>
-<li><span class="math inline">\(R'\)</span> funkcija čije rešenje daje broj <em>oporavljenih</em> u bilo kom trenutku vremena,</li>
+<li><span class="math inline">\(S'\)</span> brzina promene broja <em>podložnih</em> u vremenu (rešenje <span class="math inline">\(S(t)\)</span> daje njihov broj u bilo kom trenutku),</li>
+<li><span class="math inline">\(I'\)</span> brzina promene broja <em>inficiranih</em> u vremenu (rešenje <span class="math inline">\(I(t)\)</span> daje njihov broj u bilo kom trenutku),</li>
+<li><span class="math inline">\(R'\)</span> brzina promene broja <em>oporavljenih</em> u vremenu (rešenje <span class="math inline">\(R(t)\)</span> daje njihov broj u bilo kom trenutku),</li>
 <li><span class="math inline">\(N\)</span> veličina populacije,</li>
-<li><span class="math inline">\(S\)</span> broj podloznih ljudi koji mogu da dobiju infekciju,</li>
+<li><span class="math inline">\(S\)</span> broj podložnih ljudi koji mogu da dobiju infekciju,</li>
 <li><span class="math inline">\(I\)</span> broj ljudi koji su trenutno inficirani,</li>
 <li><span class="math inline">\(R\)</span> broj ljudi koji su se oporavili,</li>
 <li><span class="math inline">\(\beta \; [\frac{1}{\text{osoba} \times \text{vreme}}]\)</span> konstanta koja predstavlja infektivnost agensa,</li>
@@ -292,11 +474,11 @@ S' = -\beta \frac{I}{N} S, \; \; \; I' = \beta \frac{I}{N} S  - \gamma I, \; \; 
 </ul>
 <section id="intuicija" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="intuicija"><span class="header-section-number">2.1</span> Intuicija</h2>
-<p>Kako bismo stekli malo intuicije o <a href="#eq-sir" class="quarto-xref">Jednačina&nbsp;1</a>, pogledaćemo njene sastavne delove <span class="citation" data-cites="mihaljevic2016">(<a href="#ref-mihaljevic2016" role="doc-biblioref">Mihaljevic, 2016</a>)</span>. Proporcija inficiranih ljudi u populaciji je <span class="math inline">\(\frac{I}{N}\)</span>. Verovatnoća da neko iz opšte populacije postane inficiran je <span class="math inline">\(\beta \frac{I}{N}\)</span>. Zbog toga što neće svaki kontakt zasigurno izazvati infekciju, već će uspešna zaraza biti jednaka nekoj proporciji kontakata u zavisnosti od tipa agensa. Kako bismo opisali infektivnost različitih agenasa dodaćemo konstantu <span class="math inline">\(\beta\)</span> koja će nam dati pomenutu proporciju. Kada je <span class="math inline">\(\beta &lt; 1\)</span>, agens je slabo infektivan, i broj inficiranih je “praktično” manji nego koliko ih je zapravo, i obrnuto kada je <span class="math inline">\(\beta &gt; 1\)</span>. Ono što nam preostaje je da pomnožimo sve sa <span class="math inline">\(S\)</span> kako bismo dali šansu svakom podložnom da bude izložen toj proporciji inficiranih. Minus ispred proizvoda označava da funkcija treba da smanjuje broj podložnih tokom vremena jer oni prelaze u sledeći kompartman. Sve zajedno imamo:</p>
+<p>Kako bismo stekli malo intuicije o <a href="#eq-sir" class="quarto-xref">Jednačina&nbsp;1</a>, pogledaćemo njene sastavne delove <span class="citation" data-cites="mihaljevic2016">(<a href="#ref-mihaljevic2016" role="doc-biblioref">Mihaljevic, 2016</a>)</span>. Proporcija inficiranih ljudi u populaciji je <span class="math inline">\(\frac{I}{N}\)</span>. Stopa kojom podložna osoba postaje inficirana (tzv. sila infekcije) je <span class="math inline">\(\beta \frac{I}{N}\)</span>. Zbog toga što neće svaki kontakt zasigurno izazvati infekciju, već će uspešna zaraza biti jednaka nekoj proporciji kontakata u zavisnosti od tipa agensa. Kako bismo opisali infektivnost različitih agenasa dodaćemo konstantu <span class="math inline">\(\beta\)</span> koja će nam dati pomenutu proporciju. Sama vrednost <span class="math inline">\(\beta\)</span> ne određuje da li će epidemija rasti; to zavisi od odnosa <span class="math inline">\(\beta\)</span> i stope oporavka <span class="math inline">\(\gamma\)</span> (videti reproduktivni broj u nastavku). Ono što nam preostaje je da pomnožimo sve sa <span class="math inline">\(S\)</span> kako bismo dali šansu svakom podložnom da bude izložen toj proporciji inficiranih. Minus ispred proizvoda označava da funkcija treba da smanjuje broj podložnih tokom vremena jer oni prelaze u sledeći kompartman. Sve zajedno imamo:</p>
 <p><span id="eq-sir-1"><span class="math display">\[
 S' = -\beta\frac{I}{N} S
 \tag{2}\]</span></span></p>
-<p>Kako broj inficiranih u vremenu (<span class="math inline">\(I'\)</span>) raste sa padom podložnih on je jednak identičnom proizvodu iz <a href="#eq-sir-1" class="quarto-xref">Jednačina&nbsp;2</a>, sa dodatkom <span class="math inline">\(\gamma\)</span> koeficijenta. <span class="math inline">\(\gamma\)</span> predstavlja stopu oporavka inficiranih i govori nam o njihovoj brzini prelaska u kompartman oporavljenih. Ukupan broj inficiranih jednak razlici prelaska podložnih u inficirane i prelaska (izlaska) inficiranih u oporavljenje.</p>
+<p>Kako broj inficiranih u vremenu (<span class="math inline">\(I'\)</span>) raste sa padom podložnih on je jednak identičnom proizvodu iz <a href="#eq-sir-1" class="quarto-xref">Jednačina&nbsp;2</a>, sa dodatkom <span class="math inline">\(\gamma\)</span> koeficijenta. <span class="math inline">\(\gamma\)</span> predstavlja stopu oporavka inficiranih i govori nam o njihovoj brzini prelaska u kompartman oporavljenih. Promena broja inficiranih jednaka je razlici prelaska podložnih u inficirane i prelaska (izlaska) inficiranih u oporavljene.</p>
 <p><span id="eq-sir-2"><span class="math display">\[
 I' = \beta \frac{I}{N} S  - \gamma I
 \tag{3}\]</span></span></p>
@@ -306,9 +488,9 @@ R' = \gamma I
 \tag{4}\]</span></span></p>
 <p>Dinamični model opisan uz pomoć <a href="#eq-sir" class="quarto-xref">Jednačina&nbsp;1</a> je poznat po imenu SIR (Susceptible-Infected-Recovered) i predstavlja najjednostavniji naučni model zarazne epidemije. Ono što je interesantno je način na koji smo uspeli da predstavimo biološke karakteristike epidemije matematičkim opisom promena u populaciji. Pre nego što pogledamo implikacije modela, treba napomenuti još neka ograničenja:</p>
 <ul>
-<li><span class="math inline">\(N\)</span>, ukupna populacija je konstantna. Model ignorise umiranje i rađanje,</li>
+<li><span class="math inline">\(N\)</span>, ukupna populacija je konstantna. Model ignoriše umiranje i rađanje,</li>
 <li><span class="math inline">\(R\)</span>, oporavljeni ljudi nemaju mogućnost reinfekcije (što znamo da je moguće),</li>
-<li><span class="math inline">\(\beta\)</span> i <span class="math inline">\(\gamma\)</span>, infektivnost i stopa oporavka su konstantni, što znamo su isto dinamične karakteristike,</li>
+<li><span class="math inline">\(\beta\)</span> i <span class="math inline">\(\gamma\)</span>, infektivnost i stopa oporavka su konstantni, iako znamo da su i one dinamične karakteristike,</li>
 <li>Populacija je homogena,</li>
 <li>Ljudi dospevaju u kontakt sa svima uniformno (jednako) nasumično (homogeno mešanje), i oporavak je eksponencijalan sa aritmetičkom sredinom <span class="math inline">\(\frac{1}{\gamma}\)</span></li>
 <li>Ako je populacija dovoljno velika, diskretan broj ljudi možemo zameniti sa kontinuiranom aproksimacijom.</li>
@@ -316,7 +498,7 @@ R' = \gamma I
 </section>
 <section id="numerička-rešenja-diferencijalnih-jednačina" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="numerička-rešenja-diferencijalnih-jednačina"><span class="header-section-number">2.2</span> Numerička rešenja diferencijalnih jednačina</h2>
-<p>Uz pomoć paketa za resavanje sistema diferencijalnih jednačina, i proizvoljno zadatih početnih vrednosti za <span class="math inline">\(S(0) = 1\)</span>, <span class="math inline">\(I(0) = 0.01\)</span> (1% populacije naglo dobije infekciju), i <span class="math inline">\(R(0) = 0\)</span>, kao i <span class="math inline">\(\beta = 2.0 \frac{1}{\text{osoba} \times \text{dan}}\)</span> i <span class="math inline">\(\gamma = 1.0 \frac{1}{\text{dan}}\)</span> možemo dobiti dinamično rešenje u vremenu <span class="citation" data-cites="deSolve">(<a href="#ref-deSolve" role="doc-biblioref">Soetaert i ostali, 2010</a>)</span>. U praksi, <span class="math inline">\(\beta\)</span> i <span class="math inline">\(\gamma\)</span> se moraju proceniti analizom podataka sa terena, opservacijom broja novoinficiranih tokom vremena.</p>
+<p>Uz pomoć paketa za rešavanje sistema diferencijalnih jednačina, i proizvoljno zadatih početnih vrednosti za <span class="math inline">\(S(0) = 0.99\)</span>, <span class="math inline">\(I(0) = 0.01\)</span> (1% populacije naglo dobije infekciju), i <span class="math inline">\(R(0) = 0\)</span>, kao i <span class="math inline">\(\beta = 2.0 \frac{1}{\text{osoba} \times \text{dan}}\)</span> i <span class="math inline">\(\gamma = 1.0 \frac{1}{\text{dan}}\)</span> možemo dobiti dinamično rešenje u vremenu <span class="citation" data-cites="deSolve">(<a href="#ref-deSolve" role="doc-biblioref">Soetaert и остали, 2010</a>)</span>. U praksi, <span class="math inline">\(\beta\)</span> i <span class="math inline">\(\gamma\)</span> se moraju proceniti analizom podataka sa terena, opservacijom broja novoinficiranih tokom vremena.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-sir" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -334,12 +516,12 @@ Figura&nbsp;2: Implikacije SIR modela. Promena proporcija stanja ljudi tokom epi
 </section>
 <section id="reproduktivni-broj-r_0" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="reproduktivni-broj-r_0"><span class="header-section-number">2.3</span> Reproduktivni broj <span class="math inline">\(R_0\)</span></h2>
-<p>Popularna mera u ponašanja epidemije je reproduktivni broj <span class="math inline">\(R_0\)</span>. Reproduktivni broj je definisan kao <span class="math inline">\(R_0 = \frac{\beta}{\gamma}\)</span> i predstavlja odnos stopa infektivnosti i stopa oporavka. Posledica je da će se epidemija širiti dokle god je <span class="math inline">\(R_0 &gt; 1\)</span>, jer je broj kojim nastaju novoinficirani brži od broja kojim ljudi stiču imunitet. Tako da svaka strategija koja smanjuje brzinu novoinficiranih (smanjenje kontakta, distanciranje) ili povećava broj oporavljenih/imunih (vakcinacija) će uticati na <span class="math inline">\(R_0\)</span>. Kada reproduktivni broj padne ispod 1, epidemija usporava i prestaje. Kao što se vidi sa <a href="#fig-sir" class="quarto-xref">Figura&nbsp;2</a>, epidemija može prestati i bez da potpuna populacija postane imuna na infektivni agens. Većina može da zaštiti manjnu, što je veoma bitno za fragilni deo populacija poput starijeg ili imunokompromitovanog<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> dela populacije.</p>
+<p>Popularna mera ponašanja epidemije je reproduktivni broj <span class="math inline">\(R_0\)</span>. Reproduktivni broj je definisan kao <span class="math inline">\(R_0 = \frac{\beta}{\gamma}\)</span> i predstavlja odnos stopa infektivnosti i stopa oporavka. Posledica je da će se epidemija širiti dokle god je <span class="math inline">\(R_0 &gt; 1\)</span>, jer je broj kojim nastaju novoinficirani brži od broja kojim ljudi stiču imunitet. Tako da svaka strategija koja smanjuje brzinu novoinficiranih (smanjenje kontakta, distanciranje) ili povećava broj oporavljenih/imunih (vakcinacija) će smanjiti efektivni reproduktivni broj <span class="math inline">\(R_t = R_0 \frac{S}{N}\)</span>. Kada <span class="math inline">\(R_t\)</span> padne ispod 1, epidemija usporava i prestaje. Kao što se vidi sa <a href="#fig-sir" class="quarto-xref">Figura&nbsp;2</a>, epidemija može prestati i bez da potpuna populacija postane imuna na infektivni agens. Većina može da zaštiti manjinu, što je veoma bitno za fragilni deo populacije poput starijeg ili imunokompromitovanog<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> dela populacije.</p>
 </section>
 </section>
 <section id="primer-na-prvom-covid-19-talasu-u-srbiji" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> Primer na prvom COVID-19 talasu u Srbiji</h1>
-<p>Pokušaćemo da procenimo reproduktivni broj tokom prvog talasa pandemije u Srbiji. Ograničićemo se na početak pandemije čisto iz praktičnih razloga. Podatke koje ćemo koristiti su prikazani na <a href="#fig-series" class="quarto-xref">Figura&nbsp;3</a>. Naš početni model će biti veoma prost i odgovaraće SIR modelu iz <a href="#eq-sir" class="quarto-xref">Jednačina&nbsp;1</a>. Kako bismo statistički ocenili različite nepoznate parametre, upotrebićemo programski jezik koji omogućava probabilističku analizu podataka Stan <span class="citation" data-cites="rstan">(<a href="#ref-rstan" role="doc-biblioref">2024</a>)</span>.</p>
+<p>Pokušaćemo da procenimo reproduktivni broj tokom prvog talasa pandemije u Srbiji (mart–maj 2020). Ograničićemo se na početak pandemije čisto iz praktičnih razloga. Podaci koje ćemo koristiti su nedeljni zbirovi novih prijavljenih slučajeva (<a href="#fig-series" class="quarto-xref">Figura&nbsp;3</a>): za svaku nedelju imamo samo jedan broj, upisan na nedelju kojom se ta nedelja završava. Brojeve za pojedinačne dane nemamo. Umesto da ih izmišljamo (npr. linearnom interpolacijom između nedelja), model će izračunati broj novih infekcija za svaki dan, sabrati ih po istim nedeljama i porediti sa podacima samo te nedeljne zbirove. Tako model koristi tačno onu informaciju koju imamo — ni više, ni manje. Naš početni model će biti veoma prost i odgovaraće SIR modelu iz <a href="#eq-sir" class="quarto-xref">Jednačina&nbsp;1</a>. Kako bismo statistički ocenili različite nepoznate parametre, upotrebićemo programski jezik koji omogućava probabilističku analizu podataka Stan <span class="citation" data-cites="rstan">(<a href="#ref-rstan" role="doc-biblioref">2024</a>)</span>.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-series" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -348,7 +530,7 @@ Figura&nbsp;2: Implikacije SIR modela. Promena proporcija stanja ljudi tokom epi
 <img src="index_files/figure-html/fig-series-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-series-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;3: Podaci sa incidencama inficiranih tokom prvog talasa 2020 u Srbiji. Nesavršenost ove krive je posledica objavljivanja podataka u diskretnom vremenu, tj. podaci nisu ažurirani kontinuirano, što je i praktično nemoguće u realnom svetu.
+Figura&nbsp;3: Novi prijavljeni slučajevi po nedeljama tokom prvog talasa 2020. godine u Srbiji. Svaki stubić je zbir za sedam dana koji se završavaju datim datumom.
 </figcaption>
 </figure>
 </div>
@@ -356,7 +538,7 @@ Figura&nbsp;3: Podaci sa incidencama inficiranih tokom prvog talasa 2020 u Srbij
 </div>
 <section id="prvi-pokušaj" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="prvi-pokušaj"><span class="header-section-number">3.1</span> Prvi pokušaj</h2>
-<p>Cilj nam je da saznamo reproduktivni broj <span class="math inline">\(R_0\)</span> na početku pandemije u Srbiji. Kako se ne bi pogubili u tehničkim detaljima, opisacu ukratko proceduru pronalaženja ovog nepoznatnog parametara <span class="citation" data-cites="chatzilena2019">(<a href="#ref-chatzilena2019" role="doc-biblioref">Chatzilena i ostali, 2019</a>)</span>. Ono što je potrebno da definišemo je početnu populaciju u Srbiji (<span class="math inline">\(N\)</span>), broj prijavljenih infekcija, kao i početne brojeve za svaki od kompartmana (<span class="math inline">\(S, I, R\)</span>). Za svaki broj inficiranih u danu će model napisan u Stan-u inicirati neko nasumično <span class="math inline">\(\beta\)</span> i <span class="math inline">\(\gamma\)</span>, koje su zasnovano na našim prethodnim ubeđenjima o mogućim veličinama tih koeficijenata. Na osnovu svih ovih podataka ćemo, nakon numerićke aproksimacije, kao rešenje <a href="#eq-sir" class="quarto-xref">Jednačina&nbsp;1</a> dobiti očekivane vrednosti inficiranih za svaki dan pandemije. Korak po korak, Stan predlaže parametere koji su najkonzistentniji sa opserviranim podacima, i to u proporciji sa time koliko su verovatni. Nakon završetka, dobijamo vrednosti koje su najverovatnije dovele do podataka koje smo uočili.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> <a href="#fig-badfit" class="quarto-xref">Figura&nbsp;4</a> pokazuje kako izgledaju predviđanja iz SIR modela u odnosu na podatke koje imamo.</p>
+<p>Cilj nam je da saznamo reproduktivni broj <span class="math inline">\(R_0\)</span> na početku pandemije u Srbiji. Kako se ne bismo pogubili u tehničkim detaljima, opisaću ukratko proceduru pronalaženja ovog nepoznatog parametra <span class="citation" data-cites="chatzilena2019">(<a href="#ref-chatzilena2019" role="doc-biblioref">Chatzilena и остали, 2019</a>)</span>. Potrebno je da definišemo veličinu populacije Srbije (<span class="math inline">\(N = 6.871.547\)</span>), početne brojeve za svaki od kompartmana (<span class="math inline">\(S, I, R\)</span>; pretpostavljamo jednu inficiranu osobu 1. marta) i prijavljene nedeljne brojeve slučajeva. Stan zatim, korak po korak, predlaže vrednosti <span class="math inline">\(\beta\)</span> i <span class="math inline">\(\gamma\)</span>, za svaki predlog numerički rešava <a href="#eq-sir" class="quarto-xref">Jednačina&nbsp;1</a> i računa očekivani broj novih slučajeva u svakoj nedelji. Predlozi se prihvataju u proporciji sa tim koliko su konzistentni sa opserviranim podacima i sa našim prethodnim ubeđenjima o mogućim veličinama tih koeficijenata (apriornim raspodelama). Na kraju dobijamo raspodelu vrednosti parametara koje su najverovatnije dovele do podataka koje smo uočili.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> <a href="#fig-badfit" class="quarto-xref">Figura&nbsp;4</a> pokazuje kako izgledaju predviđanja iz SIR modela u odnosu na podatke koje imamo.</p>
 <div id="fig-badfit" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-badfit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -368,7 +550,7 @@ Figura&nbsp;3: Podaci sa incidencama inficiranih tokom prvog talasa 2020 u Srbij
 <img src="index_files/figure-html/fig-badfit-1.png" class="img-fluid figure-img" data-ref-parent="fig-badfit" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-badfit-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(a) Broj prijavljeno inficiranih.
+(a) Broj prijavljenih slučajeva po nedeljama (logaritamska skala).
 </figcaption>
 </figure>
 </div>
@@ -380,7 +562,7 @@ Figura&nbsp;3: Podaci sa incidencama inficiranih tokom prvog talasa 2020 u Srbij
 <img src="index_files/figure-html/fig-badfit-2.png" class="img-fluid figure-img" data-ref-parent="fig-badfit" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-badfit-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(b) Procena stvarno inficiranih.
+(b) Procena broja inficiranih u svakom danu.
 </figcaption>
 </figure>
 </div>
@@ -388,28 +570,30 @@ Figura&nbsp;3: Podaci sa incidencama inficiranih tokom prvog talasa 2020 u Srbij
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-badfit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;4: Nažalost običan SIR model ne uspeva da reprodukuje podatke koje imamo. Ovo može imati više uzroka, ali je najverovatnije u ovom slučaju model pogrešan.
+Figura&nbsp;4: Običan SIR model ne uspeva da reprodukuje podatke koje imamo. Osenčene površine su kredibilni intervali od 90% i 95%, a tačke su prijavljeni nedeljni brojevi slučajeva.
 </figcaption>
 </figure>
 </div>
-<p>Kada se podaci ne poklapaju sa modelom kao u <a href="#fig-badfit" class="quarto-xref">Figura&nbsp;4</a>, mogući su razni uzroci; od neispravnog koda do pogrešnog modela. Ako pretpostavimo da nam je kod uredu, hipoteza o pogrešnom modelu je najverovatnija. Jedna od lepih stvari kod naučno inspirisanih modela je da kada ne rade, obično nas nauče nešto — makar to bilo da su previše jednostavni, kao što je naš slučaj. Već smo imali neke ideje kako da poboljšamo ovaj model na početku članka. Probaćemo neke od njih.</p>
+<p>Kada se podaci ne poklapaju sa modelom kao u <a href="#fig-badfit" class="quarto-xref">Figura&nbsp;4</a>, mogući su razni uzroci; od neispravnog koda do pogrešnog modela. Ako pretpostavimo da nam je kod u redu, hipoteza o pogrešnom modelu je najverovatnija. U ovom slučaju je jasno i zašto model greši. U SIR modelu epidemija počinje da jenjava tek kada ponestane podložnih, a u Srbiji je tokom prvog talasa prijavljeno manje od 0,2% populacije. Jedino objašnjenje koje modelu preostaje je epidemija koja raste sporo ali neprekidno (<span class="math inline">\(R_0 \approx 1,09\)</span>), pa model ne može da objasni pad broja slučajeva od sredine aprila. Jedna od lepih stvari kod naučno inspirisanih modela je da kada ne rade, obično nas nauče nešto — makar to bilo da su previše jednostavni, kao što je naš slučaj. Već smo imali neke ideje kako da poboljšamo ovaj model na početku članka. Probaćemo neke od njih.</p>
 </section>
 <section id="proširenje-modela" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="proširenje-modela"><span class="header-section-number">3.2</span> Proširenje modela</h2>
 <p>Imamo nekoliko očiglednih problema:</p>
 <ul>
-<li>Broj inficiranih koji je testiran gotovo sigurno nije realan broj stvarno inficiranih u populaciji, tj. imamo greške u merenju — što od same nepreciznosti testa, što od samoselekcije pacijenata koji su otišli na testiranje.</li>
-<li>Država je vrlo brzo nakon početka pandemije uvela mere distanciranja i izolacije inficiranih, ovo zasigurno utiče na parametar <span class="math inline">\(\beta\)</span>.</li>
-<li>Poznato je iz laboratorijskog istraživanja da je inkubacija SARS-CoV-2 virusa u proseku oko 5 dana, to možemo da iskoristimo.</li>
+<li>Broj prijavljenih slučajeva gotovo sigurno nije realan broj stvarno inficiranih u populaciji, tj. imamo greške u merenju — što od same nepreciznosti testa, što od samoselekcije pacijenata koji su otišli na testiranje. Model će zato proceniti i udeo infekcija koje su prijavljene.</li>
+<li>Vanredno stanje je u Srbiji proglašeno 15. marta 2020. godine, a uvedene mere distanciranja i izolacije zasigurno utiču na parametar <span class="math inline">\(\beta\)</span>. U modelu, od tog dana prenos može postepeno da opadne na udeo <span class="math inline">\(\eta\)</span> prvobitne vrednosti, uz kašnjenje <span class="math inline">\(\nu\)</span> koje model takođe procenjuje.</li>
+<li>Poznato je iz epidemioloških istraživanja da je inkubacija SARS-CoV-2 virusa u proseku oko 5 dana <span class="citation" data-cites="lauer2020">(<a href="#ref-lauer2020" role="doc-biblioref">Lauer и остали, 2020</a>)</span>, to možemo da iskoristimo kao apriornu raspodelu.</li>
+<li>Apriornu raspodelu stavljamo direktno na <span class="math inline">\(R_0\)</span>: široku, ali centriranu oko vrednosti procenjenih na početku pandemije <span class="citation" data-cites="liu2020">(<a href="#ref-liu2020" role="doc-biblioref">Liu и остали, 2020</a>)</span>. Parametar <span class="math inline">\(\beta\)</span> onda dobijamo kao <span class="math inline">\(R_0 \gamma\)</span>.</li>
 <li>Broj inicijalno inficiranih je nepoznat, možemo i inicijalni broj inficiranih da predstavimo distribucijom mogućih vrednosti, a ne jednim brojem.</li>
 </ul>
-<p>Takođe, ono što će naš model pribiližiti realnosti je da uključimo i period inkubacije upotrebom SEIR (Susceptible-Exposed-Infected-Recovered) modela. SEIR model je prvi kompleksniji epidemiološki model od SIR-a (<a href="#fig-seir" class="quarto-xref">Figura&nbsp;5</a>).</p>
+<p>Takođe, ono što će naš model približiti realnosti je da uključimo i period inkubacije upotrebom SEIR (Susceptible-Exposed-Infected-Recovered) modela. SEIR model je prvi kompleksniji epidemiološki model od SIR-a (<a href="#fig-seir" class="quarto-xref">Figura&nbsp;5</a>).</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div id="fig-seir" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-seir-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div>
+
 <pre class="mermaid mermaid-js" data-label="fig-seir">flowchart LR
   A[Podložni]--&gt;|stopa infekcije|E[Izloženi]--&gt;|dužina inkubacije|B[Inficirani]--&gt;|stopa oporavka|C[Oporavljeni]
 </pre>
@@ -422,7 +606,8 @@ Figura&nbsp;5: SEIR model. Ovaj model proširuje SIR model tako što dodaje komp
 </div>
 </div>
 </div>
-<p>Parametri proširenog modela su dati u <a href="#tbl-summary" class="quarto-xref">Tabela&nbsp;1</a>, dok su posteriorne predikcije prikazane na <a href="#fig-betterfit" class="quarto-xref">Figura&nbsp;6</a>. Nakon upoređivanja predviđanja našeg novog modela sa opserviranim podacima, vidimo da je ovaj model mnogo bolji opis događaja. Naravno, model se znatno može upotrebiti uvršćavanjem podataka o senzitivnosti i specifičnosti COVID-19 testa koji je korišćen, kao i dodavanjem eksplicinog kompartmana za populaciju u karantinu. Svakako, ova dodatna proširenja prevazilaze obim ovog članka.</p>
+<p>Parametri proširenog modela su dati u <a href="#tbl-summary" class="quarto-xref">Tabela&nbsp;1</a>, dok su posteriorne predikcije prikazane na <a href="#fig-betterfit" class="quarto-xref">Figura&nbsp;6</a>. Novi model prati i rast i pad broja slučajeva, a svih 13 nedeljnih vrednosti nalazi se unutar 95% intervala predviđanja. Procenjeni <span class="math inline">\(R_0\)</span> je oko 3,4, a inkubacija oko 5 dana (ova procena velikim delom potiče iz apriorne raspodele). Mere su smanjile prenos na oko 22% prvobitnog, ali model procenjuje da je pun efekat nastupio tek oko tri nedelje posle proglašenja vanrednog stanja, otprilike u vreme vrha talasa sredinom aprila.</p>
+<p>Neki parametri su i dalje veoma nesigurni. Udeo prijavljenih infekcija može biti bilo gde između otprilike 6% i 78%: sa samo 13 nedeljnih podataka model ne može da razlikuje scenario sa više infekcija i slabijim prijavljivanjem od scenarija sa manje infekcija i boljim prijavljivanjem. To je važna lekcija — dobro slaganje sa podacima ne znači da su svi parametri dobro određeni. Neki od njih se oslanjaju i na prethodno znanje (apriorne raspodele), što je opravdano samo ako je to znanje dobro utemeljeno i jasno navedeno. Naravno, model se može znatno unaprediti uvrštavanjem podataka o senzitivnosti i specifičnosti COVID-19 testa koji je korišćen, kao i dodavanjem eksplicitnog kompartmana za populaciju u karantinu. Svakako, ova dodatna proširenja prevazilaze obim ovog članka.</p>
 <div id="fig-betterfit" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-betterfit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -434,7 +619,7 @@ Figura&nbsp;5: SEIR model. Ovaj model proširuje SIR model tako što dodaje komp
 <img src="index_files/figure-html/fig-betterfit-1.png" class="img-fluid figure-img" data-ref-parent="fig-betterfit" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-betterfit-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(a) Broj prijavljeno inficiranih.
+(a) Broj prijavljenih slučajeva po nedeljama.
 </figcaption>
 </figure>
 </div>
@@ -446,7 +631,7 @@ Figura&nbsp;5: SEIR model. Ovaj model proširuje SIR model tako što dodaje komp
 <img src="index_files/figure-html/fig-betterfit-2.png" class="img-fluid figure-img" data-ref-parent="fig-betterfit" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-betterfit-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(b) Procena stvarno inficiranih.
+(b) Procena broja inficiranih u svakom danu.
 </figcaption>
 </figure>
 </div>
@@ -454,7 +639,7 @@ Figura&nbsp;5: SEIR model. Ovaj model proširuje SIR model tako što dodaje komp
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-betterfit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;6: Posteriorne distribucije predikcija proširenog modela. Osenčene površine predstavljaju intervale poverenja od 90% i 95%. Ocene nesigurnosti su mnogo bolje, očigledno je ovaj model bolji opis podataka.
+Figura&nbsp;6: Posteriorne predikcije proširenog modela. Osenčene površine predstavljaju kredibilne intervale od 90% i 95%, a tačke su prijavljeni nedeljni brojevi slučajeva.
 </figcaption>
 </figure>
 </div>
@@ -462,139 +647,161 @@ Figura&nbsp;6: Posteriorne distribucije predikcija proširenog modela. Osenčene
 <div id="tbl-summary" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;1: Parametri iz poslednjeg modela.
+Tabela&nbsp;1: Parametri proširenog modela: srednja vrednost, standardna devijacija i 95% kredibilni interval. Vremena su izražena u danima.
 </figcaption>
 <div aria-describedby="tbl-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
- 
+<!-- preamble start -->
 
-  
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tinytable_dy7cpvo1fkx3zvs63dyt</title>
-    <style>
-.table td.tinytable_css_2ezvqstm606k9fqtbd9p, .table th.tinytable_css_2ezvqstm606k9fqtbd9p {    border-bottom: solid 0.1em #d3d8dc; }
-    </style>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>
-    MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']]
-      },
-      svg: {
-        fontCache: 'global'
-      }
-    };
-    </script>
-  
 
-  
+      function styleCell_9qutehha01mt47hjc2be(i, j, css_id) {
+          var table = document.getElementById("tinytable_9qutehha01mt47hjc2be");
+          var cell = table.querySelector(`[data-row="${i}"][data-col="${j}"]`);
+          if (cell) {
+              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
+              cell.classList.add(css_id);
+          } else {
+              console.warn(`Cell at (${i}, ${j}) not found.`);
+          }
+      }
+      function insertSpanRow(i, colspan, content) {
+        var table = document.getElementById('tinytable_9qutehha01mt47hjc2be');
+        // Find the row with data-row attribute matching i
+        var targetRow = table.querySelector(`tr [data-row="${i}"]`).closest('tr');
+        var newRow = table.insertRow(targetRow.rowIndex);
+        var newCell = newRow.insertCell(0);
+        newCell.setAttribute("colspan", colspan);
+        newCell.setAttribute("data-col", "0");
+        newCell.setAttribute("data-row", i - 1);
+        // newCell.innerText = content;
+        // this may be unsafe, but innerText does not interpret <br>
+        newCell.innerHTML = content;
+      }
+      function spanCell_9qutehha01mt47hjc2be(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_9qutehha01mt47hjc2be");
+        const targetCell = table.querySelector(`[data-row="${i}"][data-col="${j}"]`);
+        if (!targetCell) {
+          console.warn(`Cell at (${i}, ${j}) not found.`);
+        }
+
+        // Get all cells that need to be removed
+        const cellsToRemove = [];
+        for (let r = 0; r < rowspan; r++) {
+          for (let c = 0; c < colspan; c++) {
+            if (r === 0 && c === 0) continue; // Skip the target cell
+            const cell = table.querySelector(`[data-row="${i + r}"][data-col="${j + c}"]`);
+            if (cell) {
+              cellsToRemove.push(cell);
+            }
+          }
+        }
+
+        // Remove all cells
+        cellsToRemove.forEach(cell => cell.remove());
+
+        // Set rowspan and colspan of the target cell if it exists
+        if (targetCell) {
+          targetCell.rowSpan = rowspan;
+          targetCell.colSpan = colspan;
+        }
+      }
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '8', j: 0 }, { i: '8', j: 1 }, { i: '8', j: 2 }, { i: '8', j: 3 }, { i: '8', j: 4 },  ], css_id: 'tinytable_css_utgw9rrvlpdns1ldrgyj',}, 
+          { positions: [ { i: '0', j: 0 }, { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 },  ], css_id: 'tinytable_css_9fk0qdwtrrs1jbmdn0pp',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  styleCell_9qutehha01mt47hjc2be(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <style>
+      /* tinytable css entries after */
+      .table td.tinytable_css_utgw9rrvlpdns1ldrgyj, .table th.tinytable_css_utgw9rrvlpdns1ldrgyj { border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_9fk0qdwtrrs1jbmdn0pp, .table th.tinytable_css_9fk0qdwtrrs1jbmdn0pp { border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+    </style>
     <div class="container">
-      <table class="table table-borderless" id="tinytable_dy7cpvo1fkx3zvs63dyt" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table table-borderless" id="tinytable_9qutehha01mt47hjc2be" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <thead>
         
               <tr>
-                <th scope="col">Variable</th>
-                <th scope="col">Mean</th>
-                <th scope="col">SD</th>
-                <th scope="col">2.5%</th>
-                <th scope="col">97.5%</th>
+                <th scope="col" data-row="0" data-col="0">Parametar</th>
+                <th scope="col" data-row="0" data-col="1">Mean</th>
+                <th scope="col" data-row="0" data-col="2">SD</th>
+                <th scope="col" data-row="0" data-col="3">q2.5</th>
+                <th scope="col" data-row="0" data-col="4">q97.5</th>
               </tr>
         </thead>
         
         <tbody>
                 <tr>
-                  <td>beta           </td>
-                  <td>1.72</td>
-                  <td>0.35</td>
-                  <td>1.09</td>
-                  <td>2.46</td>
+                  <td data-row="1" data-col="0">R0</td>
+                  <td data-row="1" data-col="1">3.37</td>
+                  <td data-row="1" data-col="2">0.76</td>
+                  <td data-row="1" data-col="3">2.29</td>
+                  <td data-row="1" data-col="4">5.25</td>
                 </tr>
                 <tr>
-                  <td>gamma          </td>
-                  <td>1.23</td>
-                  <td>0.28</td>
-                  <td>0.74</td>
-                  <td>1.78</td>
+                  <td data-row="2" data-col="0">beta</td>
+                  <td data-row="2" data-col="1">0.98</td>
+                  <td data-row="2" data-col="2">0.34</td>
+                  <td data-row="2" data-col="3">0.52</td>
+                  <td data-row="2" data-col="4">1.83</td>
                 </tr>
                 <tr>
-                  <td>R0             </td>
-                  <td>1.41</td>
-                  <td>0.14</td>
-                  <td>1.23</td>
-                  <td>1.75</td>
+                  <td data-row="3" data-col="0">gamma</td>
+                  <td data-row="3" data-col="1">0.31</td>
+                  <td data-row="3" data-col="2">0.13</td>
+                  <td data-row="3" data-col="3">0.13</td>
+                  <td data-row="3" data-col="4">0.65</td>
                 </tr>
                 <tr>
-                  <td>recovery_time  </td>
-                  <td>0.86</td>
-                  <td>0.21</td>
-                  <td>0.56</td>
-                  <td>1.36</td>
+                  <td data-row="4" data-col="0">recovery_time</td>
+                  <td data-row="4" data-col="1">3.83</td>
+                  <td data-row="4" data-col="2">1.60</td>
+                  <td data-row="4" data-col="3">1.55</td>
+                  <td data-row="4" data-col="4">7.60</td>
                 </tr>
                 <tr>
-                  <td>incubation_time</td>
-                  <td>1.56</td>
-                  <td>0.68</td>
-                  <td>0.69</td>
-                  <td>3.29</td>
+                  <td data-row="5" data-col="0">incubation_time</td>
+                  <td data-row="5" data-col="1">5.14</td>
+                  <td data-row="5" data-col="2">0.96</td>
+                  <td data-row="5" data-col="3">3.51</td>
+                  <td data-row="5" data-col="4">7.23</td>
+                </tr>
+                <tr>
+                  <td data-row="6" data-col="0">p_reported</td>
+                  <td data-row="6" data-col="1">0.33</td>
+                  <td data-row="6" data-col="2">0.19</td>
+                  <td data-row="6" data-col="3">0.06</td>
+                  <td data-row="6" data-col="4">0.78</td>
+                </tr>
+                <tr>
+                  <td data-row="7" data-col="0">eta</td>
+                  <td data-row="7" data-col="1">0.22</td>
+                  <td data-row="7" data-col="2">0.06</td>
+                  <td data-row="7" data-col="3">0.11</td>
+                  <td data-row="7" data-col="4">0.34</td>
+                </tr>
+                <tr>
+                  <td data-row="8" data-col="0">nu</td>
+                  <td data-row="8" data-col="1">22.02</td>
+                  <td data-row="8" data-col="2">3.72</td>
+                  <td data-row="8" data-col="3">13.80</td>
+                  <td data-row="8" data-col="4">28.55</td>
                 </tr>
         </tbody>
       </table>
     </div>
-
-    <script>
-      function styleCell_tinytable_cium77c7uypyd3rbyp89(i, j, css_id) {
-        var table = document.getElementById("tinytable_dy7cpvo1fkx3zvs63dyt");
-        table.rows[i].cells[j].classList.add(css_id);
-      }
-      function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_dy7cpvo1fkx3zvs63dyt');
-        var newRow = table.insertRow(i);
-        var newCell = newRow.insertCell(0);
-        newCell.setAttribute("colspan", colspan);
-        // newCell.innerText = content;
-        // this may be unsafe, but innerText does not interpret <br>
-        newCell.innerHTML = content;
-      }
-      function spanCell_tinytable_cium77c7uypyd3rbyp89(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_dy7cpvo1fkx3zvs63dyt");
-        const targetRow = table.rows[i];
-        const targetCell = targetRow.cells[j];
-        for (let r = 0; r < rowspan; r++) {
-          // Only start deleting cells to the right for the first row (r == 0)
-          if (r === 0) {
-            // Delete cells to the right of the target cell in the first row
-            for (let c = colspan - 1; c > 0; c--) {
-              if (table.rows[i + r].cells[j + c]) {
-                table.rows[i + r].deleteCell(j + c);
-              }
-            }
-          }
-          // For rows below the first, delete starting from the target column
-          if (r > 0) {
-            for (let c = colspan - 1; c >= 0; c--) {
-              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
-                table.rows[i + r].deleteCell(j);
-              }
-            }
-          }
-        }
-        // Set rowspan and colspan of the target cell
-        targetCell.rowSpan = rowspan;
-        targetCell.colSpan = colspan;
-      }
-
-window.addEventListener('load', function () { styleCell_tinytable_cium77c7uypyd3rbyp89(0, 0, 'tinytable_css_2ezvqstm606k9fqtbd9p') })
-window.addEventListener('load', function () { styleCell_tinytable_cium77c7uypyd3rbyp89(0, 1, 'tinytable_css_2ezvqstm606k9fqtbd9p') })
-window.addEventListener('load', function () { styleCell_tinytable_cium77c7uypyd3rbyp89(0, 2, 'tinytable_css_2ezvqstm606k9fqtbd9p') })
-window.addEventListener('load', function () { styleCell_tinytable_cium77c7uypyd3rbyp89(0, 3, 'tinytable_css_2ezvqstm606k9fqtbd9p') })
-window.addEventListener('load', function () { styleCell_tinytable_cium77c7uypyd3rbyp89(0, 4, 'tinytable_css_2ezvqstm606k9fqtbd9p') })
-    </script>
-
-  
-
-
+<!-- hack to avoid NA insertion in last line -->
 </div>
 </div>
 </figure>
@@ -604,7 +811,7 @@ window.addEventListener('load', function () { styleCell_tinytable_cium77c7uypyd3
 </section>
 <section id="zaključak" class="level1" data-number="4">
 <h1 data-number="4"><span class="header-section-number">4</span> Zaključak</h1>
-<p>Mehanistički opis fenomena je zapravo naučni cilj. Kada imamo opis koji može dobro da predviđa podatke, i uzgred ima tačnu mehaničku strukturu, možemo da ga iskoristimo da otkrijemo šta će se desiti sa sistemom kada preduzmemo neku intervenciju. Naravno, priroda je kompleksna, i potrebna je interdisciplinarna sinteza znanja kako bismo došli do dobrog biološkog opisa. Neverovatan je akademski napredak omogućiti naučnicima iz svih domena da pišu kompleksme modele. Treba ih iskoristiti.</p>
+<p>Mehanistički opis fenomena je zapravo naučni cilj. Kada imamo opis koji može dobro da predviđa podatke, i uzgred ima tačnu mehaničku strukturu, možemo da ga iskoristimo da otkrijemo šta će se desiti sa sistemom kada preduzmemo neku intervenciju. Naravno, priroda je kompleksna, i potrebna je interdisciplinarna sinteza znanja kako bismo došli do dobrog biološkog opisa. Neverovatan je akademski napredak omogućiti naučnicima iz svih domena da pišu kompleksne modele. Treba ih iskoristiti.</p>
 
 
 
@@ -615,8 +822,14 @@ window.addEventListener('load', function () { styleCell_tinytable_cium77c7uypyd3
 <div id="ref-chatzilena2019" class="csl-entry" role="listitem">
 Chatzilena, A., Van Leeuwen, E., Ratmann, O., Baguelin, M., &amp; Demiris, N. (2019). Contemporary Statistical Inference for Infectious Disease Models Using <span>Stan</span>. <em>Epidemics</em>, <em>29</em>, 100367. <a href="https://doi.org/10.1016/j.epidem.2019.100367">https://doi.org/10.1016/j.epidem.2019.100367</a>
 </div>
+<div id="ref-lauer2020" class="csl-entry" role="listitem">
+Lauer, S. A., Grantz, K. H., Bi, Q., Jones, F. K., Zheng, Q., Meredith, H. R., Azman, A. S., Reich, N. G., &amp; Lessler, J. (2020). The Incubation Period of Coronavirus Disease 2019 (<span>COVID-19</span>) From Publicly Reported Confirmed Cases: Estimation and Application. <em>Annals of Internal Medicine</em>, <em>172</em>(9), 577–582. <a href="https://doi.org/10.7326/M20-0504">https://doi.org/10.7326/M20-0504</a>
+</div>
+<div id="ref-liu2020" class="csl-entry" role="listitem">
+Liu, Y., Gayle, A. A., Wilder-Smith, A., &amp; Rocklöv, J. (2020). The reproductive number of <span>COVID-19</span> is higher compared to <span>SARS</span> coronavirus. <em>Journal of Travel Medicine</em>, <em>27</em>(2), taaa021. <a href="https://doi.org/10.1093/jtm/taaa021">https://doi.org/10.1093/jtm/taaa021</a>
+</div>
 <div id="ref-mihaljevic2016" class="csl-entry" role="listitem">
-Mihaljevic, J. (2016, listopad 27). <em>Estimating Transmission by Fitting Mechanistic Models in <span>Stan</span></em>. Disease Ecology; Evolution. <a href="https://jrmihalj.github.io/estimating-transmission-by-fitting-mechanistic-models-in-Stan/">https://jrmihalj.github.io/estimating-transmission-by-fitting-mechanistic-models-in-Stan/</a>
+Mihaljevic, J. (2016, Октобар 27). <em>Estimating Transmission by Fitting Mechanistic Models in <span>Stan</span></em>. Disease Ecology; Evolution. <a href="https://jrmihalj.github.io/estimating-transmission-by-fitting-mechanistic-models-in-Stan/">https://jrmihalj.github.io/estimating-transmission-by-fitting-mechanistic-models-in-Stan/</a>
 </div>
 <div id="ref-grubor2023" class="csl-entry" role="listitem">
 N. Grubor, N. (2023). <em>Priče iza Podataka: Model za Otkrivanje Gravitacije</em>. <a href="https://nikola-grubor.github.io/myblog/posts/sr/gravitacija">https://nikola-grubor.github.io/myblog/posts/sr/gravitacija</a>
@@ -634,397 +847,368 @@ Stan Development Team. (2024). <em><span></span>RStan<span></span>: the <span></
 
 <ol>
 <li id="fn1"><p>Posebno ranjiv deo populacije koji se leči od autoimunih bolesti ili ima neki drugi poremećaj imuniteta koji im ne dozvoljava da u potpunosti odgovore na infekciju.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>Uslovljenje modelom kojim smo napisali.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Uslovljeno modelom koji smo napisali.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
-</section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Navođenje</h2><div><div class="quarto-appendix-secondary-label">BibTeX navođenje:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{n._grubor2024,
+</section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Navođenje</h2><div><div class="quarto-appendix-secondary-label">BibTeX navođenje:</div><div class="code-copy-outer-scaffold"><pre class="sourceCode quarto-appendix-bibtex code-with-copy"><code class="sourceCode bibtex">@online{n._grubor2024,
   author = {N. Grubor, Nikola},
   title = {Epidemiološki modeli uz pomoć diferencijalnih jednačina},
   date = {2024-04-08},
   url = {https://nikola-grubor.github.io/myblog/posts/sr/sir/},
   langid = {sr-Latn}
 }
-</code><button title="Kopiraj" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">Za pripisivanje autoru, molimo navedite ovaj rad sa:</div><div id="ref-n._grubor2024" class="csl-entry quarto-appendix-citeas" role="listitem">
+</code></pre><button title="Kopiraj" class="code-copy-button"><i class="bi"></i></button></div><div class="quarto-appendix-secondary-label">Za pripisivanje autoru, molimo navedite ovaj rad sa:</div><div id="ref-n._grubor2024" class="csl-entry quarto-appendix-citeas" role="listitem">
 N. Grubor, N. (2024, April 8). <em>Epidemiološki modeli uz pomoć
 diferencijalnih jednačina</em>. <a href="https://nikola-grubor.github.io/myblog/posts/sr/sir/">https://nikola-grubor.github.io/myblog/posts/sr/sir/</a>
 </div></div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
-window.document.addEventListener("DOMContentLoaded", function (event) {
-  const toggleBodyColorMode = (bsSheetEl) => {
-    const mode = bsSheetEl.getAttribute("data-mode");
-    const bodyEl = window.document.querySelector("body");
-    if (mode === "dark") {
-      bodyEl.classList.add("quarto-dark");
-      bodyEl.classList.remove("quarto-light");
-    } else {
-      bodyEl.classList.add("quarto-light");
-      bodyEl.classList.remove("quarto-dark");
-    }
-  }
-  const toggleBodyColorPrimary = () => {
-    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-    if (bsSheetEl) {
-      toggleBodyColorMode(bsSheetEl);
-    }
-  }
-  toggleBodyColorPrimary();  
-  const disableStylesheet = (stylesheets) => {
-    for (let i=0; i < stylesheets.length; i++) {
-      const stylesheet = stylesheets[i];
-      stylesheet.rel = 'prefetch';
-    }
-  }
-  const enableStylesheet = (stylesheets) => {
-    for (let i=0; i < stylesheets.length; i++) {
-      const stylesheet = stylesheets[i];
-      stylesheet.rel = 'stylesheet';
-    }
-  }
-  const manageTransitions = (selector, allowTransitions) => {
-    const els = window.document.querySelectorAll(selector);
-    for (let i=0; i < els.length; i++) {
-      const el = els[i];
-      if (allowTransitions) {
-        el.classList.remove('notransition');
-      } else {
-        el.classList.add('notransition');
-      }
-    }
-  }
-  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
-    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
-    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
-    let newTheme = '';
-    if(darkModeDefault) {
-      newTheme = isAlternate ? baseTheme : alternateTheme;
-    } else {
-      newTheme = isAlternate ? alternateTheme : baseTheme;
-    }
-    const changeGiscusTheme = () => {
-      // From: https://github.com/giscus/giscus/issues/336
-      const sendMessage = (message) => {
-        const iframe = document.querySelector('iframe.giscus-frame');
-        if (!iframe) return;
-        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
-      }
-      sendMessage({
-        setConfig: {
-          theme: newTheme
-        }
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Prekidač za tamnu temu");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
       });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Prekidač za tamnu temu");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
-    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
-    if (isGiscussLoaded) {
-      changeGiscusTheme();
-    }
-  }
-  const toggleColorMode = (alternate) => {
-    // Switch the stylesheets
-    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
-    manageTransitions('#quarto-margin-sidebar .nav-link', false);
-    if (alternate) {
-      enableStylesheet(alternateStylesheets);
-      for (const sheetNode of alternateStylesheets) {
-        if (sheetNode.id === "quarto-bootstrap") {
-          toggleBodyColorMode(sheetNode);
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
         }
       }
-    } else {
-      disableStylesheet(alternateStylesheets);
-      toggleBodyColorPrimary();
-    }
-    manageTransitions('#quarto-margin-sidebar .nav-link', true);
-    // Switch the toggles
-    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
-    for (let i=0; i < toggles.length; i++) {
-      const toggle = toggles[i];
-      if (toggle) {
-        if (alternate) {
-          toggle.classList.add("alternate");     
-        } else {
-          toggle.classList.remove("alternate");
-        }
-      }
-    }
-    // Hack to workaround the fact that safari doesn't
-    // properly recolor the scrollbar when toggling (#1455)
-    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
-      manageTransitions("body", false);
-      window.scrollTo(0, 1);
-      setTimeout(() => {
-        window.scrollTo(0, 0);
-        manageTransitions("body", true);
-      }, 40);  
-    }
-  }
-  const isFileUrl = () => { 
-    return window.location.protocol === 'file:';
-  }
-  const hasAlternateSentinel = () => {  
-    let styleSentinel = getColorSchemeSentinel();
-    if (styleSentinel !== null) {
-      return styleSentinel === "alternate";
-    } else {
       return false;
     }
-  }
-  const setStyleSentinel = (alternate) => {
-    const value = alternate ? "alternate" : "default";
-    if (!isFileUrl()) {
-      window.localStorage.setItem("quarto-color-scheme", value);
-    } else {
-      localAlternateSentinel = value;
-    }
-  }
-  const getColorSchemeSentinel = () => {
-    if (!isFileUrl()) {
-      const storageValue = window.localStorage.getItem("quarto-color-scheme");
-      return storageValue != null ? storageValue : localAlternateSentinel;
-    } else {
-      return localAlternateSentinel;
-    }
-  }
-  const darkModeDefault = false;
-  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
-  // Dark / light mode switch
-  window.quartoToggleColorScheme = () => {
-    // Read the current dark / light value 
-    let toAlternate = !hasAlternateSentinel();
-    toggleColorMode(toAlternate);
-    setStyleSentinel(toAlternate);
-    toggleGiscusIfUsed(toAlternate, darkModeDefault);
-  };
-  // Ensure there is a toggle, if there isn't float one in the top right
-  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-    const a = window.document.createElement('a');
-    a.classList.add('top-right');
-    a.classList.add('quarto-color-scheme-toggle');
-    a.href = "";
-    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
-    const i = window.document.createElement("i");
-    i.classList.add('bi');
-    a.appendChild(i);
-    window.document.body.appendChild(a);
-  }
-  // Switch to dark mode if need be
-  if (hasAlternateSentinel()) {
-    toggleColorMode(true);
-  } else {
-    toggleColorMode(false);
-  }
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
-  };
-  anchorJS.add('.anchored');
-  const isCodeAnnotation = (el) => {
-    for (const clz of el.classList) {
-      if (clz.startsWith('code-annotation-')) {                     
-        return true;
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopirano!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopirano!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
       }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
     }
-    return false;
-  }
-  const onCopySuccess = function(e) {
-    // button target
-    const button = e.trigger;
-    // don't keep focus
-    button.blur();
-    // flash "checked"
-    button.classList.add('code-copy-button-checked');
-    var currentTitle = button.getAttribute("title");
-    button.setAttribute("title", "Kopirano!");
-    let tooltip;
-    if (window.bootstrap) {
-      button.setAttribute("data-bs-toggle", "tooltip");
-      button.setAttribute("data-bs-placement", "left");
-      button.setAttribute("data-bs-title", "Kopirano!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
-          customClass: "code-copy-button-tooltip",
-          offset: [0, -8]});
-      tooltip.show();    
-    }
-    setTimeout(function() {
-      if (tooltip) {
-        tooltip.hide();
-        button.removeAttribute("data-bs-title");
-        button.removeAttribute("data-bs-toggle");
-        button.removeAttribute("data-bs-placement");
-      }
-      button.setAttribute("title", currentTitle);
-      button.classList.remove('code-copy-button-checked');
-    }, 1000);
-    // clear code selection
-    e.clearSelection();
-  }
-  const getTextToCopy = function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
       for (const childEl of codeEl.children) {
         if (isCodeAnnotation(childEl)) {
           childEl.remove();
         }
       }
       return codeEl.innerText;
-  }
-  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-    text: getTextToCopy
-  });
-  clipboard.on('success', onCopySuccess);
-  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-    // For code content inside modals, clipBoardJS needs to be initialized with a container option
-    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
-    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-      text: getTextToCopy,
-      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
     });
-    clipboardModal.on('success', onCopySuccess);
-  }
-    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-    var mailtoRegex = new RegExp(/^mailto:/);
-      var filterRegex = new RegExp("https:\/\/nikola-grubor\.github\.io");
-    var isInternal = (href) => {
-        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
     }
-    // Inspect non-navigation links and adorn them if external
- 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-    for (var i=0; i<links.length; i++) {
-      const link = links[i];
-      if (!isInternal(link.href)) {
-        // undo the damage that might have been done by quarto-nav.js in the case of
-        // links that we want to consider external
-        if (link.dataset.originalHref !== undefined) {
-          link.href = link.dataset.originalHref;
-        }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/nikola-grubor\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
-    }
-  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-    const config = {
-      allowHTML: true,
-      maxWidth: 500,
-      delay: 100,
-      arrow: false,
-      appendTo: function(el) {
-          return el.parentElement;
-      },
-      interactive: true,
-      interactiveBorder: 10,
-      theme: 'quarto',
-      placement: 'bottom-start',
-    };
-    if (contentFn) {
-      config.content = contentFn;
-    }
-    if (onTriggerFn) {
-      config.onTrigger = onTriggerFn;
-    }
-    if (onUntriggerFn) {
-      config.onUntrigger = onUntriggerFn;
-    }
-    window.tippy(el, config); 
-  }
-  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-  for (var i=0; i<noterefs.length; i++) {
-    const ref = noterefs[i];
-    tippyHover(ref, function() {
-      // use id or data attribute instead here
-      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-      try { href = new URL(href).hash; } catch {}
-      const id = href.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      if (note) {
-        return note.innerHTML;
-      } else {
-        return "";
-      }
-    });
-  }
-  const xrefs = window.document.querySelectorAll('a.quarto-xref');
-  const processXRef = (id, note) => {
-    // Strip column container classes
-    const stripColumnClz = (el) => {
-      el.classList.remove("page-full", "page-columns");
-      if (el.children) {
-        for (const child of el.children) {
-          stripColumnClz(child);
-        }
-      }
-    }
-    stripColumnClz(note)
-    if (id === null || id.startsWith('sec-')) {
-      // Special case sections, only their first couple elements
-      const container = document.createElement("div");
-      if (note.children && note.children.length > 2) {
-        container.appendChild(note.children[0].cloneNode(true));
-        for (let i = 1; i < note.children.length; i++) {
-          const child = note.children[i];
-          if (child.tagName === "P" && child.innerText === "") {
-            continue;
-          } else {
-            container.appendChild(child.cloneNode(true));
-            break;
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
           }
         }
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(container);
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
         }
-        return container.innerHTML
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
       } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
         if (window.Quarto?.typesetMath) {
           window.Quarto.typesetMath(note);
         }
-        return note.innerHTML;
-      }
-    } else {
-      // Remove any anchor links if they are present
-      const anchorLink = note.querySelector('a.anchorjs-link');
-      if (anchorLink) {
-        anchorLink.remove();
-      }
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(note);
-      }
-      // TODO in 1.5, we should make sure this works without a callout special case
-      if (note.classList.contains("callout")) {
-        return note.outerHTML;
-      } else {
-        return note.innerHTML;
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
       }
     }
-  }
-  for (var i=0; i<xrefs.length; i++) {
-    const xref = xrefs[i];
-    tippyHover(xref, undefined, function(instance) {
-      instance.disable();
-      let url = xref.getAttribute('href');
-      let hash = undefined; 
-      if (url.startsWith('#')) {
-        hash = url;
-      } else {
-        try { hash = new URL(url).hash; } catch {}
-      }
-      if (hash) {
-        const id = hash.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note !== null) {
-          try {
-            const html = processXRef(id, note.cloneNode(true));
-            instance.setContent(html);
-          } finally {
-            instance.enable();
-            instance.show();
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
           }
         } else {
-          // See if we can fetch this
-          fetch(url.split('#')[0])
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
           .then(res => res.text())
           .then(html => {
             const parser = new DOMParser();
             const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.getElementById(id);
+            const note = htmlDoc.querySelector('main.content');
             if (note !== null) {
-              const html = processXRef(id, note);
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
               instance.setContent(html);
             } 
           }).finally(() => {
@@ -1032,65 +1216,55 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             instance.show();
           });
         }
-      } else {
-        // See if we can fetch a full url (with no hash to target)
-        // This is a special case and we should probably do some content thinning / targeting
-        fetch(url)
-        .then(res => res.text())
-        .then(html => {
-          const parser = new DOMParser();
-          const htmlDoc = parser.parseFromString(html, "text/html");
-          const note = htmlDoc.querySelector('main.content');
-          if (note !== null) {
-            // This should only happen for chapter cross references
-            // (since there is no id in the URL)
-            // remove the first header
-            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-              note.children[0].remove();
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
             }
-            const html = processXRef(null, note);
-            instance.setContent(html);
-          } 
-        }).finally(() => {
-          instance.enable();
-          instance.show();
-        });
-      }
-    }, function(instance) {
-    });
-  }
-      let selectedAnnoteEl;
-      const selectorForAnnotation = ( cell, annotation) => {
-        let cellAttr = 'data-code-cell="' + cell + '"';
-        let lineAttr = 'data-code-annotation="' +  annotation + '"';
-        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-        return selector;
-      }
-      const selectCodeLines = (annoteEl) => {
-        const doc = window.document;
-        const targetCell = annoteEl.getAttribute("data-target-cell");
-        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-        const lineIds = lines.map((line) => {
-          return targetCell + "-" + line;
-        })
-        let top = null;
-        let height = null;
-        let parent = null;
-        if (lineIds.length > 0) {
-            //compute the position of the single el (top and bottom and make a div)
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
             const el = window.document.getElementById(lineIds[0]);
-            top = el.offsetTop;
-            height = el.offsetHeight;
-            parent = el.parentElement.parentElement;
-          if (lineIds.length > 1) {
             const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-            height = bottom - top;
-          }
-          if (top !== null && height !== null && parent !== null) {
-            // cook up a div (if necessary) and position it 
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
             let div = window.document.getElementById("code-annotation-line-highlight");
             if (div === null) {
               div = window.document.createElement("div");
@@ -1098,9 +1272,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
               div.style.position = 'absolute';
               parent.appendChild(div);
             }
-            div.style.top = top - 2 + "px";
-            div.style.height = height + 4 + "px";
-            div.style.left = 0;
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
             let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
             if (gutterDiv === null) {
               gutterDiv = window.document.createElement("div");
@@ -1110,107 +1282,108 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
               const gutter = codeCell.querySelector('.code-annotation-gutter');
               gutter.appendChild(gutterDiv);
             }
-            gutterDiv.style.top = top - 2 + "px";
-            gutterDiv.style.height = height + 4 + "px";
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
           }
-          selectedAnnoteEl = annoteEl;
-        }
-      };
-      const unselectCodeLines = () => {
-        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-        elementsIds.forEach((elId) => {
-          const div = window.document.getElementById(elId);
-          if (div) {
-            div.remove();
-          }
-        });
-        selectedAnnoteEl = undefined;
-      };
-        // Handle positioning of the toggle
-    window.addEventListener(
-      "resize",
-      throttle(() => {
-        elRect = undefined;
-        if (selectedAnnoteEl) {
-          selectCodeLines(selectedAnnoteEl);
-        }
-      }, 10)
-    );
-    function throttle(fn, ms) {
-    let throttle = false;
-    let timer;
-      return (...args) => {
-        if(!throttle) { // first call gets through
-            fn.apply(this, args);
-            throttle = true;
-        } else { // all the others get throttled
-            if(timer) clearTimeout(timer); // cancel #2
-            timer = setTimeout(() => {
-              fn.apply(this, args);
-              timer = throttle = false;
-            }, ms);
-        }
-      };
-    }
-      // Attach click handler to the DT
-      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-      for (const annoteDlNode of annoteDls) {
-        annoteDlNode.addEventListener('click', (event) => {
-          const clickedEl = event.target;
-          if (clickedEl !== selectedAnnoteEl) {
-            unselectCodeLines();
-            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-            if (activeEl) {
-              activeEl.classList.remove('code-annotation-active');
-            }
-            selectCodeLines(clickedEl);
-            clickedEl.classList.add('code-annotation-active');
-          } else {
-            // Unselect the line
-            unselectCodeLines();
-            clickedEl.classList.remove('code-annotation-active');
-          }
-        });
-      }
-  const findCites = (el) => {
-    const parentEl = el.parentElement;
-    if (parentEl) {
-      const cites = parentEl.dataset.cites;
-      if (cites) {
-        return {
-          el,
-          cites: cites.split(' ')
         };
-      } else {
-        return findCites(el.parentElement)
-      }
-    } else {
-      return undefined;
-    }
-  };
-  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-  for (var i=0; i<bibliorefs.length; i++) {
-    const ref = bibliorefs[i];
-    const citeInfo = findCites(ref);
-    if (citeInfo) {
-      tippyHover(citeInfo.el, function() {
-        var popup = window.document.createElement('div');
-        citeInfo.cites.forEach(function(cite) {
-          var citeDiv = window.document.createElement('div');
-          citeDiv.classList.add('hanging-indent');
-          citeDiv.classList.add('csl-entry');
-          var biblioDiv = window.document.getElementById('ref-' + cite);
-          if (biblioDiv) {
-            citeDiv.innerHTML = biblioDiv.innerHTML;
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
           }
-          popup.appendChild(citeDiv);
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
         });
-        return popup.innerHTML;
-      });
+      }
     }
-  }
-});
-</script>
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Kod sa pomeranjem","output":"Izlaz sa pomeranjem"};
+  </script>
 </div> <!-- /content -->
 
 

@@ -1,42 +1,21 @@
 ---
-title: "Uredni Podaci u Biomedicinskim Naukama"
+title: "Uredni podaci u biomedicinskim naukama"
 description: "Neke baze mogu biti toliko neuredne da su praktično neupotrebljive. Ovde ćete naći kratak pregled strategija za pravljenje urednih baza. Više vremena provedeno razmišljajući o analizi, a manje o sređivanju podataka je bolje za nauku."
 date: 2023-11-05
-date-format: D/MM/YYYY
-lang: hr
-language: language-sr-Latn.yml
 number-sections: true
-citation:
-  language: sr-Latn
-author:
-  - name: Nikola N. Grubor
-    url: https://nikola-grubor.github.io
-    # affiliation: Univerzutet u Beogradu, Medicinski fakultet
-    # affiliation-url: https://www.mfub.bg.ac.rs/
-csl: apa.csl
 bibliography: biblio.bib
 categories: [baze podataka, statistika, medicina, srpski]
 image: "messy-cover.jpg"
-mermaid: 
-  theme: forest
 draft: false
-engine: knitr
 ---
 
-```{css, echo = FALSE}
-
-p {
-  text-align: justify
-}
-```
-
-# Šta su uredni podaci {.justify}
+# Šta su uredni podaci
 
 > Svi uredni podaci su slični, ali svi neuredni podaci su neuredni na svoj način. --- Hadley Wickham
 
-Uredni podaci su oni podaci koji se mogu analizirati u statističkom softveru bez dodatne obrade. Postoji bezbroj načina da se napravi neuredna baza podataka. Samim tim, sređivanje baze je poduhvat jedinstven za svaku bazu. Neki principi sređivanja se mogu reciklirati, ali uglavnom postoji beskonačan broj načina na koje istraživač može da uneredi svoju bazu podataka čineći je *neupotrebljivom*. Ovaj članak će preći najbitnije savete za pravljenje urednih baza, sa ciljem da bude funkcionalan podsetnik odgovornim istraživačima. Dobar pregled teorije vezane sa uredne podatke se može pronaći u [@wickham2014].
+Uredni podaci su oni podaci koji se mogu analizirati u statističkom softveru bez dodatne obrade. Postoji bezbroj načina da se napravi neuredna baza podataka. Samim tim, sređivanje baze je poduhvat jedinstven za svaku bazu. Neki principi sređivanja se mogu reciklirati, ali uglavnom postoji beskonačan broj načina na koje istraživač može da uneredi svoju bazu podataka čineći je *neupotrebljivom*. Ovaj članak će preći najbitnije savete za pravljenje urednih baza, sa ciljem da bude funkcionalan podsetnik odgovornim istraživačima. Dobar pregled teorije vezane za uredne podatke se može pronaći u [@wickham2014].
 
-Pravljene urednih tabela podataka podrazumeva obimniji posao na početku rada, ali se on višestruko isplati tokom analize podataka. U suprotnom, većina vremena se potroši na sređivanje podataka, a jako malo na konkretnoj nauci. Kvalitet istraživanja opada ako se nedovoljno vremena posveti analizi.
+Pravljenje urednih tabela podataka podrazumeva obimniji posao na početku rada, ali se on višestruko isplati tokom analize podataka. U suprotnom, većina vremena se potroši na sređivanje podataka, a jako malo na konkretnu nauku. Kvalitet istraživanja opada ako se nedovoljno vremena posveti analizi.
 
 Prvi deo članka posvećen je **gruboj organizaciji podataka** u uredne tabele (@sec-grube_forme), sa savetima za pravljenje tabela namenjenim različitim funkcijama (npr. praćenje pacijenata). Drugi deo članka posvećen je samom **unosu podataka** (@sec-belezenje_podataka), tj. pravilnom imenovanju varijabli, pisanju datuma, kodiranju kategorija i slično. Delovi su nezavisni jedan od drugog ali imaju neke zajedničke koncepte.
 
@@ -56,13 +35,13 @@ Isti podaci se mogu zapisati na više načina (@tbl-primer1, @tbl-primer2). Najb
 | 002      | 67      | 2.5     | 48         |
 | 003      | 82      | 1.8     | 55         |
 
-: Varijanta tabele gde su varijable `merenje` i `merenje_02` unešene zasebno. {#tbl-primer1}
+: Varijanta tabele gde su varijable `merenje` i `merenje_02` unete zasebno. {#tbl-primer1}
 
 | pacijent | starost | tip_merenja | vrednost_merenja |
 |----------|---------|-------------|------------------|
 | 001      | 45      | merenje     | 3.6              |
 | 001      | 45      | merenje_02  | 34               |
-| 002      | 82      | merenje     | 1.8              |
+| 002      | 67      | merenje     | 2.5              |
 | ...      | ...     | ...         | ...              |
 
 : Varijanta tabele, sa istim podacima, gde su različita merenja organizovana unutar varijable `tip_merenja`. Primetiti da se varijabla `pacijent` ponavlja i povezuje sva merenja sa odgovarajućim pacijentom. {#tbl-primer2}
@@ -79,7 +58,7 @@ U zavisnosti od kompleksnosti ponovljenih merenja, tj. koliko podataka se prikup
 
 ### Široke i dugačke tabele
 
-Široke tabele imaju prednost lakšeg popunjavanje (@tbl-wide). Podaci se upisuju kako čitamo i pišemo, sa leva na desno. Alternativa širokim tabelama su dugačke tabele (@tbl-tall). Upisivanje je napornije, ali su tabele preglednije.
+Široke tabele imaju prednost lakšeg popunjavanja (@tbl-wide). Podaci se upisuju kako čitamo i pišemo, sa leva na desno. Alternativa širokim tabelama su dugačke tabele (@tbl-tall). Upisivanje je napornije, ali su tabele preglednije.
 
 | id  | merenje_dan_01 | merenje_dan_02 | merenje_dan_03 | merenje_dan_04 |
 |-----|----------------|----------------|----------------|----------------|
@@ -101,7 +80,7 @@ U zavisnosti od kompleksnosti ponovljenih merenja, tj. koliko podataka se prikup
 
 ### Relacione tabele
 
-Relacione tabele su pogodne za belezenje velikog broja laboratorijskih analiza, pogotovo ponovljenih merenja. Ostavljaju osnovnu tabelu (koja sadrži opšte informacije koje se neće menjati) čitkom i smanjuju širinu baze, što je čini preglednijom. Laboratorijska merenja pacijenata su povezana sa osnovnim informacijama preko kolone `id` koja je **jedinstveno** (@sec-id) dodeljena svakom pacijentu u momentu kada je on upisan u bazu [@mph2013].
+Relacione tabele su pogodne za beleženje velikog broja laboratorijskih analiza, pogotovo ponovljenih merenja. Ostavljaju osnovnu tabelu (koja sadrži opšte informacije koje se neće menjati) čitkom i smanjuju širinu baze, što je čini preglednijom. Laboratorijska merenja pacijenata su povezana sa osnovnim informacijama preko kolone `id` koja je **jedinstveno** (@sec-id) dodeljena svakom pacijentu u momentu kada je on upisan u bazu [@mph2013].
 
 ::: columns
 ::: {.column width="45%"}
@@ -161,7 +140,7 @@ flowchart LR
 |-----|--------|------------|----------|
 | 001 | 001    | 2023-11-01 | 1.2      |
 | 001 | 002    | 2023-12-15 | 5.6      |
-| 002 | 001    | 2022-12-01 | 1.7      |
+| 002 | 003    | 2022-12-01 | 1.7      |
 | ... | ...    | ...        | ...      |
 
 : Relaciona tabela sa vremenskom serijom laboratorijskih analiza.
@@ -188,7 +167,7 @@ Jako je korisno napraviti legendu varijabli. Legenda podrazumeva pismeno objašn
 
 ## Opšta imena varijabli i podataka {#sec-naming}
 
-Imena varijabli trebaju da budu kratka i jasna. Primeri dobrih naziva su dati u @tbl-imena. Pored imena kolona, potrebno je dobro upisati i vrednosti u redove. Merne jedicine (`75 (kg)`) ne unositi u polja sa vrednostima, već ih izmestiti u imena varijable (`tezina_kg`); još je bolje ako se merne jedinice upišu u legendu (@sec-belezenje_podataka), a imena varijabli ostanu jednostavna.
+Imena varijabli treba da budu kratka i jasna. Primeri dobrih naziva su dati u @tbl-imena. Pored imena kolona, potrebno je dobro upisati i vrednosti u redove. Merne jedinice (`75 (kg)`) ne unositi u polja sa vrednostima, već ih izmestiti u imena varijable (`tezina_kg`); još je bolje ako se merne jedinice upišu u legendu (@sec-belezenje_podataka), a imena varijabli ostanu jednostavna.
 
 | Dobro         | Alternativa  | Izbegavati               |
 |---------------|--------------|--------------------------|
@@ -198,11 +177,11 @@ Imena varijabli trebaju da budu kratka i jasna. Primeri dobrih naziva su dati u 
 | postop_dan_03 | POD_03       | treći postoperativni dan |
 | visina_cm     | visina       | tv                       |
 
-: Perimeri dobrih i loših imena varijabli. {#tbl-imena}
+: Primeri dobrih i loših imena varijabli. {#tbl-imena}
 
 ## Datumi
 
-Datumi i vreme su veoma problematični za unošenje (najviše zato što *Excel* tumači sve i svašta kao datum). Svetski standard pisanja datuma je forme YYYY-MM-DD (npr. 2023-12-05). *Excel* je notoran po tome da menja kolone sam, tražeći kao odgovarajući tip podatka koji je upisan. To govoto nikad nije dobra stvar, i treba obavezno proveriti unete podatke ako ih *Excel* promeni.[^1]
+Datumi i vreme su veoma problematični za unošenje (najviše zato što *Excel* tumači sve i svašta kao datum). Svetski standard pisanja datuma je forme YYYY-MM-DD (npr. 2023-12-05). *Excel* je notoran po tome da menja kolone sam, tražeći kao odgovarajući tip podatka koji je upisan. To gotovo nikad nije dobra stvar, i treba obavezno proveriti unete podatke ako ih *Excel* promeni.[^1]
 
 [^1]: Excel je uneo neverovatnu pometnju u polje genomike, jer uporno tumači imena gena kao datume. Ove greške se uporno provlače jer Excel svoje izmene ne prijavljuje već ih radi "tiho" u pozadini, ne dajući obaveštenje korisniku [@lewis2021].
 
@@ -210,7 +189,7 @@ Datumi i vreme su veoma problematični za unošenje (najviše zato što *Excel* 
 
 ## Podaci koji nedostaju {#sec-missing-data}
 
-Postoji velika razlika između toga da li smo načinili merenje i dobili nulu kao vrednost ($\text{merenje} = 0$) ili nismo uopšte imali opservaciju ($\text{merenje} = \; ?$). U prvom slučaju je jasno da laboratorijska vrednost opservirana (tj. viđena) ali je rezultat bio $0$. U drugom slučaju merenje nikad nije napravljeno pa ne možemo da znamo da li je vrednost $0$ ili bilo koja druga (@fig-missing-data). Zbog toga se upisivanje ovih podataka razlikuje.
+Postoji velika razlika između toga da li smo načinili merenje i dobili nulu kao vrednost ($\text{merenje} = 0$) ili nismo uopšte imali opservaciju ($\text{merenje} = \; ?$). U prvom slučaju je jasno da je laboratorijska vrednost opservirana (tj. viđena) ali je rezultat bio $0$. U drugom slučaju merenje nikad nije napravljeno pa ne možemo da znamo da li je vrednost $0$ ili bilo koja druga (@fig-missing-data). Zbog toga se upisivanje ovih podataka razlikuje.
 
 Najbolje je upisati $\text{NA}$ (eng. *not applicable/not available*) u polje čija se vrednost ne zna. Moderni statistički programi prepoznaju ovaj unos kao poseban tip podatka različit od $0$.
 
@@ -222,14 +201,14 @@ Za upisivanje podataka se najčešće koristi *Microsoft Excel*. Neki autori daj
 
 ## Jedinstvena identifikacija opservacija {#sec-id}
 
-Svaka opservacija se mora jedinstveno obeležiti kako bi se sve vrednostu u tabeli povezale sa njom. U kliničkoj praksi je najbolje upotrebiti jedinstveni matični broj građanina. Međutim kako je ovo poverljiv podatak, neki istraživači se opredeljuju za broj istorije. Nažalost broj istorije pacijenta nije jedinstven, i mogu se naći različiti pacijenti sa istim brojem, pogotovo ako se podaci prikupljaju sa više izvora.
+Svaka opservacija se mora jedinstveno obeležiti kako bi se sve vrednosti u tabeli povezale sa njom. Jedinstveni matični broj građanina (JMBG) jeste jedinstven, ali je to lični podatak koji po propisima o zaštiti podataka o ličnosti ne treba da se nalazi u bazi za analizu. Neki istraživači se zato opredeljuju za broj istorije. Nažalost broj istorije pacijenta nije jedinstven, i mogu se naći različiti pacijenti sa istim brojem, pogotovo ako se podaci prikupljaju sa više izvora.
 
-Rešenje je napraviti jedinstvenu kolonu, najčešće pod nazivom `id`, koja će služiti za identifikaciju opservacija. To mogu biti pacijent, merenje, medicinski aparat, ili drugo. `id` kolonu dodeljuje istaživač po svom nahođenju, jedini uslov je da svaka zasebna opservacija ima jedinstven način identifikacije. Svaki put kada se unose novu podaci u bazu treba napisati odgovarajući `id` kako bi se znalo na šta se odnose merenja.
+Rešenje je napraviti jedinstvenu kolonu, najčešće pod nazivom `id`, koja će služiti za identifikaciju opservacija. To mogu biti pacijent, merenje, medicinski aparat, ili drugo. `id` kolonu dodeljuje istraživač po svom nahođenju, jedini uslov je da svaka zasebna opservacija ima jedinstven način identifikacije. Svaki put kada se unose novi podaci u bazu treba napisati odgovarajući `id` kako bi se znalo na šta se odnose merenja.
 
 ::: callout-important
-## Anonimizacija podataka
+## Pseudonimizacija i anonimizacija podataka
 
-Podaci se mogu lako anonimizovati funkcijama tako da se uklone sve osetljive informacije. Kada već postoji `id` dodeljen od strane instraživača, dovoljno je samo anonimizovati identifikujuće informacije koje stoje uz `id`. Najpraktičnije, nekom kriptografskom funkcijom ukoliko je potrevno deanonimizovati te podatke u budućnosti, ili prostim brisanjem ako nije.
+Kada postoji `id` koji je dodelio istraživač, identifikujući podaci (ime, JMBG, broj istorije) ne treba da stoje u bazi za analizu. Ako će u budućnosti biti potrebno povezati podatke sa pacijentom, napravite zasebnu, zaštićenu tabelu ključeva (`id` i identifikujući podaci) i čuvajte je odvojeno od baze --- to je **pseudonimizacija**. Ovakvi podaci se i dalje smatraju podacima o ličnosti. Tek kada se tabela ključeva trajno obriše i podaci više ne mogu da se povežu sa osobom, baza je **anonimizovana**. Kriptografske heš funkcije nisu dobar način za "skrivanje" JMBG-a: heš se ne može vratiti u originalnu vrednost, ali se lako može pogoditi isprobavanjem svih mogućih brojeva.
 :::
 
 ## Kategorije i klasifikacije {#sec-cat}
@@ -269,7 +248,7 @@ $$
 180 \; mmHg \not\leftarrow \text{hipertenzivan}
 $$
 
-Ne treba računati u tabelama. To je deo obrade podataka. Telesna visina i telesna težina su podaci. Njihovom kombinacijom se moze izračunati BMI (body mass index) pacijenta, što je izvedena mera. Nema potrebe trošiti vreme na mere izvedene iz podataka.
+Ne treba računati u tabelama. To je deo obrade podataka. Telesna visina i telesna težina su podaci. Njihovom kombinacijom se može izračunati BMI (body mass index) pacijenta, što je izvedena mera. Nema potrebe trošiti vreme na mere izvedene iz podataka.
 
 ## Beleške
 

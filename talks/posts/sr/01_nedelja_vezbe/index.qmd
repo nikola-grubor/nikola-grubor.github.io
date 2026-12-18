@@ -5,7 +5,7 @@ affiliation: "Medicinski Fakultet, Univerzitet u Beogradu"
 author: Dr Nikola N. Grubor
 date: last-modified
 date-format: D/MM/YYYY
-lang: hr
+lang: sr-Latn
 language: "../language-sr-Latn.yml"
 draft: true
 ---

@@ -7,3 +7,13 @@
 .Rproj.user/
 .DS_Store
 myblog/_site/
+
+# local only
+email-signature*.html
+_freeze/talks/
+
+**/*.quarto_ipynb
+
+# compiled Stan models (rebuilt by cmdstanr)
+myblog/posts/**/*.exe
+myblog/posts/**/.*.exe.cmdstanr.json

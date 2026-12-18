@@ -1,0 +1,9 @@
+---
+title: "Page not found"
+toc: false
+search: false
+---
+
+The page you are looking for doesn't exist or has moved.
+
+Go back to the [home page](/index.html) or browse the [blog](/myblog/index.html).

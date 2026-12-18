@@ -1,0 +1,15 @@
+# Shared settings for all Serbian posts in this folder.
+# (Freeze and the title banner are set one level up, in posts/_metadata.yml.)
+lang: sr-Latn
+language: language-sr-Latn.yml
+date-format: D/MM/YYYY
+author:
+  - name: Nikola N. Grubor
+    url: https://nikola-grubor.github.io
+citation:
+  language: sr-Latn
+csl: apa.csl
+css: posts.css
+mermaid:
+  theme: forest
+engine: knitr

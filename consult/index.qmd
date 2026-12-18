@@ -7,7 +7,7 @@ about:
   links:
     - icon: envelope
       text: Email
-      href: "mailto: nikola.n.grubor@med.bg.ac.rs"
+      href: "mailto:nikola.n.grubor@med.bg.ac.rs"
 draft: true
 ---
 

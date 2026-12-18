@@ -1,0 +1,8 @@
+/* Justify body text on wider screens only; on phones justified text
+   leaves large gaps between words. */
+@media (min-width: 768px) {
+  main p {
+    text-align: justify;
+    hyphens: auto;
+  }
+}

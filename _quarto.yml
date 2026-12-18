@@ -9,8 +9,12 @@ lang: en-US
 website:
   title: "Nikola N. Grubor"
   site-url: https://nikola-grubor.github.io
+  description: "Radiology resident and Ph.D. candidate in biostatistics in Belgrade, Serbia. Bayesian data analysis, causal inference and study design in medicine."
   favicon: icon.png
+  image: avatar.jpg
+  open-graph: true
   twitter-card: true
+  draft-mode: gone
   navbar:
     background: primary
     search: true
@@ -20,8 +24,8 @@ website:
       - href: myblog/index.qmd
         text: Blog
     tools:
-      - icon: twitter-x
-        href: https://x.com/n_grubor
+      - icon: bluesky
+        href: https://bsky.app/profile/ngrubor.bsky.social
       - icon: github
         href: https://github.com/nikola-grubor
       - icon: linkedin
