@@ -32,7 +32,7 @@
 <section id="uvod" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Uvod</h1>
 <p>Opservacione studije imaju dva osnovna tipa dizajna na osnovu <strong>vremena</strong> u kojem se prikupljanje podataka dešava. U <strong>studijama preseka</strong> sva merenja se beleže u jednom trenutku (najčešće je to kratak vremenski interval koji obuhvata presek). Dok se u <strong>kohortnim studijama</strong> merenja prikupljaju čekanjem ishoda tokom dužeg vremenskog perioda u grupi ispitanika koja je definisana na početku studije (tzv. “kohorta”). <strong>Studija slučaj-kontrola</strong> počinje od ishoda koji se već desio i traži njegove uzroke unazad (retrospektivno) kroz vreme.</p>
-<p>Usmereni aciklični grafovi (engl. <em>directed acyclic graphs</em>) predstavljaju grafički metod analiziranja kauzalnih struktura u prirodi <span class="citation" data-cites="StatisticalRethinking">(McElreath, 2020, p.&nbsp;128)</span>. Čvorovi predstavljaju varijable u pretpostavljenom modelu uticaja, dok linije sa strelicama pokazuju tok uzroka i efekata među njima. Same linije ne označavaju nikakav specijalan odnos, već samo da postoji funkcija (<img src="https://latex.codecogs.com/png.latex?f(x)">) kojom su te varijable povezane. Uz pomoć teorije koju je postavio Džudea Perl moguće je izolovati samo efekte (strelice) koji nas interesuju, čak i u prisustvu konfaundera (engl. <em>confounder</em>), tj. zajedničkih uzroka izloženosti i ishoda <span class="citation" data-cites="pearlCausalInferenceStatistics2016a">(Pearl и остали, 2016)</span>. Svaki kauzalni graf ima četiri osnovna gradivna elementa.</p>
+<p>Usmereni aciklični grafovi (engl. <em>directed acyclic graphs</em>) predstavljaju grafički metod analiziranja kauzalnih struktura u prirodi <span class="citation" data-cites="StatisticalRethinking">(McElreath, 2020, p.&nbsp;128)</span>. Čvorovi predstavljaju varijable u pretpostavljenom modelu uticaja, dok linije sa strelicama pokazuju tok uzroka i efekata među njima. Same linije ne označavaju nikakav specijalan odnos, već samo da postoji funkcija (<img src="https://latex.codecogs.com/png.latex?f(x)">) kojom su te varijable povezane. Uz pomoć teorije koju je postavio Džudea Perl moguće je izolovati samo efekte (strelice) koji nas interesuju, čak i u prisustvu konfaundera (engl. <em>confounder</em>), tj. zajedničkih uzroka izloženosti i ishoda <span class="citation" data-cites="pearlCausalInferenceStatistics2016a">(Pearl et al., 2016)</span>. Svaki kauzalni graf ima četiri osnovna gradivna elementa.</p>
 <div id="fig-elemental" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-elemental-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -865,7 +865,7 @@ Tabela&nbsp;3: Tabela podataka prikupljenih za analizu retrospektivne kohorte. <
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-kdagmulti-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
-<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-kdagmulti" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-kdagmulti" style="flex-basis: 100.0%;justify-content: flex-start;">
 <div id="fig-kdagmulti-1" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-kdagmulti-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -877,7 +877,9 @@ Tabela&nbsp;3: Tabela podataka prikupljenih za analizu retrospektivne kohorte. <
 </figure>
 </div>
 </div>
-<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-kdagmulti" style="flex-basis: 50.0%;justify-content: flex-start;">
+</div>
+<div class="quarto-layout-row">
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-kdagmulti" style="flex-basis: 100.0%;justify-content: flex-start;">
 <div id="fig-kdagmulti-2" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-kdagmulti-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1089,7 +1091,7 @@ Figura&nbsp;7: Kauzalni graf vremenskog praćenja uticaja različitih doza eritr
 </div>
 </div>
 </div>
-<p>Ovakva struktura se naziva povratnom spregom terapije i konfaundera (engl. <em>treatment-confounder feedback</em>). Kada procenjujemo efekat kasnije doze (<img src="https://latex.codecogs.com/png.latex?Epo_1">) na <img src="https://latex.codecogs.com/png.latex?Status_2">, moramo kontrolisati za <img src="https://latex.codecogs.com/png.latex?Hg_1"> jer je on konfaunder: lekari daju veće doze pacijentima sa nižim hemoglobinom. Međutim, <img src="https://latex.codecogs.com/png.latex?Hg_1"> je i posrednik efekta ranije doze (<img src="https://latex.codecogs.com/png.latex?Epo_0%20%5Crightarrow%20Hg_1">), pa kontrolisanjem za njega prekidamo deo efekta <img src="https://latex.codecogs.com/png.latex?Epo_0"> koji želimo da izmerimo. Pored toga, <img src="https://latex.codecogs.com/png.latex?Hg_1"> je ušće na putu <img src="https://latex.codecogs.com/png.latex?Epo_0%20%5Crightarrow%20Hg_1%20%5Cleftarrow%20U%20%5Crightarrow%20Status_2">, pa kontrolisanje za njega otvara put kroz neizmerenu varijablu <img src="https://latex.codecogs.com/png.latex?U"> i stvara lažnu asocijaciju. Ni klasična regresija sa <img src="https://latex.codecogs.com/png.latex?Hg_1">, ni regresija bez njega ne daje nepristrasnu procenu ukupnog efekta terapije tokom vremena. Za takva pitanja razvijene su posebne metode (tzv. g-metode, npr. inverzno ponderisanje verovatnoćom terapije i g-formula), koje prevazilaze obim ovog članka.</p>
+<p>Ovakva struktura se naziva povratnom spregom terapije i konfaundera (engl. <em>treatment-confounder feedback</em>). Kada procenjujemo efekat kasnije doze (<img src="https://latex.codecogs.com/png.latex?Epo_1">) na <img src="https://latex.codecogs.com/png.latex?Status_2">, moramo kontrolisati za <img src="https://latex.codecogs.com/png.latex?Hg_1"> jer je on konfaunder: lekari daju veće doze pacijentima sa nižim hemoglobinom. Međutim, <img src="https://latex.codecogs.com/png.latex?Hg_1"> je i posrednik efekta ranije doze (<img src="https://latex.codecogs.com/png.latex?Epo_0%20%5Crightarrow%20Hg_1">), pa kontrolisanjem za njega prekidamo deo efekta <img src="https://latex.codecogs.com/png.latex?Epo_0"> koji želimo da izmerimo. Pored toga, <img src="https://latex.codecogs.com/png.latex?Hg_1"> je ušće na putu <img src="https://latex.codecogs.com/png.latex?Epo_0%20%5Crightarrow%20Hg_1%20%5Cleftarrow%20U%20%5Crightarrow%20Status_2">, pa kontrolisanje za njega otvara put kroz neizmerenu varijablu <img src="https://latex.codecogs.com/png.latex?U"> i stvara lažnu asocijaciju. Ni klasična regresija sa <img src="https://latex.codecogs.com/png.latex?Hg_1">, ni regresija bez njega ne daje nepristrasnu procenu ukupnog efekta terapije tokom vremena. Ako lekari odlučuju o dozi na osnovu izmerenog hemoglobina, a ne direktno na osnovu <img src="https://latex.codecogs.com/png.latex?U">, ovaj efekat se ipak može proceniti. Za takva pitanja razvijene su posebne metode (tzv. g-metode, npr. inverzno ponderisanje verovatnoćom terapije i g-formula), koje prevazilaze obim ovog članka.</p>
 <div class="cell">
 <div class="cell-output-display">
 <!-- preamble start -->
@@ -1667,7 +1669,7 @@ medicinskih studija</em>. <a href="https://nikola-grubor.github.io/myblog/posts/
 </section>
 <section id="jednostavan-model-epidemije" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Jednostavan model epidemije</h1>
-<p>Modeli zaraznih bolesti potpadaju pod veliku grupu kompartment modela <span class="citation" data-cites="chatzilena2019">(Chatzilena и остали, 2019)</span>. Tipičan kompartment model pretpostavlja jednu jednoličnu grupu entiteta (ljudi, hemikalija) koja prelazi iz jednog kompartmenta (stanja) u sledeće. U našem slučaju, to mogu biti ljudi podložni infekciji koji postaju inficirani prenosioci, koji se zatim oporavljaju (Figura&nbsp;1). Napravićemo nekoliko jakih pretpostavki kako bismo mogli da se bavimo jednostavnijim oblikom ovog problema. (<img src="https://latex.codecogs.com/png.latex?i">) Pretpostavićemo da je populacija homogena i da su kontakti između svih osoba jednako mogući, (<img src="https://latex.codecogs.com/png.latex?ii">) da ne postoji inkubacioni period, (<img src="https://latex.codecogs.com/png.latex?iii">) da se jednom oporavljena osoba ne može zaraziti opet istim agensom.</p>
+<p>Modeli zaraznih bolesti potpadaju pod veliku grupu kompartment modela <span class="citation" data-cites="chatzilena2019">(Chatzilena et al., 2019)</span>. Tipičan kompartment model pretpostavlja jednu jednoličnu grupu entiteta (ljudi, hemikalija) koja prelazi iz jednog kompartmenta (stanja) u sledeće. U našem slučaju, to mogu biti ljudi podložni infekciji koji postaju inficirani prenosioci, koji se zatim oporavljaju (Figura&nbsp;1). Napravićemo nekoliko jakih pretpostavki kako bismo mogli da se bavimo jednostavnijim oblikom ovog problema. (<img src="https://latex.codecogs.com/png.latex?i">) Pretpostavićemo da je populacija homogena i da su kontakti između svih osoba jednako mogući, (<img src="https://latex.codecogs.com/png.latex?ii">) da ne postoji inkubacioni period, (<img src="https://latex.codecogs.com/png.latex?iii">) da se jednom oporavljena osoba ne može zaraziti opet istim agensom.</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div id="fig-comp_simpl" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -1722,7 +1724,7 @@ Figura&nbsp;1: Najjednostavniji kompartment model. Ovaj model opisuje dinamičan
 </section>
 <section id="numerička-rešenja-diferencijalnih-jednačina" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="numerička-rešenja-diferencijalnih-jednačina"><span class="header-section-number">2.2</span> Numerička rešenja diferencijalnih jednačina</h2>
-<p>Uz pomoć paketa za rešavanje sistema diferencijalnih jednačina, i proizvoljno zadatih početnih vrednosti za <img src="https://latex.codecogs.com/png.latex?S(0)%20=%200.99">, <img src="https://latex.codecogs.com/png.latex?I(0)%20=%200.01"> (1% populacije naglo dobije infekciju), i <img src="https://latex.codecogs.com/png.latex?R(0)%20=%200">, kao i <img src="https://latex.codecogs.com/png.latex?%5Cbeta%20=%202.0%20%5Cfrac%7B1%7D%7B%5Ctext%7Bosoba%7D%20%5Ctimes%20%5Ctext%7Bdan%7D%7D"> i <img src="https://latex.codecogs.com/png.latex?%5Cgamma%20=%201.0%20%5Cfrac%7B1%7D%7B%5Ctext%7Bdan%7D%7D"> možemo dobiti dinamično rešenje u vremenu <span class="citation" data-cites="deSolve">(Soetaert и остали, 2010)</span>. U praksi, <img src="https://latex.codecogs.com/png.latex?%5Cbeta"> i <img src="https://latex.codecogs.com/png.latex?%5Cgamma"> se moraju proceniti analizom podataka sa terena, opservacijom broja novoinficiranih tokom vremena.</p>
+<p>Uz pomoć paketa za rešavanje sistema diferencijalnih jednačina, i proizvoljno zadatih početnih vrednosti za <img src="https://latex.codecogs.com/png.latex?S(0)%20=%200.99">, <img src="https://latex.codecogs.com/png.latex?I(0)%20=%200.01"> (1% populacije naglo dobije infekciju), i <img src="https://latex.codecogs.com/png.latex?R(0)%20=%200">, kao i <img src="https://latex.codecogs.com/png.latex?%5Cbeta%20=%202.0%20%5Cfrac%7B1%7D%7B%5Ctext%7Bosoba%7D%20%5Ctimes%20%5Ctext%7Bdan%7D%7D"> i <img src="https://latex.codecogs.com/png.latex?%5Cgamma%20=%201.0%20%5Cfrac%7B1%7D%7B%5Ctext%7Bdan%7D%7D"> možemo dobiti dinamično rešenje u vremenu <span class="citation" data-cites="deSolve">(Soetaert et al., 2010)</span>. U praksi, <img src="https://latex.codecogs.com/png.latex?%5Cbeta"> i <img src="https://latex.codecogs.com/png.latex?%5Cgamma"> se moraju proceniti analizom podataka sa terena, opservacijom broja novoinficiranih tokom vremena.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-sir" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -1754,7 +1756,7 @@ Figura&nbsp;2: Implikacije SIR modela. Promena proporcija stanja ljudi tokom epi
 <img src="https://nikola-grubor.github.io/myblog/posts/sr/sir/index_files/figure-html/fig-series-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-series-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;3: Novi prijavljeni slučajevi po nedeljama tokom prvog talasa 2020. godine u Srbiji. Svaki stubić je zbir za sedam dana koji se završavaju datim datumom.
+Figura&nbsp;3: Novi prijavljeni slučajevi po nedeljama tokom prvog talasa 2020. godine u Srbiji. Svaki stubić je zbir za sedam dana i pokriva nedelju (od ponedeljka do nedelje) na koju se odnosi.
 </figcaption>
 </figure>
 </div>
@@ -1762,7 +1764,7 @@ Figura&nbsp;3: Novi prijavljeni slučajevi po nedeljama tokom prvog talasa 2020.
 </div>
 <section id="prvi-pokušaj" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="prvi-pokušaj"><span class="header-section-number">3.1</span> Prvi pokušaj</h2>
-<p>Cilj nam je da saznamo reproduktivni broj <img src="https://latex.codecogs.com/png.latex?R_0"> na početku pandemije u Srbiji. Kako se ne bismo pogubili u tehničkim detaljima, opisaću ukratko proceduru pronalaženja ovog nepoznatog parametra <span class="citation" data-cites="chatzilena2019">(Chatzilena и остали, 2019)</span>. Potrebno je da definišemo veličinu populacije Srbije (<img src="https://latex.codecogs.com/png.latex?N%20=%206.871.547">), početne brojeve za svaki od kompartmana (<img src="https://latex.codecogs.com/png.latex?S,%20I,%20R">; pretpostavljamo jednu inficiranu osobu 1. marta) i prijavljene nedeljne brojeve slučajeva. Stan zatim, korak po korak, predlaže vrednosti <img src="https://latex.codecogs.com/png.latex?%5Cbeta"> i <img src="https://latex.codecogs.com/png.latex?%5Cgamma">, za svaki predlog numerički rešava Jednačina&nbsp;1 i računa očekivani broj novih slučajeva u svakoj nedelji. Predlozi se prihvataju u proporciji sa tim koliko su konzistentni sa opserviranim podacima i sa našim prethodnim ubeđenjima o mogućim veličinama tih koeficijenata (apriornim raspodelama). Na kraju dobijamo raspodelu vrednosti parametara koje su najverovatnije dovele do podataka koje smo uočili.<sup>2</sup> Figura&nbsp;4 pokazuje kako izgledaju predviđanja iz SIR modela u odnosu na podatke koje imamo.</p>
+<p>Cilj nam je da saznamo reproduktivni broj <img src="https://latex.codecogs.com/png.latex?R_0"> na početku pandemije u Srbiji. Kako se ne bismo pogubili u tehničkim detaljima, opisaću ukratko proceduru pronalaženja ovog nepoznatog parametra <span class="citation" data-cites="chatzilena2019">(Chatzilena et al., 2019)</span>. Potrebno je da definišemo veličinu populacije Srbije (<img src="https://latex.codecogs.com/png.latex?N%20=%206.871.547">), početne brojeve za svaki od kompartmana (<img src="https://latex.codecogs.com/png.latex?S,%20I,%20R">; pretpostavljamo jednu inficiranu osobu 1. marta) i prijavljene nedeljne brojeve slučajeva. Stan zatim, korak po korak, predlaže vrednosti <img src="https://latex.codecogs.com/png.latex?%5Cbeta"> i <img src="https://latex.codecogs.com/png.latex?%5Cgamma">, za svaki predlog numerički rešava Jednačina&nbsp;1 i računa očekivani broj novih slučajeva u svakoj nedelji. Predlozi se prihvataju u proporciji sa tim koliko su konzistentni sa opserviranim podacima i sa našim prethodnim ubeđenjima o mogućim veličinama tih koeficijenata (apriornim raspodelama). Na kraju dobijamo raspodelu vrednosti parametara koje su najverovatnije dovele do podataka koje smo uočili.<sup>2</sup> Figura&nbsp;4 pokazuje kako izgledaju predviđanja iz SIR modela u odnosu na podatke koje imamo.</p>
 <div id="fig-badfit" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-badfit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1806,8 +1808,8 @@ Figura&nbsp;4: Običan SIR model ne uspeva da reprodukuje podatke koje imamo. Os
 <ul>
 <li>Broj prijavljenih slučajeva gotovo sigurno nije realan broj stvarno inficiranih u populaciji, tj. imamo greške u merenju — što od same nepreciznosti testa, što od samoselekcije pacijenata koji su otišli na testiranje. Model će zato proceniti i udeo infekcija koje su prijavljene.</li>
 <li>Vanredno stanje je u Srbiji proglašeno 15. marta 2020. godine, a uvedene mere distanciranja i izolacije zasigurno utiču na parametar <img src="https://latex.codecogs.com/png.latex?%5Cbeta">. U modelu, od tog dana prenos može postepeno da opadne na udeo <img src="https://latex.codecogs.com/png.latex?%5Ceta"> prvobitne vrednosti, uz kašnjenje <img src="https://latex.codecogs.com/png.latex?%5Cnu"> koje model takođe procenjuje.</li>
-<li>Poznato je iz epidemioloških istraživanja da je inkubacija SARS-CoV-2 virusa u proseku oko 5 dana <span class="citation" data-cites="lauer2020">(Lauer и остали, 2020)</span>, to možemo da iskoristimo kao apriornu raspodelu.</li>
-<li>Apriornu raspodelu stavljamo direktno na <img src="https://latex.codecogs.com/png.latex?R_0">: široku, ali centriranu oko vrednosti procenjenih na početku pandemije <span class="citation" data-cites="liu2020">(Liu и остали, 2020)</span>. Parametar <img src="https://latex.codecogs.com/png.latex?%5Cbeta"> onda dobijamo kao <img src="https://latex.codecogs.com/png.latex?R_0%20%5Cgamma">.</li>
+<li>Poznato je iz epidemioloških istraživanja da je inkubacija SARS-CoV-2 virusa u proseku oko 5 dana <span class="citation" data-cites="lauer2020">(Lauer et al., 2020)</span>, to možemo da iskoristimo kao apriornu raspodelu.</li>
+<li>Apriornu raspodelu stavljamo direktno na <img src="https://latex.codecogs.com/png.latex?R_0">: široku, ali centriranu oko vrednosti procenjenih na početku pandemije <span class="citation" data-cites="liu2020">(Liu et al., 2020)</span>. Parametar <img src="https://latex.codecogs.com/png.latex?%5Cbeta"> onda dobijamo kao <img src="https://latex.codecogs.com/png.latex?R_0%20%5Cgamma">.</li>
 <li>Broj inicijalno inficiranih je nepoznat, možemo i inicijalni broj inficiranih da predstavimo distribucijom mogućih vrednosti, a ne jednim brojem.</li>
 </ul>
 <p>Takođe, ono što će naš model približiti realnosti je da uključimo i period inkubacije upotrebom SEIR (Susceptible-Exposed-Infected-Recovered) modela. SEIR model je prvi kompleksniji epidemiološki model od SIR-a (Figura&nbsp;5).</p>
@@ -1879,8 +1881,8 @@ Tabela&nbsp;1: Parametri proširenog modela: srednja vrednost, standardna devija
 
     <script>
 
-      function styleCell_9qutehha01mt47hjc2be(i, j, css_id) {
-          var table = document.getElementById("tinytable_9qutehha01mt47hjc2be");
+      function styleCell_xdoh42ac4me85sh9rp44(i, j, css_id) {
+          var table = document.getElementById("tinytable_xdoh42ac4me85sh9rp44");
           var cell = table.querySelector(`[data-row="${i}"][data-col="${j}"]`);
           if (cell) {
               console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
@@ -1890,7 +1892,7 @@ Tabela&nbsp;1: Parametri proširenog modela: srednja vrednost, standardna devija
           }
       }
       function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_9qutehha01mt47hjc2be');
+        var table = document.getElementById('tinytable_xdoh42ac4me85sh9rp44');
         // Find the row with data-row attribute matching i
         var targetRow = table.querySelector(`tr [data-row="${i}"]`).closest('tr');
         var newRow = table.insertRow(targetRow.rowIndex);
@@ -1902,8 +1904,8 @@ Tabela&nbsp;1: Parametri proširenog modela: srednja vrednost, standardna devija
         // this may be unsafe, but innerText does not interpret <br>
         newCell.innerHTML = content;
       }
-      function spanCell_9qutehha01mt47hjc2be(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_9qutehha01mt47hjc2be");
+      function spanCell_xdoh42ac4me85sh9rp44(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_xdoh42ac4me85sh9rp44");
         const targetCell = table.querySelector(`[data-row="${i}"][data-col="${j}"]`);
         if (!targetCell) {
           console.warn(`Cell at (${i}, ${j}) not found.`);
@@ -1934,14 +1936,14 @@ Tabela&nbsp;1: Parametri proširenog modela: srednja vrednost, standardna devija
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '8', j: 0 }, { i: '8', j: 1 }, { i: '8', j: 2 }, { i: '8', j: 3 }, { i: '8', j: 4 },  ], css_id: 'tinytable_css_utgw9rrvlpdns1ldrgyj',}, 
-          { positions: [ { i: '0', j: 0 }, { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 },  ], css_id: 'tinytable_css_9fk0qdwtrrs1jbmdn0pp',}, 
+          { positions: [ { i: '8', j: 0 }, { i: '8', j: 1 }, { i: '8', j: 2 }, { i: '8', j: 3 }, { i: '8', j: 4 },  ], css_id: 'tinytable_css_z0w28r5vclb47eyzqtpb',}, 
+          { positions: [ { i: '0', j: 0 }, { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 },  ], css_id: 'tinytable_css_v94ntupnwz8yx3dqtjrm',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  styleCell_9qutehha01mt47hjc2be(cell.i, cell.j, group.css_id);
+                  styleCell_xdoh42ac4me85sh9rp44(cell.i, cell.j, group.css_id);
               });
           });
       });
@@ -1949,11 +1951,11 @@ Tabela&nbsp;1: Parametri proširenog modela: srednja vrednost, standardna devija
 
     <style>
       /* tinytable css entries after */
-      .table td.tinytable_css_utgw9rrvlpdns1ldrgyj, .table th.tinytable_css_utgw9rrvlpdns1ldrgyj { border-bottom: solid #d3d8dc 0.1em; }
-      .table td.tinytable_css_9fk0qdwtrrs1jbmdn0pp, .table th.tinytable_css_9fk0qdwtrrs1jbmdn0pp { border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+      .table td.tinytable_css_z0w28r5vclb47eyzqtpb, .table th.tinytable_css_z0w28r5vclb47eyzqtpb { border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_v94ntupnwz8yx3dqtjrm, .table th.tinytable_css_v94ntupnwz8yx3dqtjrm { border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
     </style>
     <div class="container">
-      <table class="table table-borderless" id="tinytable_9qutehha01mt47hjc2be" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table table-borderless" id="tinytable_xdoh42ac4me85sh9rp44" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <thead>
         
               <tr>
@@ -2053,7 +2055,7 @@ Lauer, S. A., Grantz, K. H., Bi, Q., Jones, F. K., Zheng, Q., Meredith, H. R., A
 Liu, Y., Gayle, A. A., Wilder-Smith, A., &amp; Rocklöv, J. (2020). The reproductive number of <span>COVID-19</span> is higher compared to <span>SARS</span> coronavirus. <em>Journal of Travel Medicine</em>, <em>27</em>(2), taaa021. <a href="https://doi.org/10.1093/jtm/taaa021">https://doi.org/10.1093/jtm/taaa021</a>
 </div>
 <div id="ref-mihaljevic2016" class="csl-entry">
-Mihaljevic, J. (2016, Октобар 27). <em>Estimating Transmission by Fitting Mechanistic Models in <span>Stan</span></em>. Disease Ecology; Evolution. <a href="https://jrmihalj.github.io/estimating-transmission-by-fitting-mechanistic-models-in-Stan/">https://jrmihalj.github.io/estimating-transmission-by-fitting-mechanistic-models-in-Stan/</a>
+Mihaljevic, J. (2016, oktobar 27). <em>Estimating Transmission by Fitting Mechanistic Models in <span>Stan</span></em>. Disease Ecology; Evolution. <a href="https://jrmihalj.github.io/estimating-transmission-by-fitting-mechanistic-models-in-Stan/">https://jrmihalj.github.io/estimating-transmission-by-fitting-mechanistic-models-in-Stan/</a>
 </div>
 <div id="ref-grubor2023" class="csl-entry">
 N. Grubor, N. (2023). <em>Priče iza Podataka: Model za Otkrivanje Gravitacije</em>. <a href="https://nikola-grubor.github.io/myblog/posts/sr/gravitacija">https://nikola-grubor.github.io/myblog/posts/sr/gravitacija</a>
@@ -2242,7 +2244,7 @@ Tabela&nbsp;1: Prikazano je prvih 5 redova podataka iz eksperimenta.
 <img src="https://nikola-grubor.github.io/myblog/posts/sr/gravitacija/index_files/figure-html/fig-datagraph-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-datagraph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2: Grafički prikaz podataka iz eksperimenta slobodnog pada loptice.
+Figura&nbsp;2: Grafički prikaz podataka iz eksperimenta slobodnog pada loptice. Isprekidana linija prikazuje teorijsko vreme pada <img src="https://latex.codecogs.com/png.latex?t%20=%20%5Csqrt%7B2h/g%7D"> za <img src="https://latex.codecogs.com/png.latex?g%20=%209%7B,%7D81~m/s%5E2">.
 </figcaption>
 </figure>
 </div>
@@ -2471,7 +2473,7 @@ otkrivanje gravitacije</em>. <a href="https://nikola-grubor.github.io/myblog/pos
 <img src="https://nikola-grubor.github.io/myblog/posts/sr/uredni-podaci/tidy-1.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tidydata-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;1: Uredna organizacija podataka. Svaka kolona ima svoju varijablu. Svaki red opservaciju, a svaka ćelija po jednu vrednost <span class="citation" data-cites="grolemunda">(Grolemund &amp; Garrett, без датума)</span>.
+Figura&nbsp;1: Uredna organizacija podataka. Svaka kolona ima svoju varijablu. Svaki red opservaciju, a svaka ćelija po jednu vrednost <span class="citation" data-cites="grolemunda">(Grolemund &amp; Garrett, b. d.)</span>.
 </figcaption>
 </figure>
 </div>
@@ -2565,7 +2567,7 @@ Tabela&nbsp;2: Varijanta tabele, sa istim podacima, gde su različita merenja or
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="https://nikola-grubor.github.io/myblog/posts/sr/uredni-podaci/messy-01.jpg" class="img-fluid figure-img"></p>
-<figcaption>Ovu katastrofu treba izbegavati. Barem su tabele unutar radne sveske pravougaone <span class="citation" data-cites="christiebahlai">(Christie Bahlai &amp; Aleksandra Pawlik, без датума)</span>.</figcaption>
+<figcaption>Ovu katastrofu treba izbegavati. Barem su tabele unutar radne sveske pravougaone <span class="citation" data-cites="christiebahlai">(Christie Bahlai &amp; Aleksandra Pawlik, b. d.)</span>.</figcaption>
 </figure>
 </div>
 </section>
@@ -2673,7 +2675,7 @@ Tabela&nbsp;4: Dugačka tabela ima drastično manji broj kolona, ali ima ponovlj
 </section>
 <section id="relacione-tabele" class="level3" data-number="2.2.2">
 <h3 data-number="2.2.2" class="anchored" data-anchor-id="relacione-tabele"><span class="header-section-number">2.2.2</span> Relacione tabele</h3>
-<p>Relacione tabele su pogodne za beleženje velikog broja laboratorijskih analiza, pogotovo ponovljenih merenja. Ostavljaju osnovnu tabelu (koja sadrži opšte informacije koje se neće menjati) čitkom i smanjuju širinu baze, što je čini preglednijom. Laboratorijska merenja pacijenata su povezana sa osnovnim informacijama preko kolone <code>id</code> koja je <strong>jedinstveno</strong> (Odeljak&nbsp;3.4) dodeljena svakom pacijentu u momentu kada je on upisan u bazu <span class="citation" data-cites="mph2013">(MPH и остали, 2013)</span>.</p>
+<p>Relacione tabele su pogodne za beleženje velikog broja laboratorijskih analiza, pogotovo ponovljenih merenja. Ostavljaju osnovnu tabelu (koja sadrži opšte informacije koje se neće menjati) čitkom i smanjuju širinu baze, što je čini preglednijom. Laboratorijska merenja pacijenata su povezana sa osnovnim informacijama preko kolone <code>id</code> koja je <strong>jedinstveno</strong> (Odeljak&nbsp;3.4) dodeljena svakom pacijentu u momentu kada je on upisan u bazu <span class="citation" data-cites="mph2013">(MPH et al., 2013)</span>.</p>
 <div class="columns">
 <div class="column" style="width:45%;">
 <table class="caption-top table">
@@ -2940,7 +2942,7 @@ Tabela&nbsp;5: Primeri dobrih i loših imena varijabli.
 <img src="https://nikola-grubor.github.io/myblog/posts/sr/uredni-podaci/missing.jpg" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-missing-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;3: Prikazane u dve tabele kojima nedostaju podaci. U tabeli A nije potpuno jasno koji datumi idu uz prisutna merenja glukoze. U tabeli B nije jasno kojoj vrsti kulture pripadaju ćelije <span class="citation" data-cites="broman2018">(Broman &amp; Woo, 2018)</span>.
+Figura&nbsp;3: Dve tabele kojima nedostaju podaci. U tabeli A nije potpuno jasno koji datumi idu uz prisutna merenja glukoze. U tabeli B nije jasno kojoj vrsti kulture pripadaju ćelije <span class="citation" data-cites="broman2018">(Broman &amp; Woo, 2018)</span>.
 </figcaption>
 </figure>
 </div>
@@ -3073,10 +3075,10 @@ Bitno
 Broman, K. W., &amp; Woo, K. H. (2018). Data Organization in Spreadsheets. <em>The American Statistician</em>, <em>72</em>(1), 2–10. <a href="https://doi.org/10.1080/00031305.2017.1375989">https://doi.org/10.1080/00031305.2017.1375989</a>
 </div>
 <div id="ref-christiebahlai" class="csl-entry">
-Christie Bahlai, &amp; Aleksandra Pawlik. (без датума). <em>Formatting data tables in Spreadsheets</em>. <a href="https://datacarpentry.org/2015-05-03-NDIC/excel-ecology/01-format-data.html">https://datacarpentry.org/2015-05-03-NDIC/excel-ecology/01-format-data.html</a>
+Christie Bahlai, &amp; Aleksandra Pawlik. (b. d.). <em>Formatting data tables in Spreadsheets</em>. <a href="https://datacarpentry.org/2015-05-03-NDIC/excel-ecology/01-format-data.html">https://datacarpentry.org/2015-05-03-NDIC/excel-ecology/01-format-data.html</a>
 </div>
 <div id="ref-grolemunda" class="csl-entry">
-Grolemund, H. W., &amp; Garrett. (без датума). <em>Welcome | R for Data Science</em>. <a href="https://r4ds.had.co.nz/">https://r4ds.had.co.nz/</a>
+Grolemund, H. W., &amp; Garrett. (b. d.). <em>Welcome | R for Data Science</em>. <a href="https://r4ds.had.co.nz/">https://r4ds.had.co.nz/</a>
 </div>
 <div id="ref-lewis2021" class="csl-entry">
 Lewis, D. (2021). Autocorrect errors in Excel still creating genomics headache. <em>Nature</em>. <a href="https://doi.org/10.1038/d41586-021-02211-4">https://doi.org/10.1038/d41586-021-02211-4</a>
@@ -3206,7 +3208,7 @@ Bitno
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Interesantno je da opšti sistematski pregledi (engl. <em>general health checks</em>) ljudi bez simptoma ne smanjuju ukupnu smrtnost i morbiditet <span class="citation" data-cites="krogsbøll2019">(Krogsbøll и остали, 2019)</span>. Mnogi skrining testovi (testovi namenjeni da otkriju bolest u ranim fazama) jednostavno nisu dovoljno korisni (“moćni”) da ažuriraju početne verovatnoće kod ljudi bez ikakvih simptoma ili znakova bolesti.<sup>4</sup> U tim slučajevima su češći <em>lažno pozitivni</em> rezultati, i treba biti pažljiv.</p>
+<p>Interesantno je da opšti sistematski pregledi (engl. <em>general health checks</em>) ljudi bez simptoma ne smanjuju ukupnu smrtnost i morbiditet <span class="citation" data-cites="krogsbøll2019">(Krogsbøll et al., 2019)</span>. Mnogi skrining testovi (testovi namenjeni da otkriju bolest u ranim fazama) jednostavno nisu dovoljno korisni (“moćni”) da ažuriraju početne verovatnoće kod ljudi bez ikakvih simptoma ili znakova bolesti.<sup>4</sup> U tim slučajevima su češći <em>lažno pozitivni</em> rezultati, i treba biti pažljiv.</p>
 </div>
 </div>
 </section>
@@ -3242,7 +3244,7 @@ Bitno
 </div>
 </div>
 </div>
-<p><em>Ureaplasma spp.</em> je poznat kolonizator seksualno aktivnih zdravih žena <span class="citation" data-cites="mccormack1973">(McCormack и остали, 1973)</span>. Uz tu informaciju, šta ako dodatno saznamo da je pacijentkinja pila antibiotike u periodu pre uzimanja brisa. Kao i da je u dugoj monogamskoj vezi. Kako to menja naše uverenje da je <em>Ureaplasma spp.</em> uzročnik?</p>
+<p><em>Ureaplasma spp.</em> je poznat kolonizator seksualno aktivnih zdravih žena <span class="citation" data-cites="mccormack1973">(McCormack et al., 1973)</span>. Uz tu informaciju, šta ako dodatno saznamo da je pacijentkinja pila antibiotike u periodu pre uzimanja brisa. Kao i da je u dugoj monogamskoj vezi. Kako to menja naše uverenje da je <em>Ureaplasma spp.</em> uzročnik?</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -3299,7 +3301,7 @@ Figura&nbsp;2: Očigledno je da se ažuriranje uverenja može dešavati na više
 </blockquote>
 <section id="glavna-tegoba-kao-vodilja" class="level2">
 <h2 class="anchored" data-anchor-id="glavna-tegoba-kao-vodilja">Glavna tegoba kao vodilja</h2>
-<p>Reprezentacija problema je najbitniji deo dijagnostičkog procesa. Iz narativa pacijenta treba prvo prepoznati ključne elemente, i onda iskoristiti znanje kako bi se ti elementi grupisali u jedinstven medicinski termin. Primer reprezentacije problema je dat ispod <span class="citation" data-cites="penner2023">(Penner и остали, 2023)</span>.</p>
+<p>Reprezentacija problema je najbitniji deo dijagnostičkog procesa. Iz narativa pacijenta treba prvo prepoznati ključne elemente, i onda iskoristiti znanje kako bi se ti elementi grupisali u jedinstven medicinski termin. Primer reprezentacije problema je dat ispod <span class="citation" data-cites="penner2023">(Penner et al., 2023)</span>.</p>
 <div id="exm-rp" class="theorem example">
 <p><span class="theorem-title"><strong>Primer 3 (Reprezentacija problema)</strong></span> 50-godišnja žena sa novom dijagnozom akutne mijeloidne leukemije započinje lečenje hemioterapijom. Nakon 1. dana počinje da se oseća grozničavo i malaksalo. Njena telesna temperatura je <img src="https://latex.codecogs.com/png.latex?%3E38.8%5E%7B%5Ccirc%7D%5Ctext%7BC%7D">, sa brojem leukocita od <img src="https://latex.codecogs.com/png.latex?0.8%20%5Ctimes%2010%5E9/%5Ctext%7BL%7D"> (<img src="https://latex.codecogs.com/png.latex?800%5C,%5Ctext%7B%C4%87elija%7D/%5Ctext%7Bmm%7D%5E3">) i brojem neutrofila <img src="https://latex.codecogs.com/png.latex?%3C%20100%5C,%5Ctext%7B%C4%87elija%7D/%5Ctext%7Bmm%7D%5E3">. Analize urina i radiografija pluća su uredne. <em>Izdvojiti i grupisati ključne elemente u jedinstven medicinski problem.</em></p>
 </div>
@@ -3437,7 +3439,7 @@ Tabela&nbsp;1: Organizacija skripte bolesti.
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Reference</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2">
 <div id="ref-eddy1982" class="csl-entry">
-Eddy, D. M. (1982). <em>Probabilistic reasoning in clinical medicine: Problems and opportunities</em> (A. Tversky, D. Kahneman, &amp; P. Slovic, Ур.; стр. 249–267). Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511809477.019">https://doi.org/10.1017/CBO9780511809477.019</a>
+Eddy, D. M. (1982). <em>Probabilistic reasoning in clinical medicine: Problems and opportunities</em> (A. Tversky, D. Kahneman, &amp; P. Slovic, Ur.; str. 249–267). Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511809477.019">https://doi.org/10.1017/CBO9780511809477.019</a>
 </div>
 <div id="ref-kahneman2013" class="csl-entry">
 Kahneman, D. (2013). <em>Thinking, Fast and Slow</em> (1st edition). Farrar, Straus; Giroux.
@@ -3580,7 +3582,7 @@ Figura&nbsp;1: Galtonova regresija visina očeva i sinova. Crvena isprekidana li
 <h2 class="anchored" data-anchor-id="kauzalna-salata">Kauzalna salata</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<p>Kada znamo da je moguće kontrolisati za lažne asocijacije, da li treba da kontrolišemo za što više varijabli kako bi naši efekti bili tačniji? Nažalost, ubacivanje varijabli u regresiju bez razmišljanja nam može uništiti procenu. Retki su statistički kursevi koji uče istraživače kako da biraju kontrolne varijable, a njihovo nasumično ubacivanje može dovesti do katastrofalnih posledica. Kontrolom nekih varijabli može se dobiti pristrasna (pogrešna) procena efekta, a ponekad i kompletno obrnutog znaka, tj. smera efekta <span class="citation" data-cites="cinelli2020">(Cinelli и остали, 2020)</span>.</p>
+<p>Kada znamo da je moguće kontrolisati za lažne asocijacije, da li treba da kontrolišemo za što više varijabli kako bi naši efekti bili tačniji? Nažalost, ubacivanje varijabli u regresiju bez razmišljanja nam može uništiti procenu. Retki su statistički kursevi koji uče istraživače kako da biraju kontrolne varijable, a njihovo nasumično ubacivanje može dovesti do katastrofalnih posledica. Kontrolom nekih varijabli može se dobiti pristrasna (pogrešna) procena efekta, a ponekad i kompletno obrnutog znaka, tj. smera efekta <span class="citation" data-cites="cinelli2020">(Cinelli et al., 2020)</span>.</p>
 </div><div class="column" style="width:50%;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -3703,7 +3705,7 @@ Beleška
 </section>
 <section id="front-door-kriterijum" class="level3">
 <h3 class="anchored" data-anchor-id="front-door-kriterijum">Front-door kriterijum</h3>
-<p>Front-door kriterijum je malo komplikovaniji. Recimo da radimo opservacionu studiju, ali ne možemo da prikupimo podatke o genu podložnosti ka infarktu (možda ne znamo da takav postoji). Ono što jesmo prikupili su podaci o <img src="https://latex.codecogs.com/png.latex?Leku">, <img src="https://latex.codecogs.com/png.latex?Krvnom%5C,Pritisku"> i <img src="https://latex.codecogs.com/png.latex?Infarktu">. Ako pogledamo Figura&nbsp;5, videćemo da <img src="https://latex.codecogs.com/png.latex?Krvni%5C,Pritisak"> stoji na putu efekta <img src="https://latex.codecogs.com/png.latex?Leka"> na <img src="https://latex.codecogs.com/png.latex?Infarkt">. Takva varijabla se zove <strong>medijator</strong>.<sup>5</sup> Ne možemo iskoristiti Backdoor kriterijum jer nemamo podatke o <img src="https://latex.codecogs.com/png.latex?Infarkt%5C,Gen">-u, te ga ne možemo blokirati.</p>
+<p>Front-door kriterijum je malo komplikovaniji. Recimo da radimo opservacionu studiju, ali ne možemo da prikupimo podatke o genu podložnosti ka infarktu (možda ne znamo da takav postoji). Ono što jesmo prikupili su podaci o <img src="https://latex.codecogs.com/png.latex?Leku">, <img src="https://latex.codecogs.com/png.latex?Krvnom%5C,Pritisku"> i <img src="https://latex.codecogs.com/png.latex?Infarktu">. Ako pogledamo Figura&nbsp;5, videćemo da <img src="https://latex.codecogs.com/png.latex?Krvni%5C,pritisak"> stoji na putu efekta <img src="https://latex.codecogs.com/png.latex?Leka"> na <img src="https://latex.codecogs.com/png.latex?Infarkt">. Takva varijabla se zove <strong>medijator</strong>.<sup>5</sup> Ne možemo iskoristiti Backdoor kriterijum jer nemamo podatke o <img src="https://latex.codecogs.com/png.latex?Infarkt%5C,Gen">-u, te ga ne možemo blokirati.</p>
 <div class="columns">
 <div class="column" style="width:45%;">
 <div class="cell" data-layout-align="default">
@@ -3715,7 +3717,7 @@ Beleška
 
 <pre class="mermaid mermaid-js" data-label="fig-frontdoor-1">flowchart LR
   Z((Infarkt Gen)) --&gt; X &amp; Y
-  X((Lek)) ==&gt; M((Krvni Pritisak)) 
+  X((Lek)) ==&gt; M((Krvni pritisak)) 
   M ==&gt; Y((Infarkt))
   style Z stroke-dasharray: 5 5, fill:#edffc4
   
@@ -3742,7 +3744,7 @@ Figura&nbsp;5: Kauzalni dijagram pogodan za Front-door kriterijum. Isprekidanim 
 <pre class="mermaid mermaid-js" data-label="fig-frontdoor-2">flowchart LR
   Z((Infarkt Gen)) --&gt; X &amp; Y
   Z x-.-x M
-  X((Lek)) ==&gt; M((Krvni Pritisak)) 
+  X((Lek)) ==&gt; M((Krvni pritisak)) 
   M ==&gt; Y((Infarkt))
   style Z stroke-dasharray: 5 5, fill:#edffc4
   linkStyle 3 stroke:blue
@@ -3752,7 +3754,7 @@ Figura&nbsp;5: Kauzalni dijagram pogodan za Front-door kriterijum. Isprekidanim 
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-frontdoor-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;6: Veza između <code>Infarkt Gena</code> i <code>Krvnog Pritiska</code> ne sme da postoji kako bi Front-door kriterijum bio validan. Kada se nađemo u situaciji gde je nemoguće iskoristiti Backdoor kriterijum, treba potražiti postojanje zaštićene varijable koja je medijator efekta <code>Leka</code> na <code>Infarkt</code>.
+Figura&nbsp;6: Veza između <code>Infarkt Gena</code> i <code>Krvnog pritiska</code> ne sme da postoji kako bi Front-door kriterijum bio validan. Kada se nađemo u situaciji gde je nemoguće iskoristiti Backdoor kriterijum, treba potražiti postojanje zaštićene varijable koja je medijator efekta <code>Leka</code> na <code>Infarkt</code>.
 </figcaption>
 </figure>
 </div>
@@ -3760,8 +3762,8 @@ Figura&nbsp;6: Veza između <code>Infarkt Gena</code> i <code>Krvnog Pritiska</c
 </div>
 </div>
 </div>
-<p>Ono što možemo da procenimo je kauzalni efekat Leka na Krvni Pritisak (<img src="https://latex.codecogs.com/png.latex?Lek%5C,%7B%5Ccolor%7Bblue%7D%5Crightarrow%7D%5C,Krvni%5C,pritisak">). Za to nam ne treba nikakva kontrolna varijabla (Figura&nbsp;5 pokazuje da nema strelice iz Infarkt Gena u Krvni Pritisak (<img src="https://latex.codecogs.com/png.latex?Infarkt%5C,Gen%20%5Cnrightarrow%20Krvni%5C,pritisak">). Takođe, možemo da uočimo da je razlika između <img src="https://latex.codecogs.com/png.latex?P(%5Ctext%7BKrvni%20Pritisak%7D%5C,%7C%5C,%5Ctext%7BLek%7D)"> i <img src="https://latex.codecogs.com/png.latex?P(%5Ctext%7BKrvni%20Pritisak%7D%5C,%7C%5C,%5Ctext%7BBez%20Leka%7D)">, prosečan efekat Leka na Krvni Pritisak.</p>
-<p>Figura&nbsp;5 pokazuje da možemo da procenimo kauzalni efekat Krvnog Pritiska na Infarkt (<img src="https://latex.codecogs.com/png.latex?Krvni%5C,Pritisak%20%5C,%7B%5Ccolor%7Bred%7D%5Crightarrow%7D%5C,Infarkt">). Između Krvnog Pritiska i Infarkta postoji, međutim, i zaobilazni (backdoor) put preko Leka i Infarkt Gena (<img src="https://latex.codecogs.com/png.latex?Krvni%5C,Pritisak%20%5Cleftarrow%20Lek%20%5Cleftarrow%20Infarkt%5C,Gen%20%5Crightarrow%20Infarkt">). Gen nismo izmerili, ali Lek jesmo: kontrolisanjem za Lek taj put blokiramo, tj. primenjujemo <em>Backdoor kriterijum</em>. Time smo saznali prosečan efekat Krvnog Pritiska na Infarkt.</p>
+<p>Ono što možemo da procenimo je kauzalni efekat Leka na Krvni pritisak (<img src="https://latex.codecogs.com/png.latex?Lek%5C,%7B%5Ccolor%7Bblue%7D%5Crightarrow%7D%5C,Krvni%5C,pritisak">). Za to nam ne treba nikakva kontrolna varijabla (Figura&nbsp;5 pokazuje da nema strelice iz Infarkt Gena u Krvni pritisak (<img src="https://latex.codecogs.com/png.latex?Infarkt%5C,Gen%20%5Cnrightarrow%20Krvni%5C,pritisak">). Takođe, možemo da uočimo da je razlika između <img src="https://latex.codecogs.com/png.latex?P(%5Ctext%7BKrvni%20pritisak%7D%5C,%7C%5C,%5Ctext%7BLek%7D)"> i <img src="https://latex.codecogs.com/png.latex?P(%5Ctext%7BKrvni%20pritisak%7D%5C,%7C%5C,%5Ctext%7BBez%20Leka%7D)">, prosečan efekat Leka na Krvni pritisak.</p>
+<p>Figura&nbsp;5 pokazuje da možemo da procenimo kauzalni efekat Krvnog pritiska na Infarkt (<img src="https://latex.codecogs.com/png.latex?Krvni%5C,pritisak%20%5C,%7B%5Ccolor%7Bred%7D%5Crightarrow%7D%5C,Infarkt">). Između Krvnog pritiska i Infarkta postoji, međutim, i zaobilazni (backdoor) put preko Leka i Infarkt Gena (<img src="https://latex.codecogs.com/png.latex?Krvni%5C,pritisak%20%5Cleftarrow%20Lek%20%5Cleftarrow%20Infarkt%5C,Gen%20%5Crightarrow%20Infarkt">). Gen nismo izmerili, ali Lek jesmo: kontrolisanjem za Lek taj put blokiramo, tj. primenjujemo <em>Backdoor kriterijum</em>. Time smo saznali prosečan efekat Krvnog pritiska na Infarkt.</p>
 <!-- Tako ćemo dobiti $P(\text{Infarkt}\,|\,do\text{(Lek)})$ i $P(\text{Infarkt}\,|\,do\text{(Bez Leka)})$. -->
 <p>Kombinacijom ova dva efekta prostim množenjem (ukoliko je veza linearna) možemo posrednim putem da dobijemo efekat Leka na Infarkt izuzetog od genetskog uticaja Infarkt Gena. Proces izražavanja <img src="https://latex.codecogs.com/png.latex?P(%5Ctext%7BInfarkt%7D%5C,%7C%5C,do%5Ctext%7B(Lek)%7D)"> preko verovatnoća koje ne sadrže do-operaciju je zapravo Front-door kriterijum.</p>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -3829,8 +3831,8 @@ Figura&nbsp;7: Dr Džon Snou
 <div>
 
 <pre class="mermaid mermaid-js" data-label="fig-instrumental">flowchart LR
-  M(Mijazma, Siromaštvo,...) -.-&gt; W &amp; C
-  W(Čistoća Vode) ==&gt; C(Dijareja)
+  M(Mijazma, siromaštvo,...) -.-&gt; W &amp; C
+  W(Čistoća vode) ==&gt; C(Dijareja)
   WC(Kompanija) ==&gt; W
   style M stroke-dasharray: 5 5, fill:#edffc4
   
@@ -3881,7 +3883,7 @@ McElreath, R. (2021). <em>Regression, Fire, and Dangerous Things (1/3)</em>. <a 
 Pearl, J., &amp; Mackenzie, D. (2018). <em>The Book of Why: The New Science of Cause and Effect</em> (1st edition). Basic Books.
 </div>
 <div id="ref-snow1855" class="csl-entry">
-Snow, J. (1855). <em>On the Mode of Communication of Cholera</em> (2nd изд.). John Churchill.
+Snow, J. (1855). <em>On the Mode of Communication of Cholera</em> (2. izd.). John Churchill.
 </div>
 <div id="ref-westreich2013" class="csl-entry">
 Westreich, D., &amp; Greenland, S. (2013). The Table&nbsp;2 Fallacy: Presenting and Interpreting Confounder and Modifier Coefficients. <em>American Journal of Epidemiology</em>, <em>177</em>(4), 292–298. <a href="https://doi.org/10.1093/aje/kws412">https://doi.org/10.1093/aje/kws412</a>

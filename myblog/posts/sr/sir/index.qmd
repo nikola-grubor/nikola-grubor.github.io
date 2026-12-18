@@ -101,7 +101,7 @@ params <- list(beta = beta,
 inits <- c(S0, I0, R0)
 t_min = 0
 t_max = 20
-times = t_min:t_max
+times = seq(t_min, t_max, by = 0.1)
 
 SIR <- function(t, y, params) {
   with(as.list(c(params, y)), {
@@ -124,13 +124,16 @@ out <- ode(inits, times, SIR, params, method="ode45")
 out <- data.frame(out)
 colnames(out) <- c("time", "S", "I", "R")
 
-# quick plot of the epidemic
-plot(NA,NA, xlim = c(t_min, t_max), ylim=c(0, 1), xlab = "Vreme", ylab="Proporcija Populacije")
-lines(out$S ~ out$time, col="black")
-lines(out$I ~ out$time, col="red")
-lines(out$R ~ out$time, col="orange")
-legend(x = 15, y = 0.7, legend = c("Podložni", "Inficirani", "Oporavljeni"), 
-       col = c("black", "red", "orange"), lty = c(1, 1, 1), bty="n")
+out %>%
+  tidyr::pivot_longer(c(S, I, R), names_to = "stanje", values_to = "proporcija") %>%
+  mutate(stanje = factor(stanje, levels = c("S", "I", "R"),
+                         labels = c("Podložni", "Inficirani", "Oporavljeni"))) %>%
+  ggplot(aes(x = time, y = proporcija, color = stanje)) +
+  geom_line(linewidth = 1) +
+  scale_color_manual(values = c("black", "red", "orange"), name = NULL) +
+  labs(x = "Vreme (dani)", y = "Proporcija populacije") +
+  theme_minimal() +
+  theme(legend.position = "top")
 ```
 
 ## Reproduktivni broj $R_0$
@@ -173,11 +176,12 @@ daily_infected <- function(draws) {
 
 ```{r}
 #| label: fig-series
-#| fig-cap: "Novi prijavljeni slučajevi po nedeljama tokom prvog talasa 2020. godine u Srbiji. Svaki stubić je zbir za sedam dana koji se završavaju datim datumom."
+#| fig-cap: "Novi prijavljeni slučajevi po nedeljama tokom prvog talasa 2020. godine u Srbiji. Svaki stubić je zbir za sedam dana i pokriva nedelju (od ponedeljka do nedelje) na koju se odnosi."
 
 weekly %>%
-  ggplot(aes(x = date, y = weekly_cases)) +
+  ggplot(aes(x = date - 3, y = weekly_cases)) + # stubić je centriran na sredinu nedelje
   geom_col(color = "orange4", fill = "orange", alpha = 1/3) +
+  scale_y_continuous(labels = scales::label_comma(big.mark = ".")) +
   scale_x_date(date_labels = "%d.%m.") +
   labs(y = "Novi slučajevi (nedeljno)", x = "Vreme",
        title = "Incidenca inficiranih",

@@ -230,7 +230,7 @@ Backdoor kriterijum je pravilo o pronalaženju skupa varijabli, kontrolom kojih 
 
 ### Front-door kriterijum
 
-Front-door kriterijum je malo komplikovaniji. Recimo da radimo opservacionu studiju, ali ne možemo da prikupimo podatke o genu podložnosti ka infarktu (možda ne znamo da takav postoji). Ono što jesmo prikupili su podaci o $Leku$, $Krvnom\,Pritisku$ i $Infarktu$. Ako pogledamo @fig-frontdoor-1, videćemo da $Krvni\,Pritisak$ stoji na putu efekta $Leka$ na $Infarkt$. Takva varijabla se zove **medijator**.[^5] Ne možemo iskoristiti Backdoor kriterijum jer nemamo podatke o $Infarkt\,Gen$-u, te ga ne možemo blokirati.
+Front-door kriterijum je malo komplikovaniji. Recimo da radimo opservacionu studiju, ali ne možemo da prikupimo podatke o genu podložnosti ka infarktu (možda ne znamo da takav postoji). Ono što jesmo prikupili su podaci o $Leku$, $Krvnom\,Pritisku$ i $Infarktu$. Ako pogledamo @fig-frontdoor-1, videćemo da $Krvni\,pritisak$ stoji na putu efekta $Leka$ na $Infarkt$. Takva varijabla se zove **medijator**.[^5] Ne možemo iskoristiti Backdoor kriterijum jer nemamo podatke o $Infarkt\,Gen$-u, te ga ne možemo blokirati.
 
 [^5]: Dobar primer medijativnog efekta je uticaj Vitamina C na kauzalnom putu: $Citrus \rightarrow Vitamin\,C \rightarrow Skorbut$.
 
@@ -242,7 +242,7 @@ Front-door kriterijum je malo komplikovaniji. Recimo da radimo opservacionu stud
 
 flowchart LR
   Z((Infarkt Gen)) --> X & Y
-  X((Lek)) ==> M((Krvni Pritisak)) 
+  X((Lek)) ==> M((Krvni pritisak)) 
   M ==> Y((Infarkt))
   style Z stroke-dasharray: 5 5, fill:#edffc4
   
@@ -255,12 +255,12 @@ flowchart LR
 ::: {.column width="45%"}
 ```{mermaid}
 %%| label: fig-frontdoor-2
-%%| fig-cap: "Veza između `Infarkt Gena` i `Krvnog Pritiska` ne sme da postoji kako bi Front-door kriterijum bio validan. Kada se nađemo u situaciji gde je nemoguće iskoristiti Backdoor kriterijum, treba potražiti postojanje zaštićene varijable koja je medijator efekta `Leka` na `Infarkt`."
+%%| fig-cap: "Veza između `Infarkt Gena` i `Krvnog pritiska` ne sme da postoji kako bi Front-door kriterijum bio validan. Kada se nađemo u situaciji gde je nemoguće iskoristiti Backdoor kriterijum, treba potražiti postojanje zaštićene varijable koja je medijator efekta `Leka` na `Infarkt`."
 
 flowchart LR
   Z((Infarkt Gen)) --> X & Y
   Z x-.-x M
-  X((Lek)) ==> M((Krvni Pritisak)) 
+  X((Lek)) ==> M((Krvni pritisak)) 
   M ==> Y((Infarkt))
   style Z stroke-dasharray: 5 5, fill:#edffc4
   linkStyle 3 stroke:blue
@@ -270,9 +270,9 @@ flowchart LR
 :::
 :::
 
-Ono što možemo da procenimo je kauzalni efekat Leka na Krvni Pritisak ($Lek\,{\color{blue}\rightarrow}\,Krvni\,pritisak$). Za to nam ne treba nikakva kontrolna varijabla (@fig-frontdoor-1 pokazuje da nema strelice iz Infarkt Gena u Krvni Pritisak ($Infarkt\,Gen \nrightarrow Krvni\,pritisak$). Takođe, možemo da uočimo da je razlika između $P(\text{Krvni Pritisak}\,|\,\text{Lek})$ i $P(\text{Krvni Pritisak}\,|\,\text{Bez Leka})$, prosečan efekat Leka na Krvni Pritisak.
+Ono što možemo da procenimo je kauzalni efekat Leka na Krvni pritisak ($Lek\,{\color{blue}\rightarrow}\,Krvni\,pritisak$). Za to nam ne treba nikakva kontrolna varijabla (@fig-frontdoor-1 pokazuje da nema strelice iz Infarkt Gena u Krvni pritisak ($Infarkt\,Gen \nrightarrow Krvni\,pritisak$). Takođe, možemo da uočimo da je razlika između $P(\text{Krvni pritisak}\,|\,\text{Lek})$ i $P(\text{Krvni pritisak}\,|\,\text{Bez Leka})$, prosečan efekat Leka na Krvni pritisak.
 
-@fig-frontdoor-1 pokazuje da možemo da procenimo kauzalni efekat Krvnog Pritiska na Infarkt ($Krvni\,Pritisak \,{\color{red}\rightarrow}\,Infarkt$). Između Krvnog Pritiska i Infarkta postoji, međutim, i zaobilazni (backdoor) put preko Leka i Infarkt Gena ($Krvni\,Pritisak \leftarrow Lek \leftarrow Infarkt\,Gen \rightarrow Infarkt$). Gen nismo izmerili, ali Lek jesmo: kontrolisanjem za Lek taj put blokiramo, tj. primenjujemo *Backdoor kriterijum*. Time smo saznali prosečan efekat Krvnog Pritiska na Infarkt.
+@fig-frontdoor-1 pokazuje da možemo da procenimo kauzalni efekat Krvnog pritiska na Infarkt ($Krvni\,pritisak \,{\color{red}\rightarrow}\,Infarkt$). Između Krvnog pritiska i Infarkta postoji, međutim, i zaobilazni (backdoor) put preko Leka i Infarkt Gena ($Krvni\,pritisak \leftarrow Lek \leftarrow Infarkt\,Gen \rightarrow Infarkt$). Gen nismo izmerili, ali Lek jesmo: kontrolisanjem za Lek taj put blokiramo, tj. primenjujemo *Backdoor kriterijum*. Time smo saznali prosečan efekat Krvnog pritiska na Infarkt.
 
 <!-- Tako ćemo dobiti $P(\text{Infarkt}\,|\,do\text{(Lek)})$ i $P(\text{Infarkt}\,|\,do\text{(Bez Leka)})$. -->
 
@@ -318,8 +318,8 @@ U randomizovanim studijama ulogu instrumentalne varijable ima sama randomizacija
 %%| fig-cap: "Kauzalni dijagram epidemije kolere u Londonu. Varijabla `Kompanija` ima status instrumentalne varijable."
 
 flowchart LR
-  M(Mijazma, Siromaštvo,...) -.-> W & C
-  W(Čistoća Vode) ==> C(Dijareja)
+  M(Mijazma, siromaštvo,...) -.-> W & C
+  W(Čistoća vode) ==> C(Dijareja)
   WC(Kompanija) ==> W
   style M stroke-dasharray: 5 5, fill:#edffc4
   

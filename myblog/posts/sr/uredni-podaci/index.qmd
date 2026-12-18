@@ -193,7 +193,7 @@ Postoji velika razlika između toga da li smo načinili merenje i dobili nulu ka
 
 Najbolje je upisati $\text{NA}$ (eng. *not applicable/not available*) u polje čija se vrednost ne zna. Moderni statistički programi prepoznaju ovaj unos kao poseban tip podatka različit od $0$.
 
-![Prikazane u dve tabele kojima nedostaju podaci. U tabeli A nije potpuno jasno koji datumi idu uz prisutna merenja glukoze. U tabeli B nije jasno kojoj vrsti kulture pripadaju ćelije [@broman2018].](missing.jpg){#fig-missing-data}
+![Dve tabele kojima nedostaju podaci. U tabeli A nije potpuno jasno koji datumi idu uz prisutna merenja glukoze. U tabeli B nije jasno kojoj vrsti kulture pripadaju ćelije [@broman2018].](missing.jpg){#fig-missing-data}
 
 ::: callout-warning
 Za upisivanje podataka se najčešće koristi *Microsoft Excel*. Neki autori daju preporuke da se nepoznata polja ostave prazna. Ovo može biti opasno jer se dešava da istraživač tokom upisa slučajno previdi prazno polje i pokvari redosled upisa podataka. Ako se odlučite za prazna polja, budite pažljivi!

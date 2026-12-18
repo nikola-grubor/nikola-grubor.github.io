@@ -432,7 +432,7 @@ window.Quarto = {
 <section id="uvod" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Uvod</h1>
 <p>Opservacione studije imaju dva osnovna tipa dizajna na osnovu <strong>vremena</strong> u kojem se prikupljanje podataka dešava. U <strong>studijama preseka</strong> sva merenja se beleže u jednom trenutku (najčešće je to kratak vremenski interval koji obuhvata presek). Dok se u <strong>kohortnim studijama</strong> merenja prikupljaju čekanjem ishoda tokom dužeg vremenskog perioda u grupi ispitanika koja je definisana na početku studije (tzv. “kohorta”). <strong>Studija slučaj-kontrola</strong> počinje od ishoda koji se već desio i traži njegove uzroke unazad (retrospektivno) kroz vreme.</p>
-<p>Usmereni aciklični grafovi (engl. <em>directed acyclic graphs</em>) predstavljaju grafički metod analiziranja kauzalnih struktura u prirodi <span class="citation" data-cites="StatisticalRethinking">(<a href="#ref-StatisticalRethinking" role="doc-biblioref">McElreath, 2020</a>, p.&nbsp;128)</span>. Čvorovi predstavljaju varijable u pretpostavljenom modelu uticaja, dok linije sa strelicama pokazuju tok uzroka i efekata među njima. Same linije ne označavaju nikakav specijalan odnos, već samo da postoji funkcija (<span class="math inline">\(f(x)\)</span>) kojom su te varijable povezane. Uz pomoć teorije koju je postavio Džudea Perl moguće je izolovati samo efekte (strelice) koji nas interesuju, čak i u prisustvu konfaundera (engl. <em>confounder</em>), tj. zajedničkih uzroka izloženosti i ishoda <span class="citation" data-cites="pearlCausalInferenceStatistics2016a">(<a href="#ref-pearlCausalInferenceStatistics2016a" role="doc-biblioref">Pearl и остали, 2016</a>)</span>. Svaki kauzalni graf ima četiri osnovna gradivna elementa.</p>
+<p>Usmereni aciklični grafovi (engl. <em>directed acyclic graphs</em>) predstavljaju grafički metod analiziranja kauzalnih struktura u prirodi <span class="citation" data-cites="StatisticalRethinking">(<a href="#ref-StatisticalRethinking" role="doc-biblioref">McElreath, 2020</a>, p.&nbsp;128)</span>. Čvorovi predstavljaju varijable u pretpostavljenom modelu uticaja, dok linije sa strelicama pokazuju tok uzroka i efekata među njima. Same linije ne označavaju nikakav specijalan odnos, već samo da postoji funkcija (<span class="math inline">\(f(x)\)</span>) kojom su te varijable povezane. Uz pomoć teorije koju je postavio Džudea Perl moguće je izolovati samo efekte (strelice) koji nas interesuju, čak i u prisustvu konfaundera (engl. <em>confounder</em>), tj. zajedničkih uzroka izloženosti i ishoda <span class="citation" data-cites="pearlCausalInferenceStatistics2016a">(<a href="#ref-pearlCausalInferenceStatistics2016a" role="doc-biblioref">Pearl et al., 2016</a>)</span>. Svaki kauzalni graf ima četiri osnovna gradivna elementa.</p>
 <div id="fig-elemental" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-elemental-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1265,7 +1265,7 @@ Tabela&nbsp;3: Tabela podataka prikupljenih za analizu retrospektivne kohorte. <
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-kdagmulti-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
-<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-kdagmulti" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-kdagmulti" style="flex-basis: 100.0%;justify-content: flex-start;">
 <div id="fig-kdagmulti-1" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-kdagmulti-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1277,7 +1277,9 @@ Tabela&nbsp;3: Tabela podataka prikupljenih za analizu retrospektivne kohorte. <
 </figure>
 </div>
 </div>
-<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-kdagmulti" style="flex-basis: 50.0%;justify-content: flex-start;">
+</div>
+<div class="quarto-layout-row">
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-kdagmulti" style="flex-basis: 100.0%;justify-content: flex-start;">
 <div id="fig-kdagmulti-2" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-kdagmulti-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1491,7 +1493,7 @@ ightarrow Epo_1\)</span>). Strelica iz <span class="math inline">\(Status_1\)</s
 </div>
 </div>
 </div>
-<p>Ovakva struktura se naziva povratnom spregom terapije i konfaundera (engl. <em>treatment-confounder feedback</em>). Kada procenjujemo efekat kasnije doze (<span class="math inline">\(Epo_1\)</span>) na <span class="math inline">\(Status_2\)</span>, moramo kontrolisati za <span class="math inline">\(Hg_1\)</span> jer je on konfaunder: lekari daju veće doze pacijentima sa nižim hemoglobinom. Međutim, <span class="math inline">\(Hg_1\)</span> je i posrednik efekta ranije doze (<span class="math inline">\(Epo_0 \rightarrow Hg_1\)</span>), pa kontrolisanjem za njega prekidamo deo efekta <span class="math inline">\(Epo_0\)</span> koji želimo da izmerimo. Pored toga, <span class="math inline">\(Hg_1\)</span> je ušće na putu <span class="math inline">\(Epo_0 \rightarrow Hg_1 \leftarrow U \rightarrow Status_2\)</span>, pa kontrolisanje za njega otvara put kroz neizmerenu varijablu <span class="math inline">\(U\)</span> i stvara lažnu asocijaciju. Ni klasična regresija sa <span class="math inline">\(Hg_1\)</span>, ni regresija bez njega ne daje nepristrasnu procenu ukupnog efekta terapije tokom vremena. Za takva pitanja razvijene su posebne metode (tzv. g-metode, npr. inverzno ponderisanje verovatnoćom terapije i g-formula), koje prevazilaze obim ovog članka.</p>
+<p>Ovakva struktura se naziva povratnom spregom terapije i konfaundera (engl. <em>treatment-confounder feedback</em>). Kada procenjujemo efekat kasnije doze (<span class="math inline">\(Epo_1\)</span>) na <span class="math inline">\(Status_2\)</span>, moramo kontrolisati za <span class="math inline">\(Hg_1\)</span> jer je on konfaunder: lekari daju veće doze pacijentima sa nižim hemoglobinom. Međutim, <span class="math inline">\(Hg_1\)</span> je i posrednik efekta ranije doze (<span class="math inline">\(Epo_0 \rightarrow Hg_1\)</span>), pa kontrolisanjem za njega prekidamo deo efekta <span class="math inline">\(Epo_0\)</span> koji želimo da izmerimo. Pored toga, <span class="math inline">\(Hg_1\)</span> je ušće na putu <span class="math inline">\(Epo_0 \rightarrow Hg_1 \leftarrow U \rightarrow Status_2\)</span>, pa kontrolisanje za njega otvara put kroz neizmerenu varijablu <span class="math inline">\(U\)</span> i stvara lažnu asocijaciju. Ni klasična regresija sa <span class="math inline">\(Hg_1\)</span>, ni regresija bez njega ne daje nepristrasnu procenu ukupnog efekta terapije tokom vremena. Ako lekari odlučuju o dozi na osnovu izmerenog hemoglobina, a ne direktno na osnovu <span class="math inline">\(U\)</span>, ovaj efekat se ipak može proceniti. Za takva pitanja razvijene su posebne metode (tzv. g-metode, npr. inverzno ponderisanje verovatnoćom terapije i g-formula), koje prevazilaze obim ovog članka.</p>
 <div class="cell">
 <div class="cell-output-display">
 <!-- preamble start -->

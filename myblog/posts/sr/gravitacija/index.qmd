@@ -124,7 +124,7 @@ d %>% ungroup() %>%  select(-c(block, time_se)) %>%
 
 ```{r}
 #| label: fig-datagraph
-#| fig-cap: "Grafički prikaz podataka iz eksperimenta slobodnog pada loptice."
+#| fig-cap: "Grafički prikaz podataka iz eksperimenta slobodnog pada loptice. Isprekidana linija prikazuje teorijsko vreme pada $t = \\sqrt{2h/g}$ za $g = 9{,}81~m/s^2$."
 #| echo: false
 #| warning: false
 
@@ -133,7 +133,8 @@ d %>% ggplot(aes(x = height, y = time,
                  ymin = time - time_se, 
                  ymax = time + time_se)) +
   geom_point(shape = 20, alpha = 2/3) +
-  geom_smooth(se = T, color = "lightblue", fill = "grey80", method = NULL) +
+  stat_function(fun = function(h) sqrt(2 * h / 9.81), color = "steelblue",
+                linetype = 2, inherit.aes = FALSE) +
   labs(
     x = "visina (m)",
     y = "vreme (s)"
@@ -294,13 +295,13 @@ m1.1 %>%
   stat_function(fun = dnorm, args = list(mean = 10, sd = 3), 
                 geom = "polygon", alpha = 1/3, color = "grey60", fill = "grey90",
                 linetype = 2) +
-  stat_halfeye(alpha = 2/3, fill = "lightblue") +
-  annotate("text", x = 5, y = 0.125, label = "Apriorna", size = 5) +
-  annotate("text", x = 13, y = 0.5, label = "Aposteriorna", size = 5,
-           color = "lightblue") +
+  geom_density(alpha = 2/3, fill = "lightblue", color = NA) +
+  annotate("text", x = 4.5, y = 0.14, label = "Apriorna", size = 5) +
+  annotate("text", x = 13.5, y = 0.4, label = "Aposteriorna", size = 5,
+           color = "steelblue") +
   labs(
     x = expression(g~(m/s^2)),
-    y = "Verovatnoća"
+    y = "Gustina"
   ) + ggtitle("Ažuriranje apriorne raspodele") +
   theme_cowplot()
 ```

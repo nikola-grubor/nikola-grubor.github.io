@@ -457,12 +457,12 @@ Multipla kohortna studija je potencijalno jedan od retkih dizajnova koji omoguć
 
 ```{r}
 #| label: fig-kdagmulti
-#| layout-ncol: 2
+#| layout-ncol: 1
 #| fig-cap: "Kohorte uzete iz različitih populacija utiču na grešku merenja prediktora ($e_p$). Pored toga, mogući su i drugi konfaunderi koji otežavaju nepristrasnu analizu."
 #| fig-subcap:
 #|  - "Osnovni kauzalni dijagram multiple kohortne studije."
 #|  - "Primer kauzalnog dijagrama studije efekta rada u uranijumskim rudnicima na razvitak karcinoma pluća. Populacija radnika i populacija njima sličnih ljudi praćene su za razvitak ishoda."
-#| fig-height: 3
+#| fig-height: 2.2
 #| fig-width: 6
 
 cohort_multi_dag <- dagitty::dagitty(
@@ -555,21 +555,21 @@ timeseriesdag <- dagitty::dagitty(
 dag {
 
 Hg_0 [pos="0,-1"]
-Epo_0 [pos="0.6,0"]
-Status_1 [pos="1.4,1"]
-Hg_1 [pos="1.8,-1"]
-Epo_1 [pos="2.4,0"]
-Status_2 [pos="3,1"]
-U [unobserved, pos="0.6,2"]
+Epo_0 [pos="0,0"]
+Status_1 [pos="0,1"]
+Hg_1 [pos="2,-1"]
+Epo_1 [pos="2,0"]
+Status_2 [pos="2,1"]
+U [unobserved, pos="1,1.7"]
 
 Hg_0 -> Epo_0 -> Status_1
-Hg_0 -> Hg_1
-Epo_0 -> Hg_1
-Hg_0 -> Epo_1 <- Epo_0
 Hg_1 -> Epo_1 -> Status_2
-U -> Epo_0
-U -> Status_1
+Hg_0 -> Hg_1
+Epo_0 -> Epo_1
+Epo_0 -> Hg_1
+U -> Hg_0
 U -> Hg_1
+U -> Status_1
 U -> Status_2
 }
 
@@ -579,7 +579,7 @@ U -> Status_2
 rethinking::drawdag(timeseriesdag)
 ```
 
-Ovakva struktura se naziva povratnom spregom terapije i konfaundera (engl. *treatment-confounder feedback*). Kada procenjujemo efekat kasnije doze ($Epo_1$) na $Status_2$, moramo kontrolisati za $Hg_1$ jer je on konfaunder: lekari daju veće doze pacijentima sa nižim hemoglobinom. Međutim, $Hg_1$ je i posrednik efekta ranije doze ($Epo_0 \rightarrow Hg_1$), pa kontrolisanjem za njega prekidamo deo efekta $Epo_0$ koji želimo da izmerimo. Pored toga, $Hg_1$ je ušće na putu $Epo_0 \rightarrow Hg_1 \leftarrow U \rightarrow Status_2$, pa kontrolisanje za njega otvara put kroz neizmerenu varijablu $U$ i stvara lažnu asocijaciju. Ni klasična regresija sa $Hg_1$, ni regresija bez njega ne daje nepristrasnu procenu ukupnog efekta terapije tokom vremena. Za takva pitanja razvijene su posebne metode (tzv. g-metode, npr. inverzno ponderisanje verovatnoćom terapije i g-formula), koje prevazilaze obim ovog članka.
+Ovakva struktura se naziva povratnom spregom terapije i konfaundera (engl. *treatment-confounder feedback*). Kada procenjujemo efekat kasnije doze ($Epo_1$) na $Status_2$, moramo kontrolisati za $Hg_1$ jer je on konfaunder: lekari daju veće doze pacijentima sa nižim hemoglobinom. Međutim, $Hg_1$ je i posrednik efekta ranije doze ($Epo_0 \rightarrow Hg_1$), pa kontrolisanjem za njega prekidamo deo efekta $Epo_0$ koji želimo da izmerimo. Pored toga, $Hg_1$ je ušće na putu $Epo_0 \rightarrow Hg_1 \leftarrow U \rightarrow Status_2$, pa kontrolisanje za njega otvara put kroz neizmerenu varijablu $U$ i stvara lažnu asocijaciju. Ni klasična regresija sa $Hg_1$, ni regresija bez njega ne daje nepristrasnu procenu ukupnog efekta terapije tokom vremena. Ako lekari odlučuju o dozi na osnovu izmerenog hemoglobina, a ne direktno na osnovu $U$, ovaj efekat se ipak može proceniti. Za takva pitanja razvijene su posebne metode (tzv. g-metode, npr. inverzno ponderisanje verovatnoćom terapije i g-formula), koje prevazilaze obim ovog članka.
 
 ```{r}
 panel_data <- tibble(
